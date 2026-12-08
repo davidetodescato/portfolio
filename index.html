@@ -1,0 +1,1114 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><title>Portfolio Davide Todescato 2026</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* v3 · Calma e livelli.
+   Panna = il racconto. Pannelli sabbia arrotondati, staccati dal bordo = dove stanno i lavori. Carte chiare con ombra lieve = informazioni.
+   Terracotta morbida solo nei dettagli che devono attirare l'occhio (winner, numero chiave, sottolineatura dei titoli),
+   più un alone pesca sfumato dietro la creatività da guardare per prima. Blu = solo ciò che si clicca.
+   Tre tipi di pagina: Evidenza (casi con numeri, pannello alternato), Serie (casi senza numeri, una creatività guida), Racconto. */
+@page{size:A4 landscape;margin:0}
+:root{
+  /* PIANO TIPOGRAFICO 8/12 · unica scala, rapporto ~1,25 · non usare grandezze fuori da qui */
+  --t-h1:56pt; --t-h2:28pt; --t-num:22pt; --t-num2:15pt; --t-h3:13pt; --t-lead:11pt; --t-p:9.5pt; --t-et:7.4pt; --t-cap:6.8pt;
+  /* PALETTE 8/12 · esattamente tre colori: marroncino chiaro, marrone scuro, arancione (solo dettagli).
+     Ogni altro tono è una sfumatura di questi tre. */
+  --chiaro:#ede3d4; --scuro:#2b2019; --arancio:#dc7650;
+  --fondo:var(--chiaro); --sabbia:#e2d4c0; --carta:#f6efe4; --nero:var(--scuro); --testo:#574639; --grigio:#8c7764; --filo:#d5c4ad;
+  --accento:var(--arancio); --pesca:var(--carta); --alone:rgba(220,118,80,.26);
+  --blu:var(--arancio);
+  --r-img:0; --r-card:2mm; --r-pan:7mm;
+  --sans:"Geist",Arial,sans-serif; --mono:"Geist Mono",ui-monospace,monospace;
+  --e1:0 .2mm .5mm rgba(43,32,25,.07),0 1.2mm 3.6mm rgba(43,32,25,.08);
+  --e2:0 .25mm .6mm rgba(43,32,25,.12),0 1.8mm 5mm rgba(43,32,25,.13);
+  --e3:0 .3mm .9mm rgba(43,32,25,.14),0 3.5mm 9mm rgba(43,32,25,.17);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{background:#777;font-family:var(--sans);color:var(--nero);font-size:var(--t-p);line-height:1.5}
+a{color:inherit;text-decoration:none}
+img{display:block}
+.pag{width:297mm;height:210mm;background:var(--fondo);position:relative;overflow:hidden;page-break-after:always}
+.pag:last-child{page-break-after:auto}
+.mono{font-family:var(--mono);font-size:var(--t-cap);letter-spacing:.6pt;text-transform:uppercase;line-height:1.4}
+.pannello{position:absolute;background:var(--sabbia);border-radius:var(--r-pan)}
+.carta{background:var(--carta);border-radius:var(--r-card);box-shadow:var(--e1)}
+
+/* ---------- testata e piede ---------- */
+.testa{position:absolute;left:16mm;right:16mm;top:9mm;display:flex;justify-content:space-between;align-items:baseline;z-index:4}
+.testa .chi{color:var(--grigio)}
+.testa .chi b{color:var(--nero);font-weight:500}
+.testa .cap{display:flex;gap:4mm;align-items:baseline}
+.testa .cap i{font-style:normal;color:var(--nero);font-weight:500}
+.testa .cap span{color:var(--grigio)}
+.piede{position:absolute;left:16mm;right:16mm;bottom:9mm;display:flex;justify-content:space-between;align-items:center;z-index:4}
+.link{display:inline-flex;align-items:center;gap:1.6mm;font-family:var(--mono);font-size:var(--t-cap);letter-spacing:.5pt;text-transform:uppercase;font-weight:500;color:var(--blu);border:.3mm solid var(--blu);padding:1.4mm 3mm 1.3mm;background:var(--carta);line-height:1;border-radius:99mm}
+.link .fr{font-family:var(--sans);font-size:8pt;letter-spacing:0}
+
+/* ---------- testi ---------- */
+.occhiello{color:var(--grigio)}
+.occhiello b{color:var(--accento);font-weight:600;margin-right:1.6mm}
+h2{font-weight:600;letter-spacing:-.9pt;line-height:1.06}
+.titolo{font-size:var(--t-h2);letter-spacing:-1.2pt;line-height:1.06}
+mark{background:linear-gradient(transparent 60%,var(--alone) 60%,var(--alone) 90%,transparent 90%);color:inherit;-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 .4mm}
+.cliente{font-size:var(--t-h2);letter-spacing:-1pt;margin-top:2.6mm}
+.etichetta{font-family:var(--mono);font-size:var(--t-cap);letter-spacing:.6pt;text-transform:uppercase;font-weight:600;color:var(--nero);margin-bottom:1.6mm}
+.p{font-size:var(--t-p);line-height:1.56;color:var(--testo)}
+.p b{color:var(--nero);font-weight:600}
+.fatti{display:flex;margin-top:4.5mm;border-top:.25mm solid var(--nero);border-bottom:.25mm solid var(--filo)}
+.fatti span{flex:1 1 auto;padding:1.9mm 3mm 1.7mm;border-left:.25mm solid var(--filo);font-size:var(--t-p);color:var(--testo);line-height:1.3}
+.fatti span:first-child{border-left:0;padding-left:0}
+.fatti span b{display:block;font-family:var(--mono);font-size:var(--t-cap);letter-spacing:.6pt;text-transform:uppercase;color:var(--grigio);font-weight:500;margin-bottom:.6mm}
+
+/* ---------- creatività ---------- */
+.crea{position:relative;z-index:0}
+.crea img{box-shadow:var(--e2);background:#fff;border-radius:var(--r-img)}
+.crea figcaption{position:absolute;left:0;right:-4mm;top:100%;padding-top:1.7mm;font-family:var(--mono);font-size:var(--t-cap);letter-spacing:.3pt;line-height:1.35;color:var(--testo)}
+.crea figcaption b{display:block;color:var(--nero);font-weight:600;text-transform:uppercase;letter-spacing:.5pt}
+.crea figcaption .k{color:var(--nero);font-weight:600}
+/* l'alone: la creatività da guardare per prima */
+.guida:before{content:"";position:absolute;inset:-16mm;background:radial-gradient(closest-side,var(--alone),rgba(220,118,80,0));z-index:-1}
+.guida img{box-shadow:var(--e3)}
+.winner{display:inline-block;background:var(--accento);color:var(--carta);font-weight:600;padding:.5mm 2mm .4mm;letter-spacing:.6pt;text-transform:uppercase;border-radius:99mm;margin-right:1.6mm}
+
+/* ===== EVIDENZA ===== */
+.ev .pannello{top:8mm;bottom:8mm;width:150mm}
+.ev.dx .pannello{right:8mm}
+.ev.sx .pannello{left:8mm}
+.ev .testo{position:absolute;top:27mm;bottom:22mm;width:108mm;display:flex;flex-direction:column}
+.ev.dx .testo{left:16mm}
+.ev.sx .testo{right:16mm}
+.ev .strat{margin-top:6mm}
+.set{position:absolute;top:27mm;display:grid;grid-template-columns:repeat(3,37mm);grid-template-rows:repeat(3,46mm);gap:9mm 6.5mm}
+.ev.dx .set{right:20mm}
+.ev.sx .set{left:20mm}
+.set .crea{align-self:start}
+.set .crea img{height:46mm;width:auto;max-width:37mm;object-fit:contain}
+.set .big{grid-column:1/3;grid-row:1/3}
+.ev.sx .set .big{grid-column:2/4}
+.set .big img{height:auto;width:auto;max-width:80.5mm;max-height:101mm}
+.set .big figcaption{display:flex;align-items:center;font-size:var(--t-cap)}
+.set .larga{grid-column:1/4}
+.set .larga img{height:42mm;width:auto;max-width:124mm}
+
+/* risultati: carta con una sfumatura pesca */
+.ris{margin-top:auto;padding:4mm 4.6mm 4.2mm;border-radius:var(--r-card);background:linear-gradient(155deg,var(--pesca) 0%,var(--carta) 62%,var(--carta) 100%);box-shadow:var(--e1);border:.25mm solid rgba(220,118,80,.16)}
+.ris .etichetta{margin-bottom:2.4mm;color:var(--testo)}
+.kpi{display:grid;grid-auto-flow:column;grid-auto-columns:1fr}
+.kpi div{padding:0 3mm 0 0}
+.kpi div+div{border-left:.25mm solid var(--filo);padding-left:3.2mm}
+.kpi strong{display:block;font-size:var(--t-num);font-weight:600;letter-spacing:-.9pt;line-height:1}
+.kpi div:first-child strong{color:var(--accento)}
+.kpi span{display:block;font-family:var(--mono);font-size:var(--t-et);letter-spacing:.3pt;text-transform:uppercase;margin-top:1.6mm;line-height:1.35;color:var(--testo)}
+.ris .nota{font-size:var(--t-p);line-height:1.45;margin-top:3mm;color:var(--testo)}
+/* gara: due angle a barre (slide 3) */
+.gara .g{display:grid;grid-template-columns:1fr 22mm;column-gap:3mm;row-gap:1.4mm;padding:2.2mm 0;border-bottom:.25mm solid var(--filo)}
+.gara .g:last-child{border-bottom:0}
+.gara .n{grid-column:1/3;display:flex;align-items:center;gap:1.8mm;font-family:var(--mono);font-size:var(--t-et);letter-spacing:.3pt;text-transform:uppercase;color:var(--nero)}
+.gara .n .winner,.gara .n .altro{font-style:normal;font-size:var(--t-cap);margin:0}
+.gara .bar{height:2.6mm;background:rgba(43,32,25,.07);border-radius:99mm;align-self:center;overflow:hidden}
+.gara .bar i{display:block;height:100%;border-radius:99mm;background:var(--testo)}
+.gara .w .bar i{background:var(--accento)}
+.gara strong{font-size:var(--t-num2);font-weight:600;letter-spacing:-.6pt;line-height:1;text-align:right;color:var(--nero)}
+.gara .w strong{color:var(--accento)}
+.gara em{grid-column:1/3;font-style:normal;font-family:var(--mono);font-size:var(--t-cap);letter-spacing:.3pt;text-transform:uppercase;color:var(--testo)}
+/* quota: la winner sul totale (slide 5) */
+.quota strong{display:block;font-size:var(--t-num);font-weight:600;letter-spacing:-1pt;line-height:1;color:var(--accento)}
+.quota strong small{font-size:10pt;letter-spacing:-.2pt;color:var(--nero);font-weight:600;margin-left:1mm}
+.quota .qbar{display:flex;height:3.4mm;border-radius:99mm;overflow:hidden;margin-top:2.6mm;background:rgba(43,32,25,.1)}
+.quota .qbar i{display:block;height:100%;background:var(--accento)}
+.quota .qleg{display:flex;justify-content:space-between;gap:3mm;margin-top:1.8mm;font-family:var(--mono);font-size:var(--t-cap);letter-spacing:.3pt;text-transform:uppercase;color:var(--testo);line-height:1.4}
+.quota .qleg .w{color:var(--nero)}
+.quota .qleg .winner{font-style:normal;font-size:var(--t-cap);margin-right:1.4mm}
+.quota .qleg span+span{text-align:right}
+/* confronto tra due creative (slide 4) */
+.altro{display:inline-block;border:.25mm solid var(--nero);color:var(--nero);font-weight:600;padding:.3mm 1.8mm .2mm;letter-spacing:.6pt;text-transform:uppercase;border-radius:99mm;margin-right:1.6mm}
+.duello{display:grid;grid-template-columns:16mm 1fr 1fr;column-gap:3mm}
+.duello .dh{display:flex;align-items:flex-end;gap:2mm;padding-bottom:2mm;border-bottom:.25mm solid var(--filo)}
+.duello .dh img{width:9mm;height:9mm;object-fit:cover;border-radius:1mm;box-shadow:0 .3mm 1mm rgba(43,32,25,.18)}
+.duello .dh span{font-family:var(--mono);font-size:var(--t-cap);letter-spacing:.3pt;text-transform:uppercase;line-height:1.35;color:var(--testo)}
+.duello .dh .winner,.duello .dh .altro{font-style:normal;font-size:var(--t-cap);margin:0 0 .8mm;display:table}
+.duello .dl{display:flex;align-items:flex-end;font-family:var(--mono);font-size:var(--t-et);letter-spacing:.3pt;text-transform:uppercase;color:var(--testo);padding:2.2mm 0 1.6mm;border-bottom:.25mm solid var(--filo)}
+.duello .dv{display:flex;align-items:flex-end;font-size:var(--t-num2);font-weight:600;letter-spacing:-.6pt;line-height:1;color:var(--nero);padding:1.6mm 0 1.4mm;border-bottom:.25mm solid var(--filo)}
+.duello .dv.w{color:var(--accento)}
+.duello .ult{border-bottom:0}
+.scarto{margin-top:2.6mm;font-family:var(--mono);font-size:var(--t-et);letter-spacing:.3pt;text-transform:uppercase;color:var(--nero)}
+.scarto b{color:var(--accento);font-weight:600}
+.barre{margin-top:3.2mm}
+.barre div{display:grid;grid-template-columns:24mm 1fr 13mm;gap:2mm;align-items:center;padding:.5mm 0}
+.barre .t{font-family:var(--mono);font-size:var(--t-cap);letter-spacing:.2pt;color:var(--testo)}
+.barre .bar{height:1.8mm;background:rgba(43,32,25,.07);border-radius:99mm;overflow:hidden}
+.barre .bar i{display:block;height:100%;background:var(--testo);border-radius:99mm}
+.barre .s .bar i{background:var(--accento)}
+.barre b{font-family:var(--mono);font-size:var(--t-cap);font-weight:500;text-align:right}
+.barre .s b{font-weight:600;color:var(--accento)}
+
+/* ===== SERIE ===== */
+.se .alto{position:absolute;left:16mm;right:16mm;top:27mm;display:grid;grid-template-columns:120mm 1fr;gap:16mm}
+.se .alto .dx{padding-top:6mm}
+.se .alto .dx .p+.etichetta{margin-top:4mm}
+.se .pannello{left:8mm;right:8mm;bottom:8mm;height:98mm}
+.fila{position:absolute;left:16mm;right:16mm;bottom:31mm;display:flex;justify-content:space-between;align-items:flex-end}
+.fila .crea img{height:44mm;width:auto}
+.fila .crea.guida img{height:58mm}
+.fila.quadri .crea img{height:38mm}
+.fila.quadri .crea.guida img{height:48mm}
+.fila .gruppo{display:flex;gap:6mm;align-items:flex-end}
+.fila .gruppo .crea img{height:42mm}
+.fila .gruppo .crea.guida img{height:54mm}
+.fila-t{position:absolute;left:16mm;right:16mm;top:112mm;display:flex;justify-content:space-between;color:var(--testo)}
+.fila-t b{color:var(--nero);font-weight:600}
+.fila-t.q{top:122mm}
+.gruppi{position:absolute;left:16mm;right:16mm;top:112mm;display:grid;grid-template-columns:1fr 1fr;gap:20mm;color:var(--testo)}
+.gruppi div{border-top:.25mm solid var(--nero);padding-top:1.4mm}
+.gruppi b{color:var(--nero);font-weight:600}
+
+/* ===== COPERTINA ===== */
+.cop .pannello{right:8mm;top:8mm;bottom:8mm;width:141mm;background:radial-gradient(circle at 52% 50%,rgba(220,118,80,.30),rgba(220,118,80,0) 58%),var(--sabbia)}
+.cop .sx{position:absolute;left:16mm;top:14mm;bottom:14mm;width:116mm;display:flex;flex-direction:column}
+.cop h1{font-weight:600;font-size:var(--t-h1);line-height:.92;letter-spacing:-2.6pt;margin-top:12mm}
+.cop .ruolo{font-size:var(--t-lead);line-height:1.45;color:var(--testo);margin-top:6mm;max-width:106mm}
+.cop .ruolo b{color:var(--nero);font-weight:600}
+.indice-cop{margin-top:auto}
+.indice-cop .etichetta{color:var(--grigio);font-weight:500}
+.indice-cop ol{list-style:none;display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:column;grid-template-rows:repeat(5,auto);column-gap:8mm;border-top:.25mm solid var(--nero)}
+.indice-cop a{display:grid;grid-template-columns:7mm 1fr auto;align-items:baseline;padding:1.65mm 0;border-bottom:.25mm solid var(--filo);font-size:var(--t-p)}
+.indice-cop a span{font-family:var(--mono);font-size:var(--t-cap);color:var(--blu);font-weight:500}
+.indice-cop a i{font-style:normal;color:var(--blu);font-size:var(--t-p)}
+.cop .cont{display:flex;gap:7mm;margin-top:6mm;font-size:var(--t-p);color:var(--testo)}
+.cop .cont a{color:var(--blu);border-bottom:.25mm solid var(--blu)}
+.muro{position:absolute;left:153.5mm;width:130mm;top:8mm;bottom:8mm;display:flex;gap:6mm;align-items:center;justify-content:center}
+.muro .col{display:flex;flex-direction:column;gap:6mm}
+.muro .col img{width:36mm;height:45mm;border-radius:var(--r-img);box-shadow:var(--e2)}
+.muro .c2 img{width:46mm;height:57.5mm;box-shadow:var(--e3)}
+.muro .c1{margin-bottom:26mm}
+.muro .c3{margin-top:26mm}
+
+/* ===== METODO ===== */
+.met .sx{position:absolute;left:16mm;top:27mm;width:128mm}
+.met .sx .p{margin-top:6mm}
+.schema{position:absolute;right:16mm;top:25mm;width:128mm;padding:5mm 6mm 4.5mm}
+.schema .prod{display:flex;justify-content:space-between;align-items:baseline}
+.schema .prod p{font-size:var(--t-lead);font-weight:600;letter-spacing:-.2pt}
+.schema .prod .mono{color:var(--grigio);font-size:var(--t-cap)}
+.rami{position:relative;height:8mm;margin:1.5mm 0 0}
+.rami:before{content:"";position:absolute;left:50%;top:0;height:3.5mm;border-left:.25mm solid var(--grigio)}
+.rami:after{content:"";position:absolute;left:16.5%;right:16.5%;top:3.5mm;height:4.5mm;border:.25mm solid var(--grigio);border-bottom:0;border-radius:1.6mm 1.6mm 0 0}
+.rami i{position:absolute;left:50%;top:3.5mm;height:4.5mm;border-left:.25mm solid var(--grigio)}
+.angoli{display:grid;grid-template-columns:repeat(3,1fr);gap:3mm;text-align:left}
+.angoli .a{display:flex;flex-direction:column;align-items:center}
+.angoli .a b{font-family:var(--mono);font-size:var(--t-cap);letter-spacing:.5pt;text-transform:uppercase;font-weight:600;margin-bottom:2mm}
+.pila{position:relative;width:38mm;height:43mm}
+.pila img{position:absolute;width:26mm;height:32.5mm;border-radius:var(--r-img);box-shadow:var(--e2)}
+.pila img:nth-child(1){left:0;top:0}
+.pila img:nth-child(2){left:12mm;top:10.5mm}
+.pila.una img{left:6mm;top:5.25mm}
+.schema .leg{margin-top:3mm;padding-top:2mm;border-top:.25mm solid var(--filo);color:var(--testo);font-size:var(--t-cap)}
+.passi{position:absolute;left:16mm;right:16mm;bottom:22mm;display:grid;grid-template-columns:repeat(4,1fr);gap:7mm}
+.passi>div{border-top:.25mm solid var(--nero);padding-top:2.6mm}
+.passi .n{font-family:var(--mono);font-size:var(--t-et);font-weight:600;color:var(--accento)}
+.passi h3{font-size:var(--t-h3);font-weight:600;letter-spacing:-.3pt;line-height:1.2;margin:1.8mm 0 1.4mm}
+.passi p{font-size:var(--t-p);line-height:1.5;color:var(--testo)}
+
+/* ===== WEBINAR ===== */
+/* didascalia su una riga: due informazioni (slide 10, 11) */
+.cap1 .crea figcaption{font-size:var(--t-cap);letter-spacing:.4pt;text-transform:uppercase;white-space:nowrap;color:var(--testo);padding-top:2mm}
+.cap1 .crea figcaption b{display:inline;margin-right:0}
+.cap1 .crea figcaption b:after{content:" · ";font-weight:400;color:var(--grigio)}
+/* slide 11 · automotive: tre colonne, un dubbio per colonna */
+.dub .alto{position:absolute;left:16mm;right:16mm;top:23mm;display:flex;justify-content:space-between;align-items:flex-end}
+.dub .alto .cliente{margin-top:2mm}
+.dub .alto .dati{color:var(--grigio);text-align:right;padding-bottom:1.6mm;line-height:1.6}
+.dub .strat2{position:absolute;left:16mm;top:54mm;width:170mm;font-size:var(--t-p);line-height:1.5;color:var(--testo)}
+.dub .pannello{left:8mm;right:8mm;top:74mm;height:96mm}
+.dubbi{position:absolute;left:13mm;right:13mm;top:82mm;display:grid;grid-template-columns:repeat(3,1fr);column-gap:0}
+.dubbi>div{padding:0 3.4mm;border-left:.25mm solid var(--filo)}
+.dubbi>div:first-child{padding-left:0;border-left:0}
+.dubbi>div:last-child{padding-right:0}
+.dubbi .nn2{font-family:var(--mono);font-size:var(--t-cap);font-weight:600;color:var(--accento);letter-spacing:.4pt}
+.dubbi h3{font-size:var(--t-h3);font-weight:600;letter-spacing:-.4pt;line-height:1.15;margin-top:1.2mm;color:var(--nero)}
+.dubbi .ris2{font-family:var(--mono);font-size:var(--t-cap);letter-spacing:.3pt;text-transform:uppercase;color:var(--testo);margin-top:1.4mm}
+.dubbi .coppia{display:flex;gap:3mm;margin-top:5mm}
+.dubbi .coppia img{display:block;width:41mm;height:51.25mm;object-fit:cover}
+/* slide 10 · estetica: creatività grande annotata con le linee guida */
+.lg .alto{position:absolute;left:16mm;right:16mm;top:23mm;display:flex;justify-content:space-between;align-items:flex-end}
+.lg .alto .cliente{margin-top:2mm}
+.lg .alto .dati{color:var(--grigio);text-align:right;padding-bottom:1.6mm}
+.lg .pannello{left:92mm;right:8mm;top:50mm;height:124mm}
+.lg .sx{position:absolute;left:16mm;top:52mm;width:68mm}
+.lg .sx .p{font-size:var(--t-p);line-height:1.5}
+.lg .sx .etichetta+.p,.lg .sx .etichetta+ol{margin-top:1.4mm}
+.lg .sx .etichetta{margin-top:5mm}
+.lg .sx .etichetta:first-child{margin-top:0}
+.lg-regole{list-style:none;counter-reset:lgr}
+.lg-regole li{counter-increment:lgr;position:relative;padding-left:6.4mm;font-size:var(--t-p);line-height:1.4;color:var(--nero);margin-bottom:2.2mm}
+.lg-regole li:before,.num{content:counter(lgr);position:absolute;left:0;top:-.2mm;width:4.4mm;height:4.4mm;border-radius:50%;background:var(--accento);color:var(--carta);font-family:var(--mono);font-size:var(--t-cap);font-weight:600;display:flex;align-items:center;justify-content:center}
+.lg-regole li span{display:none}
+.lg .lg-flusso{margin-top:4mm;font-size:var(--t-p);line-height:1.5;color:var(--testo)}
+.lg .rimando{display:inline-block;margin-top:3mm;font-family:var(--mono);font-size:var(--t-et);letter-spacing:.4pt;text-transform:uppercase;color:var(--accento);font-weight:600;text-decoration:none;border-bottom:.25mm solid var(--accento);padding-bottom:.4mm}
+.lg .big{position:absolute;left:100mm;top:58mm}
+.lg .big img{display:block;width:96mm;height:96mm}
+.lg .big .num{position:absolute;z-index:2;width:5.4mm;height:5.4mm;font-size:var(--t-p);box-shadow:0 0 0 .7mm #fff}
+.lg .griglia4{position:absolute;left:204mm;top:58mm;display:grid;grid-template-columns:38mm 38mm;column-gap:4mm;row-gap:12mm}
+.lg .griglia4 img{display:block;width:38mm;height:38mm}
+/* slide 09 · formazione: insiemi annidati */
+.ins .alto{position:absolute;left:16mm;right:16mm;top:23mm}
+.ins .alto .cliente{margin-top:2mm}
+.insieme{position:absolute;left:10mm;right:10mm;top:56mm;border:.3mm solid var(--nero);border-radius:9mm;background:var(--sabbia);padding:9mm 5mm 5mm}
+.insieme>.nome,.sotto>.nome{position:absolute;top:0;transform:translateY(-50%);left:7mm;font-family:var(--mono);font-size:var(--t-et);font-weight:600;letter-spacing:.6pt;text-transform:uppercase;color:var(--nero);background:var(--fondo);padding:.6mm 2.4mm;border:.3mm solid var(--nero);border-radius:99mm}
+.insieme>.comune{font-family:var(--mono);font-size:var(--t-et);letter-spacing:.3pt;text-transform:uppercase;color:var(--testo);padding:0 2mm}
+.insieme>.comune b{color:var(--nero);font-weight:600;margin-right:1.6mm}
+.insieme .due{display:grid;grid-template-columns:1fr 1fr;gap:6mm;margin-top:9mm}
+.sotto{position:relative;border:.25mm solid var(--nero);border-radius:6mm;background:var(--carta);padding:8mm 5mm 9mm}
+.sotto.b2c{background:var(--carta)}
+.sotto>.nome{left:5mm;background:var(--carta);font-size:var(--t-cap)}
+.sotto.b2c>.nome{background:var(--carta)}
+.sotto dl{display:grid;grid-template-columns:20mm 1fr;row-gap:1.3mm;font-size:var(--t-p);line-height:1.35;color:var(--nero)}
+.sotto dt{font-family:var(--mono);font-size:var(--t-cap);letter-spacing:.4pt;text-transform:uppercase;color:var(--grigio);padding-top:.5mm}
+.sotto .tre{display:flex;gap:3mm;margin-top:5mm}
+.sotto .tre img{display:block;width:38.2mm;height:47.75mm;object-fit:cover}
+.sotto .nota2{position:absolute;left:5mm;right:5mm;bottom:2.4mm;font-size:var(--t-cap);color:var(--testo)}
+/* slide 08 · webinar: creative grandi al centro, scaletta verticale */
+.wb .alto{position:absolute;left:16mm;right:16mm;top:23mm}
+.wb .alto .cliente{margin-top:2mm}
+.wb .pannello{left:8mm;right:8mm;top:44mm;height:94mm}
+.wb .vis{position:absolute;left:0;right:0;top:50mm;display:flex;justify-content:center;gap:9mm;z-index:1}
+.wb .vis .yt img{display:block;width:135mm;height:76mm;object-fit:cover}
+.wb .vis .ev1 img{display:block;width:60.8mm;height:76mm;object-fit:cover}
+.wb .basso{position:absolute;left:16mm;right:16mm;top:145mm;display:grid;grid-template-columns:118mm 1fr;column-gap:12mm}
+.wb .basso .p{font-size:var(--t-p);line-height:1.55}
+.scaletta{position:relative;padding-left:7mm}
+.scaletta li:not(:last-child):after{content:"";position:absolute;left:-5.95mm;top:3.1mm;bottom:-.9mm;border-left:.25mm solid var(--grigio)}
+.scaletta li{list-style:none;position:relative;padding-bottom:2mm}
+.scaletta li:before{content:"";position:absolute;left:-7mm;top:.9mm;width:2.2mm;height:2.2mm;border-radius:50%;background:var(--fondo);border:.3mm solid var(--nero);box-sizing:border-box}
+.scaletta .r1{display:flex;gap:2.4mm;align-items:baseline}
+.scaletta .r1 .mono{color:var(--grigio);font-size:var(--t-cap)}
+.scaletta .r1 b{font-size:var(--t-p);font-weight:600;letter-spacing:-.2pt;color:var(--nero)}
+.scaletta p{font-size:var(--t-p);line-height:1.4;color:var(--testo);margin-top:.4mm}
+.scaletta li.data{padding-bottom:0}
+.scaletta li.data:before{background:var(--accento);border-color:var(--accento)}
+.scaletta li.data b{font-size:var(--t-p);font-weight:600;color:var(--accento)}
+.web .sx{position:absolute;left:16mm;top:27mm;width:128mm}
+.web .sx .p{margin-top:5mm}
+.web .vis{position:absolute;right:16mm;top:30mm;width:124mm;display:flex;gap:7mm;align-items:flex-end}
+.web .vis .ev1 img{width:42mm;height:52.5mm}
+.web .vis .yt img{width:75mm;height:42.2mm}
+.web .pannello{left:8mm;right:8mm;bottom:8mm;height:84mm}
+.tappe{position:absolute;left:16mm;right:16mm;top:154mm;display:grid;grid-template-columns:repeat(4,1fr);gap:7mm}
+.tappe>div{position:relative;padding-top:4mm}
+.tappe>div:before{content:"";position:absolute;left:0;right:-7mm;top:0;border-top:.25mm solid var(--grigio)}
+.tappe>div:last-child:before{right:0}
+.tappe>div:after{content:"";position:absolute;left:0;top:-1.1mm;width:2.2mm;height:2.2mm;border-radius:50%;background:var(--fondo);border:.3mm solid var(--nero)}
+.tappe>div.ora:after{background:var(--accento);border-color:var(--accento)}
+.tappe .mono{color:var(--grigio)}
+.tappe h3{font-size:var(--t-h3);font-weight:600;letter-spacing:-.2pt;margin-top:1mm;line-height:1.2}
+.tappe p{font-size:var(--t-p);color:var(--testo);margin-top:.8mm;line-height:1.45}
+.web .numeri{position:absolute;left:16mm;right:16mm;top:130mm;display:grid;grid-template-columns:repeat(4,1fr);gap:7mm;align-items:end}
+.web .numeri strong{display:block;font-size:var(--t-num);font-weight:600;letter-spacing:-1pt;line-height:1}
+.web .numeri div:first-child strong{color:var(--accento)}
+.web .numeri span{display:block;font-family:var(--mono);font-size:var(--t-et);letter-spacing:.3pt;text-transform:uppercase;color:var(--testo);margin-top:1.6mm}
+
+/* ===== VIDEO ===== */
+.vid .alto{position:absolute;left:16mm;right:16mm;top:27mm;display:grid;grid-template-columns:150mm 1fr;gap:14mm;align-items:end}
+.vid .pannello{left:8mm;right:8mm;bottom:8mm;top:70mm}
+.video{position:absolute;left:16mm;right:16mm;top:76mm;display:grid;grid-template-columns:repeat(4,1fr);gap:12mm}
+.video .v{position:relative}
+.video img{height:88mm;width:auto;aspect-ratio:9/16;object-fit:cover;border-radius:var(--r-img);box-shadow:var(--e2)}
+.video .n{display:flex;justify-content:space-between;margin-top:3mm;border-top:.25mm solid var(--nero);padding-top:1.5mm;width:49.5mm}
+.video .n span{color:var(--testo);white-space:nowrap;margin-left:2mm}
+.video p{font-size:var(--t-p);line-height:1.35;margin-top:1.4mm;letter-spacing:-.1pt;width:49.5mm}
+
+/* ===== STUDIO CREATIVO ===== */
+.stu .alto{position:absolute;left:16mm;right:16mm;top:27mm;display:grid;grid-template-columns:150mm 1fr;gap:14mm;align-items:end}
+.stu .pannello{left:8mm;right:8mm;top:84mm;height:64mm}
+.flusso{position:absolute;left:16mm;right:16mm;top:95mm;display:grid;grid-template-columns:repeat(6,1fr);gap:5mm}
+.step{position:relative;padding:3mm 3.2mm 3.6mm;min-height:41mm}
+.step+.step:before{content:"";position:absolute;left:-5mm;top:6mm;width:5mm;border-top:.25mm solid var(--grigio)}
+.step .mono{color:var(--grigio)}
+.step h3{font-size:var(--t-h3);font-weight:600;letter-spacing:-.25pt;margin:2.2mm 0 1.2mm;line-height:1.15}
+.step p{font-size:var(--t-p);line-height:1.45;color:var(--testo)}
+.step.io{background:linear-gradient(160deg,var(--pesca),var(--carta) 75%);box-shadow:0 0 0 .3mm rgba(220,118,80,.55),0 2mm 7mm rgba(220,118,80,.28)}
+.step.io .mono{color:var(--accento);font-weight:600}
+.regole{position:absolute;left:16mm;right:16mm;bottom:22mm;display:grid;grid-template-columns:repeat(3,1fr);gap:10mm}
+.regole div{border-top:.25mm solid var(--nero);padding-top:2.4mm}
+.regole h3{font-size:var(--t-h3);font-weight:600;letter-spacing:-.2pt}
+.regole p{font-size:var(--t-p);color:var(--testo);margin-top:1.2mm;line-height:1.5}
+
+.reg .sx{position:absolute;left:16mm;top:27mm;bottom:22mm;width:160mm;display:flex;flex-direction:column}
+.reg .sx .p{margin-top:5mm;max-width:140mm}
+.pd{margin-top:8mm;flex:1;display:grid;grid-auto-rows:1fr;gap:5mm}
+.pd>div{padding:4.4mm 5.6mm 4.6mm;display:flex;flex-direction:column;justify-content:center}
+.pd .mono{color:var(--grigio);display:block;margin-bottom:1.8mm}
+.pd p{display:grid;grid-template-columns:13mm 1fr;gap:2mm;font-size:var(--t-lead);line-height:1.35;letter-spacing:-.15pt}
+.pd p+p{margin-top:1mm}
+.pd p:before{font-family:var(--mono);font-size:var(--t-cap);letter-spacing:.5pt;text-transform:uppercase;padding-top:1.3mm}
+.pd .prima{color:var(--grigio)}
+.pd .prima:before{content:"Prima"}
+.pd .prima s{text-decoration-thickness:.25mm}
+.pd .dopo{font-weight:600}
+.pd .dopo:before{content:"Dopo";color:var(--accento);font-weight:600}
+.reg .pannello{right:8mm;top:8mm;bottom:8mm;width:92mm}
+.reg .dx{position:absolute;right:16mm;width:72mm;top:27mm;bottom:22mm;display:flex;flex-direction:column}
+.controlli>div{padding:2.8mm 0 3mm;border-top:.25mm solid var(--filo)}
+.controlli>div:first-of-type{border-top:.25mm solid var(--nero)}
+.controlli h3{font-size:var(--t-h3);font-weight:600;letter-spacing:-.2pt}
+.controlli p{font-size:var(--t-p);color:var(--testo);margin-top:.8mm;line-height:1.45}
+.citazione{margin-top:auto;padding:4.6mm 5mm;font-size:var(--t-lead);font-weight:500;line-height:1.4;letter-spacing:-.2pt;border-radius:var(--r-card);background:linear-gradient(155deg,var(--pesca),var(--carta) 70%);box-shadow:var(--e1);border:.25mm solid rgba(220,118,80,.16)}
+
+/* ===== CHI SONO ===== */
+.chi-p .sx{position:absolute;left:16mm;top:27mm;width:154mm}
+.chi-p .sx .p{font-size:var(--t-lead);line-height:1.56;margin-top:6mm}
+.chi-p .dom{position:absolute;right:16mm;top:27mm;width:84mm;padding:4mm 5mm}
+.dom>div{padding:2.4mm 0;border-top:.25mm solid var(--filo)}
+.dom>div:first-of-type{border-top:.25mm solid var(--nero)}
+.dom h3{font-size:var(--t-h3);font-weight:600;letter-spacing:-.2pt}
+.dom p{font-size:var(--t-p);color:var(--testo);margin-top:.5mm}
+.chi-p .pannello{left:8mm;right:8mm;bottom:8mm;height:66mm}
+.cifre{position:absolute;left:16mm;right:16mm;bottom:25mm;display:grid;grid-template-columns:repeat(4,1fr);gap:7mm}
+.cifre div{border-top:.25mm solid var(--nero);padding-top:3mm}
+.cifre b{display:block;font-size:var(--t-h2);font-weight:600;letter-spacing:-1.4pt;line-height:1}
+.cifre div:first-child b{color:var(--accento)}
+.cifre span{display:block;font-family:var(--mono);font-size:var(--t-et);letter-spacing:.4pt;text-transform:uppercase;color:var(--testo);margin-top:2.2mm;line-height:1.45}
+
+/* ===== CONTATTI ===== */
+.fine .pannello{right:8mm;top:8mm;bottom:8mm;width:118mm;background:radial-gradient(circle at 50% 50%,rgba(220,118,80,.32),rgba(220,118,80,0) 62%),var(--sabbia)}
+.fine h2{position:absolute;left:16mm;top:0;bottom:0;display:flex;align-items:center;width:142mm;font-size:var(--t-h2);letter-spacing:-1.4pt;line-height:1.08}
+.fine .cont{position:absolute;right:24mm;top:0;bottom:0;width:86mm;display:grid;gap:4mm;align-content:center}
+.fine .cont>div{padding:3.8mm 4.6mm}
+.fine .cont .mono{color:var(--grigio);display:block;margin-bottom:1mm}
+.fine .cont a,.fine .cont p{font-size:var(--t-lead);font-weight:500;letter-spacing:-.2pt}
+.fine .cont a{color:var(--blu);border-bottom:.3mm solid var(--blu)}
+
+
+
+/* metodo 8/12: lo schema si allarga in basso a sinistra fino quasi ai quattro passi */
+.met .schema{top:24mm;width:172mm;padding:6mm 7mm 5mm}
+.met .sx{width:84mm}
+.met .angoli{gap:4mm;justify-content:space-between}
+.met .pila{width:50mm;height:61mm}
+.met .pila img{width:36mm;height:45mm}
+.met .pila img:nth-child(2){left:14mm;top:16mm}
+.met .pila.una img{left:7mm;top:8mm}
+.met .rami{height:9mm}
+
+/* 08 · il webinar come calendario (8/12) */
+.wb2 .alto{position:absolute;left:16mm;right:16mm;top:23mm}
+.wb2 .alto .cliente{margin-top:2mm}
+.wb2 .cal{position:absolute;left:8mm;right:8mm;top:44mm;height:80mm;background:var(--sabbia);border-radius:var(--r-pan);display:grid;grid-template-columns:repeat(5,1fr);column-gap:4mm;padding:8mm 8mm 6mm}
+.wb2 .cal-filo{position:absolute;left:8mm;right:8mm;top:19.6mm;height:.3mm;background:var(--nero);opacity:.35}
+.wb2 .g{position:relative;display:flex;flex-direction:column;padding:0 1mm}
+.wb2 .quando{font-family:var(--mono);font-size:var(--t-cap);letter-spacing:.5pt;text-transform:uppercase;color:var(--testo);height:7mm}
+.wb2 .pt{display:block;width:3.4mm;height:3.4mm;border-radius:50%;background:var(--sabbia);border:.35mm solid var(--nero);margin:2.6mm 0 4mm;position:relative;z-index:1}
+.wb2 .n{font-family:var(--mono);font-size:var(--t-et);font-weight:500;color:var(--arancio);letter-spacing:.5pt}
+.wb2 .g h4{font-size:var(--t-h3);font-weight:600;letter-spacing:-.3pt;line-height:1.2;color:var(--nero);margin:1.2mm 0 3mm}
+.wb2 .g ul{list-style:none;margin:0;padding:0;border-top:.25mm solid var(--filo)}
+.wb2 .g li{font-size:var(--t-p);line-height:1.4;color:var(--testo);padding:1.6mm 0;border-bottom:.25mm solid var(--filo)}
+.wb2 .g.oggi .pt{background:var(--arancio);border-color:var(--arancio);box-shadow:0 0 0 1.6mm rgba(220,118,80,.22)}
+.wb2 .g.oggi h4{color:var(--arancio)}
+.wb2 .g.oggi li:first-child{color:var(--nero);font-weight:600}
+.wb2 .basso{position:absolute;left:16mm;right:16mm;top:133mm;display:flex;justify-content:space-between;align-items:flex-start;gap:12mm}
+.wb2 .basso .p{width:110mm;font-size:var(--t-lead);line-height:1.5;color:var(--nero)}
+.wb2 .cop2{display:flex;gap:6mm;align-items:flex-start}
+.wb2 .cop2 .yt img{display:block;width:85mm;height:48mm;object-fit:cover}
+.wb2 .cop2 .ev1 img{display:block;width:38.4mm;height:48mm;object-fit:cover}
+
+/* 09 · formazione in due blocchi separati (8/12) */
+.fo2 .alto{position:absolute;left:16mm;right:16mm;top:23mm}
+.fo2 .alto .cliente{margin-top:2mm}
+.fo2 .blocchi{position:absolute;left:8mm;right:8mm;top:46mm;bottom:20mm;display:grid;grid-template-columns:1fr 1fr;column-gap:6mm}
+.fo2 .blocco{background:var(--sabbia);border-radius:var(--r-pan);padding:6mm 7mm}
+.fo2 .b-tit{display:flex;align-items:center;gap:3mm;font-size:var(--t-num);font-weight:600;letter-spacing:-.8pt;line-height:1;color:var(--nero)}
+.fo2 .b-tit span{font-family:var(--mono);font-size:var(--t-et);font-weight:600;letter-spacing:.6pt;color:var(--arancio);border:.3mm solid var(--arancio);border-radius:99mm;padding:.6mm 2.4mm .5mm}
+.fo2 .b-corpo{display:flex;gap:6mm;margin-top:6mm}
+.fo2 .col-tel{position:relative;width:47mm;height:113mm;flex:none}
+.fo2 .tel{left:0;top:0;width:47mm;border-radius:9mm}
+.fo2 .tel-schermo{border-radius:7.6mm}
+.fo2 .tel-guida{left:0;right:0;top:104.5mm;flex-direction:column;align-items:flex-start;gap:1.4mm;font-size:var(--t-cap)}
+.fo2 .tel .tel-fr.sx{left:1.5mm}.fo2 .tel .tel-fr.dx{right:1.5mm}
+.fo2 .b-dx{flex:1;display:flex;flex-direction:column}
+.fo2 dl{display:grid;grid-template-columns:17mm 1fr;row-gap:1.6mm;column-gap:3mm;font-size:var(--t-p);line-height:1.35}
+.fo2 dt{font-family:var(--mono);font-size:var(--t-cap);letter-spacing:.4pt;text-transform:uppercase;color:var(--grigio);padding-top:.5mm}
+.fo2 dd{color:var(--nero);margin:0}
+.fo2 .b-crea{display:flex;gap:5mm;margin-top:auto}
+.fo2 .b-crea .crea img{display:block;width:32mm;height:40mm;object-fit:cover}
+.fo2 .b-crea figcaption{position:static;padding-top:1.6mm}
+.fo2 .tel-barra{height:7.4mm;padding:0 5.4mm;font-size:6.4pt}
+.fo2 .p-testa{padding:1.6mm 2.4mm;gap:1.6mm}
+.fo2 .p-testa .av{width:5.4mm;height:5.4mm;font-size:6.4pt}
+.fo2 .p-testa b{font-size:6.6pt}.fo2 .p-testa em{font-size:6pt}
+.fo2 .p-txt{font-size:6.4pt;padding:1mm 2.4mm 1.6mm}
+.fo2 .p-cta{font-size:6.4pt;white-space:nowrap;gap:2mm}
+.fo2 .p-cta.ig,.fo2 .p-cta.fb{padding:1.6mm 2.4mm}
+.fo2 .p-cta.fb span{font-size:6pt;overflow:hidden;text-overflow:ellipsis}
+.fo2 .p-cta.fb b{padding:.8mm 1.8mm}
+.fo2 .p-icone{gap:2.4mm;padding:1.6mm 2.4mm .4mm}.fo2 .p-icone svg{width:4.4mm;height:4.4mm}
+.fo2 .p-reaz{padding:1.8mm 2.4mm;font-size:6pt}
+
+/* 10 · la creativa annotata dentro il telefono (8/12) */
+.lg2 .pannello{top:50mm;height:136mm}
+.tel-lg{position:absolute;left:102mm;top:56mm;width:52mm;height:128mm}
+.tel-lg .tel{left:0;top:0;width:52mm;border-radius:10mm}
+.tel-lg .tel-schermo{border-radius:8.6mm}
+.tel-lg .tel-guida{left:0;right:0;top:115mm;flex-direction:column;align-items:flex-start;gap:1.4mm;font-size:var(--t-cap)}
+.tel-lg .tel .tel-fr.sx{left:1.5mm}.tel-lg .tel .tel-fr.dx{right:1.5mm}
+.ann{position:relative}
+.ann .num{position:absolute;z-index:2;width:4.6mm;height:4.6mm;margin:-2.3mm 0 0 -2.3mm;font-size:var(--t-cap);box-shadow:0 0 0 .6mm #fff}
+.lg2 .griglia4{left:166mm;top:56mm;grid-template-columns:52mm 52mm;column-gap:7mm;row-gap:13mm}
+.lg2 .griglia4 img{width:52mm;height:52mm}
+
+/* 11 · tre telefoni, uno per angle (8/12) */
+.dub2 .strat2{top:45mm}
+.dub2 .pannello{top:58mm;height:130mm}
+.dub2 .dubbi{top:64mm}
+.dub2 .dubbi>div{padding:0 4.6mm}
+.dub2 .dubbi .coppia{gap:5mm;margin-top:4mm;align-items:flex-start}
+.dub2 .col-tel{position:relative;width:40mm;height:97mm;flex:none}
+.dub2 .tel{left:0;top:0;width:40mm;border-radius:8mm;padding:1.3mm}
+.dub2 .tel-schermo{border-radius:6.8mm}
+.dub2 .tel-guida{left:0;right:0;top:89mm;flex-direction:column;align-items:flex-start;gap:1.2mm;font-size:var(--t-cap)}
+.dub2 .tel .tel-fr{width:7mm;height:7mm;font-size:10pt}
+.dub2 .tel .tel-fr.sx{left:1mm}.dub2 .tel .tel-fr.dx{right:1mm}
+.dub2 .ferme{display:flex;flex-direction:column;gap:9mm}
+.dub2 .dubbi .coppia .ferme img{width:33mm;height:41.25mm}
+.dub2 .ferme figcaption{position:static;padding-top:1.4mm}
+.dub2 .tel-barra{height:6.4mm;padding:0 4.6mm;font-size:5.8pt}
+.dub2 .tel-barra:after{top:1.8mm;height:3.4mm}
+.dub2 .p-testa{padding:1.3mm 2mm;gap:1.4mm}
+.dub2 .p-testa .av{width:4.6mm;height:4.6mm;font-size:5.6pt}
+.dub2 .p-testa b{font-size:5.8pt}.dub2 .p-testa em{font-size:5.4pt}
+.dub2 .p-txt{font-size:5.8pt;padding:.8mm 2mm 1.3mm}
+.dub2 .p-cta{font-size:5.8pt;white-space:nowrap;gap:1.6mm}
+.dub2 .p-cta.ig,.dub2 .p-cta.fb{padding:1.4mm 2mm}
+.dub2 .p-cta.fb span{font-size:5.4pt;overflow:hidden;text-overflow:ellipsis}
+.dub2 .p-cta.fb b{padding:.6mm 1.4mm}
+.dub2 .p-icone{gap:2mm;padding:1.4mm 2mm .3mm}.dub2 .p-icone svg{width:3.8mm;height:3.8mm}
+.dub2 .p-reaz{padding:1.4mm 2mm;font-size:5.4pt}
+
+/* 12 · ogni video nel suo telefono (8/12) */
+.vid2 .pannello{top:62mm}
+.vid2 .video{top:68mm}
+.telv{position:relative;width:46mm;aspect-ratio:9/19.5;background:var(--scuro);border-radius:9mm;padding:1.4mm;box-shadow:0 .4mm 1mm rgba(43,32,25,.25),0 5mm 14mm rgba(43,32,25,.3),inset 0 0 0 .3mm rgba(237,227,212,.16)}
+.telv img,.vid2 .video .telv img{position:absolute;left:1.4mm;top:1.4mm;display:block;width:calc(100% - 2.8mm);height:calc(100% - 2.8mm);aspect-ratio:auto;object-fit:cover;border-radius:7.8mm;box-shadow:none}
+.telv .tel-barra{position:absolute;left:1.4mm;right:1.4mm;top:1.4mm;z-index:2;color:#fff;height:7mm;padding:0 5mm;font-size:6.2pt}
+.telv .tel-barra i{border-color:#fff}
+.telv .tel-barra:after{top:1.9mm;height:3.4mm}
+.vid2 .video .n,.vid2 .video p{width:46mm}
+.vid2 .gioca{left:50%!important;top:50%!important}
+
+/* ===== 16 · STUDIO DAL VIVO ===== */
+.viv .pannello{right:8mm;top:8mm;bottom:8mm;width:186mm}
+.viv .sx{position:absolute;left:16mm;top:27mm;width:80mm}
+.viv .sx .p{margin-top:5mm}
+.viv-cifre{margin-top:7mm;display:flex;flex-direction:column;gap:3.4mm}
+.viv-cifre div{display:flex;align-items:baseline;gap:4mm;border-top:.3mm solid var(--filo);padding-top:2.6mm}
+.viv-cifre b{font:600 var(--t-num2) var(--sans);letter-spacing:-.8pt;min-width:13mm;color:var(--nero)}
+.viv-cifre div:first-child b{color:var(--arancio)}
+.viv-cifre span{font-family:var(--mono);font-size:var(--t-cap);letter-spacing:.4pt;text-transform:uppercase;line-height:1.45;color:var(--testo)}
+.tasto{display:inline-flex;align-items:center;gap:3mm;margin-top:9mm;background:var(--arancio);color:#fff;font:600 var(--t-p) var(--sans);letter-spacing:-.1pt;padding:3.6mm 6mm;border-radius:99mm;text-decoration:none;box-shadow:0 .4mm 1mm rgba(43,32,25,.2),0 3mm 8mm rgba(220,118,80,.28)}
+.tasto span{font-size:1.15em;line-height:1}
+.viv-nota{margin-top:3mm;font-size:var(--t-cap);letter-spacing:.4pt;text-transform:uppercase;color:var(--grigio)}
+.viv .pc{position:absolute;left:114mm;top:30mm;width:146mm}
+.pc-schermo{background:var(--scuro);border-radius:3.4mm;padding:2.6mm 2.6mm 5.2mm;box-shadow:0 .4mm 1mm rgba(43,32,25,.25),0 6mm 16mm rgba(43,32,25,.28)}
+.pc-schermo img{display:block;width:100%;aspect-ratio:16/10;border-radius:1mm}
+.pc-collo{width:20mm;height:11mm;margin:0 auto;background:linear-gradient(#3a2c22,#2b2019)}
+.pc-base{width:58mm;height:3mm;margin:0 auto;background:var(--scuro);border-radius:1.4mm 1.4mm .6mm .6mm}
+.viv-et{margin-top:3mm;font-size:var(--t-cap);letter-spacing:.5pt;text-transform:uppercase;color:var(--testo)}
+.viv .pc .viv-et{text-align:left}
+.viv-tel{position:absolute;left:238mm;top:78mm;width:42mm}
+.viv-tel .telv{width:42mm}
+/* ===== IL TELEFONO · componente unico (8/12, v2) =====
+   Solo la schermata, niente marchi. Dentro, ogni creativa è un'inserzione nel feed: .post.ig (Instagram) o .post.fb (Facebook).
+   Generato da generale/telefono.py. Online le inserzioni scorrono (interattivo-v2.js); nel PDF si vede la prima. */
+.tel{position:absolute;aspect-ratio:9/19.5;background:var(--scuro);border-radius:11mm;padding:1.6mm;box-shadow:0 .4mm 1mm rgba(43,32,25,.25),0 5mm 14mm rgba(43,32,25,.3),inset 0 0 0 .3mm rgba(237,227,212,.16);z-index:2}
+.tel-schermo{position:relative;height:100%;border-radius:9.6mm;background:var(--carta);overflow:hidden;color:var(--scuro)}
+.tel-barra{height:9mm;display:flex;align-items:center;justify-content:space-between;padding:0 7mm;font:600 7.4pt var(--sans)}
+.tel-barra i{width:5mm;height:2.2mm;border-radius:.6mm;border:.3mm solid var(--scuro)}
+.tel-barra:after{content:"";position:absolute;top:2.4mm;left:50%;transform:translateX(-50%);width:22%;height:4.4mm;border-radius:3mm;background:var(--scuro)}
+.tel-traccia{position:relative;width:100%}
+.post{position:absolute;left:0;right:0;top:0;opacity:0;transition:opacity .6s ease;background:var(--carta)}
+.post:first-child{position:relative;opacity:1}
+.post img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.p-testa{display:flex;align-items:center;gap:2mm;padding:2mm 3mm}
+.p-testa .av{width:6.4mm;height:6.4mm;border-radius:50%;background:var(--arancio);color:var(--chiaro);font:600 7.4pt var(--sans);display:flex;align-items:center;justify-content:center;font-style:normal;box-shadow:0 0 0 .5mm var(--carta),0 0 0 .8mm var(--arancio)}
+.p-testa span{display:flex;flex-direction:column;line-height:1.2}
+.p-testa b{font:600 7.4pt var(--sans)}
+.p-testa em{font:400 6.8pt var(--sans);font-style:normal;color:var(--grigio)}
+.p-txt{font:400 7.4pt/1.35 var(--sans);color:var(--scuro);padding:1.4mm 3mm 2mm;margin:0;display:block}
+.p-txt b{font-weight:600}
+.p-cta{display:flex;align-items:center;justify-content:space-between;font:600 7.4pt var(--sans)}
+.p-cta.ig{padding:2.2mm 3mm;border-bottom:.25mm solid var(--filo);color:var(--scuro)}
+.p-cta.ig span{font-size:10pt;line-height:1}
+.p-cta.fb{background:var(--sabbia);padding:2mm 3mm}
+.p-cta.fb span{font-weight:400;color:var(--testo);font-size:6.8pt}
+.p-cta.fb b{background:var(--chiaro);border:.25mm solid var(--filo);border-radius:1mm;padding:1mm 2.4mm;font-weight:600}
+.p-icone{display:flex;gap:3mm;padding:2mm 3mm .6mm;align-items:center}
+.p-icone svg{width:5.2mm;height:5.2mm;fill:none;stroke:var(--scuro);stroke-width:1.7;stroke-linejoin:round}
+.p-icone .sp{flex:1}
+.p-reaz{display:flex;justify-content:space-around;padding:2.2mm 3mm;border-top:.25mm solid var(--filo);font:500 6.8pt var(--sans);color:var(--testo)}
+/* sopra il telefono: angle che si sta guardando + invito */
+.tel-guida{position:absolute;display:flex;justify-content:space-between;align-items:center;gap:4mm;font:500 var(--t-et) var(--mono);letter-spacing:.4pt;text-transform:uppercase;z-index:3}
+.tel-nome{color:var(--nero)}
+.tel-invito{color:var(--arancio);border-bottom:.25mm solid var(--arancio);padding-bottom:.4mm}
+/* online */
+.tel .tel-fr{position:absolute;top:44%;width:9mm;height:9mm;border-radius:50%;border:.3mm solid var(--arancio);background:var(--chiaro);color:var(--arancio);font:600 12pt var(--sans);cursor:pointer;display:none;z-index:4;box-shadow:var(--e1)}
+.tel .tel-fr.sx{left:-12mm}.tel .tel-fr.dx{right:-12mm}
+.tel.vivo .tel-fr{display:block}
+.tel.vivo .post{opacity:0}.tel.vivo .post.on{opacity:1}
+.tel.vivo .tel-traccia{touch-action:pan-y}
+.tel.vivo .post img{cursor:zoom-in;-webkit-user-drag:none;user-select:none}
+.tel-invito.vivo{background:var(--arancio);color:var(--chiaro);border:0;padding:1.2mm 2.6mm;border-radius:4mm;cursor:pointer;transition:opacity .4s}
+.tel-invito.via{opacity:0;pointer-events:none}
+/* copertina: il telefono più grande, appoggiato in basso e tagliato dal bordo del pannello */
+.cop .pannello{overflow:hidden}
+.cop .vetrina{position:absolute;right:8mm;top:8mm;bottom:8mm;width:141mm;overflow:hidden;border-radius:var(--r-pan);z-index:1}
+.cop .vetrina .tel-guida{left:12mm;right:12mm;top:8mm}
+.cop .vetrina .tel{left:12.5mm;top:18mm;width:116mm}
+/* telefono nelle slide dei clienti: colonna del telefono + creative ferme accanto (2 colonne) */
+.post.q img{aspect-ratio:1/1}
+.post.t img{aspect-ratio:3/4}
+/* il telefono resta chiaro anche sulle pagine scure */
+.pag.scuro .tel{--carta:#f6efe4;--sabbia:#e2d4c0;--nero:#2b2019;--testo:#574639;--grigio:#8c7764;--filo:#d5c4ad;--pesca:#f6efe4}
+.tel-nome .winner{font-style:normal;font-size:var(--t-cap);margin-right:1.6mm}
+.ev .scena{position:absolute;top:24mm;width:136mm;display:flex;gap:7mm;align-items:flex-start}
+.ev.dx .scena{right:15mm}
+.ev.sx .scena{left:15mm}
+.scena .col-tel{position:relative;width:62mm;flex:none;height:160mm}
+.scena .tel{left:0;top:0;width:62mm}
+.scena .tel-guida{left:0;right:0;top:138.5mm;flex-direction:column;align-items:flex-start;gap:2mm;font-size:var(--t-cap)}
+.scena .tel .tel-fr.sx{left:2mm}.scena .tel .tel-fr.dx{right:2mm}
+.scena .mini{display:flex;flex-direction:column;gap:4.5mm;width:63mm}
+.scena .gr{display:grid;grid-template-columns:29mm 29mm;column-gap:5mm}
+.scena .gr-t{grid-column:1/3;display:flex;align-items:center;gap:2mm;border-top:.25mm solid var(--nero);padding-top:1.6mm;margin-bottom:2.6mm;font-family:var(--mono);font-size:var(--t-et);font-weight:600;letter-spacing:.5pt;text-transform:uppercase;color:var(--nero)}
+.scena .gr-t span{font-weight:400;font-size:var(--t-cap);color:var(--grigio)}
+.scena .gr-t .altro{margin:0 0 0 auto;font-style:normal;font-size:var(--t-cap)}
+.scena .gr .crea img{width:29mm;height:36.25mm;object-fit:cover;display:block}
+.scena .gr figcaption{position:static;padding-top:1.4mm;right:auto;width:29mm}
+.scena .gr.solo .crea{grid-column:1/3;display:flex;align-items:flex-end;gap:5mm}
+.scena .gr.solo figcaption,.scena .gr.tre .crea:last-child figcaption{padding:0;width:auto}
+.ev.sx .scena{flex-direction:row-reverse}
+.scena .gr.due .gr-t{grid-column:auto;flex-wrap:wrap;align-items:flex-start;align-content:flex-start;row-gap:1.2mm}
+.scena .gr.due .gr-t .altro{margin:0}
+.scena .gr.tre{row-gap:4mm}
+.scena .gr.tre .gr-t{margin-bottom:-1.4mm}
+.scena .gr.tre .crea:last-child{grid-column:1/3;display:flex;align-items:flex-end;gap:5mm}
+.scena .gr.tre .crea:last-child figcaption{padding:0}
+/* lead totali: primo dato della riga in alto, in grande */
+.ev .testo{width:114mm}
+.fatti span{white-space:nowrap;padding-left:2.6mm;padding-right:2.6mm}
+.fatti span.lt{font-size:var(--t-num2);font-weight:600;letter-spacing:-.5pt;color:var(--nero);line-height:1.05}
+
+/* PAGINE SCURE 8/12 · marrone scuro: ritmo nello scorrimento e peso alle pagine chiave */
+.pag.scuro{--fondo:var(--scuro);--sabbia:#3a2c22;--carta:#413228;--nero:var(--chiaro);--testo:#cdbda8;--grigio:#9c8774;--filo:#4f3e31;--pesca:#413228;--alone:rgba(220,118,80,.2);color:var(--nero)}
+.pag.scuro .crea img,.pag.scuro .big img{box-shadow:0 1mm 4mm rgba(0,0,0,.35)}
+</style>
+<link rel="stylesheet" href="css/interattivo.css">
+<link rel="stylesheet" href="css/aggiunte.css">
+</head><body data-pdf="Portfolio-Davide-Todescato-2026.pdf">
+
+<section id="copertina" data-titolo="Copertina" class="pag cop">
+  <div class="pannello"></div>
+  <div class="sx">
+    <div class="mono occhiello">Portfolio</div>
+    <h1>Davide<br>Todescato</h1>
+    <h2 class="ruolo-t">Creative Strategist · AI Optimization.</h2>
+    <p class="ruolo">Sono il punto di riferimento del team per le creatività, dal copy alla grafica. Analizzo i dati a disposizione e <b>creo una</b> <b>strategia creativa</b>&nbsp;<b>per raggiungere gli obiettivi pubblicitari</b> del cliente.</p>
+    <p class="ruolo">Ho progettato un <b>sistema AI multi-agente</b> per produrre immagini e reel ads.</p>
+    <nav class="indice-cop" aria-label="Indice">
+      <div class="etichetta">Indice</div>
+      <ol>
+        <li><a href="#chi-sono"><span>01</span>Chi sono<i>→</i></a></li>
+        <li><a href="#metodo"><span>02</span>Il metodo<i>→</i></a></li>
+        <li class="con-sotto"><a href="#udito"><span>03</span>Progetti<i>→</i></a>
+          <ul class="sotto-pr">
+            <li><a href="#udito">Udito</a></li>
+            <li><a href="#cultura">Cultura · B2B</a></li>
+            <li><a href="#bioedilizia">Case in Legno e Paglia</a></li>
+            <li><a href="#formazione">Formazione Varia</a></li>
+            <li><a href="#estetica">Estetica · B2B</a></li>
+            <li><a href="#automotive">Automotive</a></li>
+          </ul>
+        </li>
+        <li><a href="#studio-creativo"><span>04</span>Studio Creativo<i>→</i></a></li>
+      </ol>
+    </nav>
+    <div class="cont"><a href="mailto:davide.todescato17@gmail.com">davide.todescato17@gmail.com</a><a href="tel:+393393603704">339 360 3704</a><span>Lonigo (VI)</span></div>
+  </div>
+  <div class="vetrina">
+    <div class="tel-guida"><span class="tel-nome">Udito · 1 di 6</span><a class="tel-invito" href="https://davidetodescato.github.io/portfolio/#copertina" data-vivo="Scorri per vedere le altre →">Guarda le altre online →</a></div><div class="tel "><div class="tel-schermo"><div class="tel-barra"><span>9:41</span><i></i></div><div class="tel-traccia"><div class="post ig" data-angle="Udito"><div class="p-testa"><i class="av">C</i><span><b>Centro acustico</b><em>Sponsorizzato</em></span></div><img src="img/001.jpg" alt="Apparecchio acustico invisibile"><div class="p-cta ig">Verifica la disponibilità<span>›</span></div><div class="p-icone"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9.2-8.6C1.2 8.3 3 5 6.3 5c2 0 3.2 1.1 3.9 2.2h3.6C14.5 6.1 15.7 5 17.7 5 21 5 22.8 8.3 21.2 11.4 19 15.6 12 20 12 20z"/></svg><svg viewBox="0 0 24 24"><path d="M20 11.5a8 8 0 0 1-11.6 7.1L4 20l1.4-4.2A8 8 0 1 1 20 11.5z"/></svg><svg viewBox="0 0 24 24"><path d="M21 4 3 11l7 2.5L12.5 21z"/></svg><span class="sp"></span><svg viewBox="0 0 24 24"><path d="M6 3.5h12v17l-6-4.2-6 4.2z"/></svg></div><p class="p-txt"><b>Centro acustico</b> Apparecchio acustico invisibile (quando indossato).</p></div><div class="post fb" data-angle="Cultura · B2B"><div class="p-testa"><i class="av">A</i><span><b>Audioguide</b><em>Sponsorizzato · ◍</em></span></div><p class="p-txt">Sei il responsabile di un museo?</p><img src="img/002.jpg" alt="Audioguide per musei"><div class="p-cta fb"><span>Audioguide</span><b>Scopri di più</b></div><div class="p-reaz"><span>Mi piace</span><span>Commenta</span><span>Condividi</span></div></div><div class="post ig" data-angle="Bioedilizia"><div class="p-testa"><i class="av">C</i><span><b>Case in legno e paglia</b><em>Sponsorizzato</em></span></div><img src="img/003.jpg" alt="Webinar di bioedilizia"><div class="p-cta ig">Iscriviti<span>›</span></div><div class="p-icone"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9.2-8.6C1.2 8.3 3 5 6.3 5c2 0 3.2 1.1 3.9 2.2h3.6C14.5 6.1 15.7 5 17.7 5 21 5 22.8 8.3 21.2 11.4 19 15.6 12 20 12 20z"/></svg><svg viewBox="0 0 24 24"><path d="M20 11.5a8 8 0 0 1-11.6 7.1L4 20l1.4-4.2A8 8 0 1 1 20 11.5z"/></svg><svg viewBox="0 0 24 24"><path d="M21 4 3 11l7 2.5L12.5 21z"/></svg><span class="sp"></span><svg viewBox="0 0 24 24"><path d="M6 3.5h12v17l-6-4.2-6 4.2z"/></svg></div><p class="p-txt"><b>Case in legno e paglia</b> Webinar gratuito "Calore Naturale": casa in legno e paglia.</p></div><div class="post fb" data-angle="Formazione"><div class="p-testa"><i class="av">C</i><span><b>Corsi di chitarra</b><em>Sponsorizzato · ◍</em></span></div><p class="p-txt">Il corso di chitarra elettrica per chi parte da zero.</p><img src="img/004.jpg" alt="Corsi di chitarra"><div class="p-cta fb"><span>Corsi di chitarra</span><b>Scopri di più</b></div><div class="p-reaz"><span>Mi piace</span><span>Commenta</span><span>Condividi</span></div></div><div class="post ig" data-angle="Integratori"><div class="p-testa"><i class="av">I</i><span><b>Integratori</b><em>Sponsorizzato</em></span></div><img src="img/005.jpg" alt="Integratori"><div class="p-cta ig">Provalo<span>›</span></div><div class="p-icone"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9.2-8.6C1.2 8.3 3 5 6.3 5c2 0 3.2 1.1 3.9 2.2h3.6C14.5 6.1 15.7 5 17.7 5 21 5 22.8 8.3 21.2 11.4 19 15.6 12 20 12 20z"/></svg><svg viewBox="0 0 24 24"><path d="M20 11.5a8 8 0 0 1-11.6 7.1L4 20l1.4-4.2A8 8 0 1 1 20 11.5z"/></svg><svg viewBox="0 0 24 24"><path d="M21 4 3 11l7 2.5L12.5 21z"/></svg><span class="sp"></span><svg viewBox="0 0 24 24"><path d="M6 3.5h12v17l-6-4.2-6 4.2z"/></svg></div><p class="p-txt"><b>Integratori</b> Sveglio. Lucido. Senza caffè.</p></div><div class="post fb" data-angle="Automotive"><div class="p-testa"><i class="av">V</i><span><b>Vendita auto e moto</b><em>Sponsorizzato · ◍</em></span></div><p class="p-txt">Vendi la tua moto e incassi subito.</p><img src="img/006.jpg" alt="Automotive"><div class="p-cta fb"><span>Vendita auto e moto</span><b>Richiedi la valutazione</b></div><div class="p-reaz"><span>Mi piace</span><span>Commenta</span><span>Condividi</span></div></div></div></div></div>
+  </div>
+  <style>
+    .cop .ruolo-t{font-size:var(--t-h3);font-weight:600;letter-spacing:-.3pt;color:var(--nero);margin-top:7mm}
+    .cop .ruolo{margin-top:2.5mm}
+    .cop .ruolo-t+.ruolo{margin-top:3mm}
+    .cop .indice-cop ol{grid-template-columns:1fr;grid-auto-flow:row;grid-template-rows:none;max-width:80mm}
+    .cop .indice-cop a{font-size:var(--t-p);padding:1.7mm 0}
+    .cop .indice-cop .sotto-pr{list-style:none;display:flex;flex-wrap:wrap;column-gap:3.2mm;row-gap:.4mm;padding:0 0 1.6mm 7mm;border-bottom:.25mm solid var(--filo)}
+    .cop .indice-cop .sotto-pr a{display:block;padding:.3mm 0;border:0;font-size:var(--t-p);color:var(--testo)}
+    .cop .indice-cop .sotto-pr a::before{content:"";display:inline-block;width:1.6mm;height:.25mm;background:var(--blu);vertical-align:middle;margin-right:1.6mm}
+    .cop .indice-cop .con-sotto>a{border-bottom:0}
+  </style>
+</section>
+
+<section id="chi-sono" data-titolo="Chi sono" class="pag chi-p">
+  <div class="pannello"></div>
+  <header class="testa mono"><span class="chi"><b>Davide Todescato</b> · Portfolio 2026</span><span class="cap"><i>01 · Chi sono</i><span>02</span></span></header>
+  <div class="sx">
+    <h2 class="titolo">Copy e grafica per campagne che devono <mark>portare contatti.</mark></h2>
+    <p class="p">Da quasi tre anni lavoro nel <b>PPC marketing</b> come <b>creative strategist</b> a risposta diretta. Nel team sono il <b>punto di riferimento per le creative</b>, dal copy alla grafica: gli <b>script</b> dei video, i testi nelle immagini, i colori dei sottotitoli, le ombre, le emoji. Non faccio branding: ogni creativa nasce per portare contatti, e la giudico dai numeri.</p>
+  </div>
+  <div class="dom carta">
+    <div class="etichetta">Prima di ogni creatività</div>
+    <div><h3>Per chi è?</h3><p>Un pubblico preciso, con un nome e un problema.</p></div>
+    <div><h3>Cosa lo blocca?</h3><p>Il dubbio di quel momento. Spesso diventa il titolo.</p></div>
+    <div><h3>Cosa deve fare?</h3><p>Fermarsi, capire, cliccare.</p></div>
+    <div><h3>Cosa succede dopo?</h3><p>Landing, email, numeri. Si riparte da lì.</p></div>
+  </div>
+  <div class="cifre">
+    <div><b>10</b><span>creative a settimana<br>di refresh base per cliente</span></div>
+    <div><b>6</b><span>settori in questo portfolio,<br>B2C e B2B</span></div>
+    <div><b>20-30</b><span>creatività in gara<br>per campagna</span></div>
+    <div><b>~3</b><span>anni di PPC marketing<br>a risposta diretta</span></div>
+  </div>
+  <footer class="piede"></footer>
+</section>
+
+<section id="metodo" data-titolo="Il metodo" class="pag scuro met">
+  <header class="testa mono"><span class="chi"><b>Davide Todescato</b> · Portfolio 2026</span><span class="cap"><i>02 · Il metodo</i><span>03</span></span></header>
+  <div class="sx">
+    <h2 class="titolo">Varianza Creativa</h2>
+    <p class="p">Andromeda, il sistema con cui Meta sceglie a chi mostrare le inserzioni, necessita di varianza creativa, sia in termini di testi sia in termini di grafica.<br><br><b>Scelgo angle diversi&nbsp;e per ognuno creo più varianti</b>.</p>
+  </div>
+  <div class="schema carta">
+    <div class="prod"><span class="mono">esempio</span><p>Apparecchio acustico invisibile</p></div>
+    <div class="rami"><i></i></div>
+    <div class="angoli">
+      <div class="a"><b>La misura</b><div class="pila"><img src="img/007.jpg" alt="Accanto a una moneta"><img src="img/008.jpg" alt="Sulla punta del dito"></div></div>
+      <div class="a"><b>La prova sociale</b><div class="pila una"><img src="img/009.jpg" alt="Al ristorante nessuno l’ha notato"></div></div>
+      <div class="a"><b>Il funzionamento</b><div class="pila una"><img src="img/010.jpg" alt="Ma dove va a finire?"></div></div>
+    </div>
+    <div class="leg mono">Un prodotto, tre angle, più varianti per angle</div>
+  </div>
+  <div class="passi">
+    <div><span class="n">01</span><h3>Angle e copy li scelgo io</h3><p>Studio la landing del cliente, la Libreria inserzioni di Meta, i commenti e le domande frequenti.<br><b>Poi valido angle e pain point.</b></p></div>
+    <div><span class="n">02</span><h3>Più varianti per ogni angle</h3><p>Ogni angle lo declino in più varianti visive: foto, pagina di giornale, notifica, chat, illustrazione. Cambiano immagine e formato. Andromeda saprà come e quando <b>mostrare le creatività al pubblico corretto.</b></p></div>
+    <div><span class="n">03</span><h3>Il refresh</h3><p>Ogni campagna richiede un refresh di creatività. Duplico gli angle che performano&nbsp;<b>aggiornando le grafiche,</b> spengo quelli che non rendono e ne testo di nuovi.</p></div>
+    <div><span class="n">04</span><h3>Cosa guardo</h3><p>Dipende dal cliente e dal tipo di prodotto o servizio che offre.<br><b>CPL </b>come primo KPI, poi <b>CPM </b>e <b>CPA</b>, il <b>ROAS </b>quando ci sono prodotti in vendita e la frequenza.</p></div>
+  </div>
+  <footer class="piede"></footer>
+</section>
+
+<section id="udito" data-titolo="Udito · incentivi" class="pag ev dx">
+  <div class="pannello"></div>
+  <header class="testa mono"><span class="chi"><b>Davide Todescato</b> · Portfolio 2026</span><span class="cap"><i>03 · Salute dell’udito · 1 di 3</i><span>04</span></span></header>
+  <div class="testo">
+    <div class="mono occhiello"><b>03</b>Salute dell’udito · B2C</div>
+    <h2 class="cliente">Centri acustici:<br>incentivi per gli apparecchi</h2>
+    <div class="fatti"><span class="lt"><b>Lead totali</b>2.000+</span><span><b>Refresh base</b>10 creative a settimana</span><span><b>Obiettivo</b>Lead Generation · Meta Ads</span></div>
+    <div class="strat"><div class="etichetta">La strategia</div><p class="p">Presento gli incentivi su angle diversi, sfruttando le immagini per la varianza: la <b>notizia</b> letta sul giornale o in una notifica, la <b>domanda diretta</b> sul bonus, la <b>scena familiare</b> a tavola. Sono formati grafici in cui il pubblico si riconosce immediatamente.</p></div>
+    <div class="ris"><div class="etichetta">Due angle a confronto</div>
+      <div class="duello">
+        <div class="dh vuoto"></div>
+        <div class="dh"><span><i class="winner">Winner</i>La notizia<br>sul giornale</span></div>
+        <div class="dh"><span><i class="altro">Altro angle</i>La domanda<br>diretta</span></div>
+        <div class="dl">Lead</div><div class="dv w">2.000+</div><div class="dv">40</div>
+        <div class="dl">CPL</div><div class="dv w">~3,50&nbsp;€</div><div class="dv">5,00&nbsp;€</div>
+        <div class="dl ult">Spesa</div><div class="dv w ult">~7.000&nbsp;€</div><div class="dv ult">200&nbsp;€</div>
+      </div>
+      <p class="scarto">La winner: <b>−30%</b> sul costo per lead · in 14 mesi</p>
+      <p class="nota">1.000 like e 400 commenti sulla pagina di giornale.</p>
+    </div>
+  </div>
+  <div class="scena">
+    <div class="col-tel"><div class="tel-guida"><span class="tel-nome"><i class="winner">Winner</i>La notizia · pagina di giornale · 1 di 6</span><a class="tel-invito" href="https://davidetodescato.github.io/portfolio/#udito" data-vivo="Scorri per vedere le altre versioni →">Guarda le altre online →</a></div><div class="tel "><div class="tel-schermo"><div class="tel-barra"><span>9:41</span><i></i></div><div class="tel-traccia"><div class="post fb q" data-angle="La notizia · pagina di giornale" data-vince="1"><div class="p-testa"><i class="av">C</i><span><b>Centro acustico</b><em>Sponsorizzato · ◍</em></span></div><p class="p-txt">Udito, finalmente gli aiuti: nuovi incentivi disponibili per chi soffre di ipoacusia.</p><img src="img/011.jpg" alt="Udito, finalmente gli aiuti"><div class="p-cta fb"><span>Centro acustico</span><b>Verifica la disponibilità</b></div><div class="p-reaz"><span>Mi piace</span><span>Commenta</span><span>Condividi</span></div></div><div class="post ig" data-angle="La notizia · refresh della winner"><div class="p-testa"><i class="av">C</i><span><b>Centro acustico</b><em>Sponsorizzato</em></span></div><img src="img/012.jpg" alt="Giornale, nuova variante"><div class="p-cta ig">Scopri di più<span>›</span></div><div class="p-icone"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9.2-8.6C1.2 8.3 3 5 6.3 5c2 0 3.2 1.1 3.9 2.2h3.6C14.5 6.1 15.7 5 17.7 5 21 5 22.8 8.3 21.2 11.4 19 15.6 12 20 12 20z"/></svg><svg viewBox="0 0 24 24"><path d="M20 11.5a8 8 0 0 1-11.6 7.1L4 20l1.4-4.2A8 8 0 1 1 20 11.5z"/></svg><svg viewBox="0 0 24 24"><path d="M21 4 3 11l7 2.5L12.5 21z"/></svg><span class="sp"></span><svg viewBox="0 0 24 24"><path d="M6 3.5h12v17l-6-4.2-6 4.2z"/></svg></div><p class="p-txt"><b>Centro acustico</b> Udito, incentivi statali fino a 1.500 € per gli apparecchi acustici.</p></div><div class="post fb" data-angle="La domanda diretta"><div class="p-testa"><i class="av">C</i><span><b>Centro acustico</b><em>Sponsorizzato · ◍</em></span></div><p class="p-txt">Hai diritto al Bonus Udito?</p><img src="img/013.jpg" alt="Hai diritto al Bonus Udito?"><div class="p-cta fb"><span>Centro acustico</span><b>Clicca per verificare</b></div><div class="p-reaz"><span>Mi piace</span><span>Commenta</span><span>Condividi</span></div></div><div class="post ig" data-angle="Domanda diretta · il gesto di verificare"><div class="p-testa"><i class="av">C</i><span><b>Centro acustico</b><em>Sponsorizzato</em></span></div><img src="img/014.jpg" alt="Bonus Udito 2026"><div class="p-cta ig">Scopri se ne hai diritto<span>›</span></div><div class="p-icone"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9.2-8.6C1.2 8.3 3 5 6.3 5c2 0 3.2 1.1 3.9 2.2h3.6C14.5 6.1 15.7 5 17.7 5 21 5 22.8 8.3 21.2 11.4 19 15.6 12 20 12 20z"/></svg><svg viewBox="0 0 24 24"><path d="M20 11.5a8 8 0 0 1-11.6 7.1L4 20l1.4-4.2A8 8 0 1 1 20 11.5z"/></svg><svg viewBox="0 0 24 24"><path d="M21 4 3 11l7 2.5L12.5 21z"/></svg><span class="sp"></span><svg viewBox="0 0 24 24"><path d="M6 3.5h12v17l-6-4.2-6 4.2z"/></svg></div><p class="p-txt"><b>Centro acustico</b> Bonus Udito 2026: scopri se ne hai diritto.</p></div><div class="post fb" data-angle="La notizia · come notifica"><div class="p-testa"><i class="av">C</i><span><b>Centro acustico</b><em>Sponsorizzato · ◍</em></span></div><p class="p-txt">Apparecchi acustici gratis: verifica se ti spettano.</p><img src="img/015.jpg" alt="Notifica"><div class="p-cta fb"><span>Centro acustico</span><b>Verifica se ti spettano</b></div><div class="p-reaz"><span>Mi piace</span><span>Commenta</span><span>Condividi</span></div></div><div class="post ig" data-angle="Scena familiare · illustrazione"><div class="p-testa"><i class="av">C</i><span><b>Centro acustico</b><em>Sponsorizzato</em></span></div><img src="img/016.jpg" alt="Illustrazione"><div class="p-cta ig">Verifica se ne hai diritto<span>›</span></div><div class="p-icone"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9.2-8.6C1.2 8.3 3 5 6.3 5c2 0 3.2 1.1 3.9 2.2h3.6C14.5 6.1 15.7 5 17.7 5 21 5 22.8 8.3 21.2 11.4 19 15.6 12 20 12 20z"/></svg><svg viewBox="0 0 24 24"><path d="M20 11.5a8 8 0 0 1-11.6 7.1L4 20l1.4-4.2A8 8 0 1 1 20 11.5z"/></svg><svg viewBox="0 0 24 24"><path d="M21 4 3 11l7 2.5L12.5 21z"/></svg><span class="sp"></span><svg viewBox="0 0 24 24"><path d="M6 3.5h12v17l-6-4.2-6 4.2z"/></svg></div><p class="p-txt"><b>Centro acustico</b> Incentivi statali fino a 1.500 € per apparecchi acustici di ultima generazione.</p></div></div></div></div></div>
+    <div class="mini">
+      <div class="gr"><div class="gr-t">La notizia<span>come la winner</span></div>
+        <figure class="crea"><img src="img/012.jpg" alt="Giornale, nuova variante"><figcaption>refresh della winner</figcaption></figure>
+        <figure class="crea"><img src="img/015.jpg" alt="Notifica"><figcaption>come notifica</figcaption></figure>
+      </div>
+      <div class="gr"><div class="gr-t">La domanda diretta<i class="altro">Altro angle</i></div>
+        <figure class="crea"><img src="img/013.jpg" alt="Hai diritto al Bonus Udito?"><figcaption>il bonus in cifre</figcaption></figure>
+        <figure class="crea"><img src="img/014.jpg" alt="Bonus Udito 2026"><figcaption>il gesto di verificare</figcaption></figure>
+      </div>
+      <div class="gr solo"><div class="gr-t">Scena familiare</div>
+        <figure class="crea"><img src="img/016.jpg" alt="Illustrazione"><figcaption>illustrazione<br>la famiglia a tavola</figcaption></figure>
+      </div>
+    </div>
+  </div>
+  <footer class="piede"></footer>
+</section>
+
+<section id="occhiali" data-titolo="Udito · occhiali" class="pag ev sx">
+  <div class="pannello"></div>
+  <header class="testa mono"><span class="chi"><b>Davide Todescato</b> · Portfolio 2026</span><span class="cap"><i>03 · Salute dell’udito · 2 di 3</i><span>05</span></span></header>
+  <div class="scena">
+    <div class="col-tel"><div class="tel-guida"><span class="tel-nome"><i class="winner">Winner</i>La tecnologia sull’oggetto · 1 di 6</span><a class="tel-invito" href="https://davidetodescato.github.io/portfolio/#occhiali" data-vivo="Scorri per vedere le altre versioni →">Guarda le altre online →</a></div><div class="tel "><div class="tel-schermo"><div class="tel-barra"><span>9:41</span><i></i></div><div class="tel-traccia"><div class="post fb" data-angle="La tecnologia sull’oggetto" data-vince="1"><div class="p-testa"><i class="av">C</i><span><b>Centro ottico</b><em>Sponsorizzato · ◍</em></span></div><p class="p-txt">Novità in esclusiva: microfoni e altoparlanti integrati nei nuovi occhiali acustici.</p><img src="img/017.jpg" alt="Novità in esclusiva"><div class="p-cta fb"><span>Centro ottico</span><b>Verifica disponibilità</b></div><div class="p-reaz"><span>Mi piace</span><span>Commenta</span><span>Condividi</span></div></div><div class="post ig" data-angle="La notizia sul giornale"><div class="p-testa"><i class="av">C</i><span><b>Centro ottico</b><em>Sponsorizzato</em></span></div><img src="img/018.jpg" alt="Novità 2026, giornale"><div class="p-cta ig">Verifica disponibilità<span>›</span></div><div class="p-icone"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9.2-8.6C1.2 8.3 3 5 6.3 5c2 0 3.2 1.1 3.9 2.2h3.6C14.5 6.1 15.7 5 17.7 5 21 5 22.8 8.3 21.2 11.4 19 15.6 12 20 12 20z"/></svg><svg viewBox="0 0 24 24"><path d="M20 11.5a8 8 0 0 1-11.6 7.1L4 20l1.4-4.2A8 8 0 1 1 20 11.5z"/></svg><svg viewBox="0 0 24 24"><path d="M21 4 3 11l7 2.5L12.5 21z"/></svg><span class="sp"></span><svg viewBox="0 0 24 24"><path d="M6 3.5h12v17l-6-4.2-6 4.2z"/></svg></div><p class="p-txt"><b>Centro ottico</b> Novità 2026: presentati i nuovi occhiali acustici.</p></div><div class="post fb" data-angle="L’uso quotidiano · sul comodino"><div class="p-testa"><i class="av">C</i><span><b>Centro ottico</b><em>Sponsorizzato · ◍</em></span></div><p class="p-txt">I nuovi occhiali acustici: oltre 10 ore di autonomia, per tutta la giornata.</p><img src="img/019.jpg" alt="I nuovi occhiali acustici"><div class="p-cta fb"><span>Centro ottico</span><b>Scopri di più</b></div><div class="p-reaz"><span>Mi piace</span><span>Commenta</span><span>Condividi</span></div></div><div class="post ig" data-angle="Il lancio · il colore come novità"><div class="p-testa"><i class="av">C</i><span><b>Centro ottico</b><em>Sponsorizzato</em></span></div><img src="img/020.jpg" alt="Prodotto in mano"><div class="p-cta ig">Verifica disponibilità<span>›</span></div><div class="p-icone"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9.2-8.6C1.2 8.3 3 5 6.3 5c2 0 3.2 1.1 3.9 2.2h3.6C14.5 6.1 15.7 5 17.7 5 21 5 22.8 8.3 21.2 11.4 19 15.6 12 20 12 20z"/></svg><svg viewBox="0 0 24 24"><path d="M20 11.5a8 8 0 0 1-11.6 7.1L4 20l1.4-4.2A8 8 0 1 1 20 11.5z"/></svg><svg viewBox="0 0 24 24"><path d="M21 4 3 11l7 2.5L12.5 21z"/></svg><span class="sp"></span><svg viewBox="0 0 24 24"><path d="M6 3.5h12v17l-6-4.2-6 4.2z"/></svg></div><p class="p-txt"><b>Centro ottico</b> In esclusiva: i nuovi occhiali acustici.</p></div><div class="post fb" data-angle="L’uso quotidiano · la voce di un figlio"><div class="p-testa"><i class="av">C</i><span><b>Centro ottico</b><em>Sponsorizzato · ◍</em></span></div><p class="p-txt">“Mio padre non ha mai avuto bisogno dell’apparecchio acustico, ma questi occhiali gli hanno migliorato la vita.”</p><img src="img/021.jpg" alt="Cartellone"><div class="p-cta fb"><span>Centro ottico</span><b>Scopri di più</b></div><div class="p-reaz"><span>Mi piace</span><span>Commenta</span><span>Condividi</span></div></div><div class="post ig" data-angle="L’uso quotidiano · sentire a tavola"><div class="p-testa"><i class="av">C</i><span><b>Centro ottico</b><em>Sponsorizzato</em></span></div><img src="img/022.jpg" alt="Al ristorante"><div class="p-cta ig">Provali in anteprima<span>›</span></div><div class="p-icone"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9.2-8.6C1.2 8.3 3 5 6.3 5c2 0 3.2 1.1 3.9 2.2h3.6C14.5 6.1 15.7 5 17.7 5 21 5 22.8 8.3 21.2 11.4 19 15.6 12 20 12 20z"/></svg><svg viewBox="0 0 24 24"><path d="M20 11.5a8 8 0 0 1-11.6 7.1L4 20l1.4-4.2A8 8 0 1 1 20 11.5z"/></svg><svg viewBox="0 0 24 24"><path d="M21 4 3 11l7 2.5L12.5 21z"/></svg><span class="sp"></span><svg viewBox="0 0 24 24"><path d="M6 3.5h12v17l-6-4.2-6 4.2z"/></svg></div><p class="p-txt"><b>Centro ottico</b> Questi sono degli occhiali acustici.</p></div></div></div></div></div>
+    <div class="mini">
+      <div class="gr due"><div class="gr-t">La notizia<i class="altro">Altro angle</i></div><div class="gr-t">Il lancio</div>
+        <figure class="crea"><img src="img/018.jpg" alt="Novità 2026, giornale"><figcaption>sul giornale</figcaption></figure>
+        <figure class="crea"><img src="img/020.jpg" alt="Prodotto in mano"><figcaption>il colore come novità</figcaption></figure>
+      </div>
+      <div class="gr tre"><div class="gr-t">L’uso quotidiano<span>tre varianti</span></div>
+        <figure class="crea"><img src="img/019.jpg" alt="I nuovi occhiali acustici"><figcaption>sul comodino</figcaption></figure>
+        <figure class="crea"><img src="img/021.jpg" alt="Cartellone"><figcaption>la voce di un figlio</figcaption></figure>
+        <figure class="crea"><img src="img/022.jpg" alt="Al ristorante"><figcaption>sentire a tavola</figcaption></figure>
+      </div>
+    </div>
+  </div>
+  <div class="testo">
+    <div class="mono occhiello"><b>03</b>Salute dell’udito · B2C</div>
+    <h2 class="cliente">Occhiali Acustici con supporto all’udito</h2>
+    <div class="fatti"><span class="lt"><b>Lead totali</b>235</span><span><b>Refresh base</b>10 creative a settimana</span><span><b>Obiettivo</b>Lead Generation · Meta Ads</span></div>
+    <div class="strat"><div class="etichetta">La strategia</div><p class="p">Questi occhiali da vista con microfoni e altoparlanti integrati che forniscono un supporto all’udito sono una novità nel mercato: il pubblico è più largo di quello degli apparecchi acustici tradizionali e prima deve essere informato.<br><br>Ho lavorato su tre angle diversi: la notizia del <b>lancio</b>, la <b>tecnologia</b> spiegata sull’oggetto e <b>l’uso quotidiano da parte di un familiare</b>.</p></div>
+    <div class="ris"><div class="etichetta">Due angle a confronto</div>
+      <div class="duello">
+        <div class="dh vuoto"></div>
+        <div class="dh"><span><i class="winner">Winner</i>La tecnologia<br>sull’oggetto</span></div>
+        <div class="dh"><span><i class="altro">Altro angle</i>La notizia<br>sul giornale</span></div>
+        <div class="dl">Lead</div><div class="dv w">77</div><div class="dv">70</div>
+        <div class="dl">CPL</div><div class="dv w">13,87&nbsp;€</div><div class="dv">14,57&nbsp;€</div>
+        <div class="dl ult">Spesa</div><div class="dv w ult">1.068&nbsp;€</div><div class="dv ult">1.020&nbsp;€</div>
+      </div>
+      <p class="scarto">La winner: <b>+7 lead</b> · <b>−0,70&nbsp;€</b> a lead</p>
+    </div>
+  </div>
+  <footer class="piede"></footer>
+</section>
+
+<section id="invisibile" data-titolo="Udito · invisibile" class="pag ev dx">
+  <div class="pannello"></div>
+  <header class="testa mono"><span class="chi"><b>Davide Todescato</b> · Portfolio 2026</span><span class="cap"><i>03 · Salute dell’udito · 3 di 3</i><span>06</span></span></header>
+  <div class="testo">
+    <div class="mono occhiello"><b>03</b>Salute dell’udito · B2C</div>
+    <h2 class="cliente">Apparecchio acustico invisibile</h2>
+    <div class="fatti"><span class="lt"><b>Lead totali</b>166</span><span><b>Refresh base</b>10 creative a settimana</span><span><b>Obiettivo</b>Meta Ads · lead</span></div>
+    <div class="strat"><div class="etichetta">La strategia</div><p class="p">Il messaggio diretto è imposto dal cliente, gli angle li ho scelti io: <b>la misura</b> (più piccolo di una moneta), <b>la prova sociale</b> (al ristorante nessuno l’ha notato) e <b>la spiegazione del&nbsp;funzionamento</b>.</p></div>
+    <div class="ris"><div class="etichetta">La winner contro le altre · 23 creative in rotazione</div>
+      <div class="duello">
+        <div class="dh vuoto"></div>
+        <div class="dh"><span><i class="winner">Winner</i>La misura<br>sul giornale</span></div>
+        <div class="dh"><span><i class="altro">Le altre 22</i>Tutte le altre<br>creative</span></div>
+        <div class="dl">Lead</div><div class="dv w">104</div><div class="dv">62</div>
+        <div class="dl">Quota</div><div class="dv w">63%</div><div class="dv">37%</div>
+        <div class="dl ult">Creative</div><div class="dv w ult">1</div><div class="dv ult">22</div>
+      </div>
+      <p class="scarto">La winner: <b>16,20&nbsp;€</b> a lead</p>
+      <p class="nota">La winner riprende la formula della pagina di giornale che funziona negli incentivi statali: “Udito, finalmente la svolta”.</p>
+    </div>
+  </div>
+  <div class="scena">
+    <div class="col-tel"><div class="tel-guida"><span class="tel-nome"><i class="winner">Winner</i>La misura · pagina di giornale · 1 di 6</span><a class="tel-invito" href="https://davidetodescato.github.io/portfolio/#invisibile" data-vivo="Scorri per vedere le altre versioni →">Guarda le altre online →</a></div><div class="tel "><div class="tel-schermo"><div class="tel-barra"><span>9:41</span><i></i></div><div class="tel-traccia"><div class="post fb" data-angle="La misura · pagina di giornale" data-vince="1"><div class="p-testa"><i class="av">C</i><span><b>Centro acustico</b><em>Sponsorizzato · ◍</em></span></div><p class="p-txt">Udito, finalmente la svolta: un dispositivo di 12 mm, più piccolo di una moneta.</p><img src="img/023.jpg" alt="Udito, finalmente la svolta"><div class="p-cta fb"><span>Centro acustico</span><b>Verifica la disponibilità</b></div><div class="p-reaz"><span>Mi piace</span><span>Commenta</span><span>Condividi</span></div></div><div class="post ig" data-angle="La misura · sulla punta del dito"><div class="p-testa"><i class="av">C</i><span><b>Centro acustico</b><em>Sponsorizzato</em></span></div><img src="img/008.jpg" alt="Sulla punta del dito"><div class="p-cta ig">Verifica la disponibilità<span>›</span></div><div class="p-icone"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9.2-8.6C1.2 8.3 3 5 6.3 5c2 0 3.2 1.1 3.9 2.2h3.6C14.5 6.1 15.7 5 17.7 5 21 5 22.8 8.3 21.2 11.4 19 15.6 12 20 12 20z"/></svg><svg viewBox="0 0 24 24"><path d="M20 11.5a8 8 0 0 1-11.6 7.1L4 20l1.4-4.2A8 8 0 1 1 20 11.5z"/></svg><svg viewBox="0 0 24 24"><path d="M21 4 3 11l7 2.5L12.5 21z"/></svg><span class="sp"></span><svg viewBox="0 0 24 24"><path d="M6 3.5h12v17l-6-4.2-6 4.2z"/></svg></div><p class="p-txt"><b>Centro acustico</b> Invisibile. Davvero. Apparecchio acustico invisibile (quando indossato).</p></div><div class="post fb" data-angle="La misura · accanto a una moneta"><div class="p-testa"><i class="av">C</i><span><b>Centro acustico</b><em>Sponsorizzato · ◍</em></span></div><p class="p-txt">Ecco quanto è piccolo. Apparecchio acustico invisibile quando indossato.</p><img src="img/007.jpg" alt="Accanto a una moneta"><div class="p-cta fb"><span>Centro acustico</span><b>Verifica la disponibilità</b></div><div class="p-reaz"><span>Mi piace</span><span>Commenta</span><span>Condividi</span></div></div><div class="post ig" data-angle="La prova sociale · la frase di una cliente"><div class="p-testa"><i class="av">C</i><span><b>Centro acustico</b><em>Sponsorizzato</em></span></div><img src="img/009.jpg" alt="Al ristorante nessuno l’ha notato"><div class="p-cta ig">Verifica la disponibilità<span>›</span></div><div class="p-icone"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9.2-8.6C1.2 8.3 3 5 6.3 5c2 0 3.2 1.1 3.9 2.2h3.6C14.5 6.1 15.7 5 17.7 5 21 5 22.8 8.3 21.2 11.4 19 15.6 12 20 12 20z"/></svg><svg viewBox="0 0 24 24"><path d="M20 11.5a8 8 0 0 1-11.6 7.1L4 20l1.4-4.2A8 8 0 1 1 20 11.5z"/></svg><svg viewBox="0 0 24 24"><path d="M21 4 3 11l7 2.5L12.5 21z"/></svg><span class="sp"></span><svg viewBox="0 0 24 24"><path d="M6 3.5h12v17l-6-4.2-6 4.2z"/></svg></div><p class="p-txt"><b>Centro acustico</b> “Al ristorante nessuno l’ha notato.”</p></div><div class="post fb" data-angle="Il funzionamento · dove va a finire"><div class="p-testa"><i class="av">C</i><span><b>Centro acustico</b><em>Sponsorizzato · ◍</em></span></div><p class="p-txt">Ma dove va a finire? Nel canale uditivo: apparecchio acustico invisibile (quando indossato).</p><img src="img/010.jpg" alt="Ma dove va a finire?"><div class="p-cta fb"><span>Centro acustico</span><b>Verifica la disponibilità</b></div><div class="p-reaz"><span>Mi piace</span><span>Commenta</span><span>Condividi</span></div></div><div class="post ig" data-angle="La misura · l’orecchio e basta"><div class="p-testa"><i class="av">C</i><span><b>Centro acustico</b><em>Sponsorizzato</em></span></div><img src="img/024.jpg" alt="L’orecchio e basta"><div class="p-cta ig">Verifica la disponibilità<span>›</span></div><div class="p-icone"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9.2-8.6C1.2 8.3 3 5 6.3 5c2 0 3.2 1.1 3.9 2.2h3.6C14.5 6.1 15.7 5 17.7 5 21 5 22.8 8.3 21.2 11.4 19 15.6 12 20 12 20z"/></svg><svg viewBox="0 0 24 24"><path d="M20 11.5a8 8 0 0 1-11.6 7.1L4 20l1.4-4.2A8 8 0 1 1 20 11.5z"/></svg><svg viewBox="0 0 24 24"><path d="M21 4 3 11l7 2.5L12.5 21z"/></svg><span class="sp"></span><svg viewBox="0 0 24 24"><path d="M6 3.5h12v17l-6-4.2-6 4.2z"/></svg></div><p class="p-txt"><b>Centro acustico</b> Apparecchio acustico invisibile (quando indossato).</p></div></div></div></div></div>
+    <div class="mini">
+      <div class="gr tre"><div class="gr-t">La misura<span>come la winner</span></div>
+        <figure class="crea"><img src="img/008.jpg" alt="Sulla punta del dito"><figcaption>sulla punta del dito</figcaption></figure>
+        <figure class="crea"><img src="img/007.jpg" alt="Accanto a una moneta"><figcaption>accanto a una moneta</figcaption></figure>
+        <figure class="crea"><img src="img/024.jpg" alt="L’orecchio e basta"><figcaption>l’orecchio e basta</figcaption></figure>
+      </div>
+      <div class="gr due"><div class="gr-t">La prova sociale</div><div class="gr-t">Il funzionamento</div>
+        <figure class="crea"><img src="img/009.jpg" alt="Al ristorante nessuno l’ha notato"><figcaption>la frase di una cliente</figcaption></figure>
+        <figure class="crea"><img src="img/010.jpg" alt="Ma dove va a finire?"><figcaption>dove va a finire</figcaption></figure>
+      </div>
+    </div>
+  </div>
+  <footer class="piede"></footer>
+</section>
+
+<section id="cultura" data-titolo="Cultura · B2B" class="pag scuro ev sx">
+  <div class="pannello"></div>
+  <header class="testa mono"><span class="chi"><b>Davide Todescato</b> · Portfolio 2026</span><span class="cap"><i>03 · Cultura · B2B</i><span>07</span></span></header>
+  <div class="scena">
+    <div class="col-tel"><div class="tel-guida"><span class="tel-nome"><i class="winner">Winner</i>Il tempo · pronte in 4 giorni · 1 di 6</span><a class="tel-invito" href="https://davidetodescato.github.io/portfolio/#cultura" data-vivo="Scorri per vedere le altre versioni →">Guarda le altre online →</a></div><div class="tel "><div class="tel-schermo"><div class="tel-barra"><span>9:41</span><i></i></div><div class="tel-traccia"><div class="post fb t" data-angle="Il tempo · pronte in 4 giorni" data-vince="1"><div class="p-testa"><i class="av">A</i><span><b>Audioguide</b><em>Sponsorizzato · ◍</em></span></div><p class="p-txt">Audioguide pronte in 4 giorni: l’audioguida smart che migliora la comprensione dei visitatori nei luoghi di cultura.</p><img src="img/025.jpg" alt="Audioguide pronte in 4 giorni"><div class="p-cta fb"><span>Audioguide</span><b>Scopri di più</b></div><div class="p-reaz"><span>Mi piace</span><span>Commenta</span><span>Condividi</span></div></div><div class="post ig" data-angle="Il racconto · per i curatori di museo"><div class="p-testa"><i class="av">A</i><span><b>Audioguide</b><em>Sponsorizzato</em></span></div><img src="img/026.jpg" alt="Fai rivivere i personaggi del tuo museo"><div class="p-cta ig">Scopri di più<span>›</span></div><div class="p-icone"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9.2-8.6C1.2 8.3 3 5 6.3 5c2 0 3.2 1.1 3.9 2.2h3.6C14.5 6.1 15.7 5 17.7 5 21 5 22.8 8.3 21.2 11.4 19 15.6 12 20 12 20z"/></svg><svg viewBox="0 0 24 24"><path d="M20 11.5a8 8 0 0 1-11.6 7.1L4 20l1.4-4.2A8 8 0 1 1 20 11.5z"/></svg><svg viewBox="0 0 24 24"><path d="M21 4 3 11l7 2.5L12.5 21z"/></svg><span class="sp"></span><svg viewBox="0 0 24 24"><path d="M6 3.5h12v17l-6-4.2-6 4.2z"/></svg></div><p class="p-txt"><b>Audioguide</b> Fai rivivere i personaggi del tuo museo: il ritratto prende vita e racconta la sua storia.</p></div><div class="post fb" data-angle="Le lingue · per gli amministratori"><div class="p-testa"><i class="av">A</i><span><b>Audioguide</b><em>Sponsorizzato · ◍</em></span></div><p class="p-txt">Il tuo borgo parla solo italiano. I turisti no.</p><img src="img/027.jpg" alt="Il tuo borgo parla solo italiano"><div class="p-cta fb"><span>Audioguide</span><b>Scopri di più</b></div><div class="p-reaz"><span>Mi piace</span><span>Commenta</span><span>Condividi</span></div></div><div class="post ig" data-angle="Il racconto · per gli amministratori"><div class="p-testa"><i class="av">A</i><span><b>Audioguide</b><em>Sponsorizzato</em></span></div><img src="img/028.jpg" alt="Il borgo ha storie millenarie"><div class="p-cta ig">Scopri di più<span>›</span></div><div class="p-icone"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9.2-8.6C1.2 8.3 3 5 6.3 5c2 0 3.2 1.1 3.9 2.2h3.6C14.5 6.1 15.7 5 17.7 5 21 5 22.8 8.3 21.2 11.4 19 15.6 12 20 12 20z"/></svg><svg viewBox="0 0 24 24"><path d="M20 11.5a8 8 0 0 1-11.6 7.1L4 20l1.4-4.2A8 8 0 1 1 20 11.5z"/></svg><svg viewBox="0 0 24 24"><path d="M21 4 3 11l7 2.5L12.5 21z"/></svg><span class="sp"></span><svg viewBox="0 0 24 24"><path d="M6 3.5h12v17l-6-4.2-6 4.2z"/></svg></div><p class="p-txt"><b>Audioguide</b> Il borgo ha storie millenarie da raccontare: audioguida smart, pronta in 7 giorni.</p></div><div class="post fb" data-angle="I costi · per i curatori di mostre"><div class="p-testa"><i class="av">A</i><span><b>Audioguide</b><em>Sponsorizzato · ◍</em></span></div><p class="p-txt">A partire dal tuo catalogo, l’IA scrive l’audioguida smart per ogni opera.</p><img src="img/029.jpg" alt="L’IA scrive l’audioguida"><div class="p-cta fb"><span>Audioguide</span><b>Richiedi la demo gratuita</b></div><div class="p-reaz"><span>Mi piace</span><span>Commenta</span><span>Condividi</span></div></div><div class="post ig" data-angle="I costi · zero dispositivi"><div class="p-testa"><i class="av">A</i><span><b>Audioguide</b><em>Sponsorizzato</em></span></div><img src="img/030.jpg" alt="Zero dispositivi da ricaricare"><div class="p-cta ig">Prenota la demo gratuita<span>›</span></div><div class="p-icone"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9.2-8.6C1.2 8.3 3 5 6.3 5c2 0 3.2 1.1 3.9 2.2h3.6C14.5 6.1 15.7 5 17.7 5 21 5 22.8 8.3 21.2 11.4 19 15.6 12 20 12 20z"/></svg><svg viewBox="0 0 24 24"><path d="M20 11.5a8 8 0 0 1-11.6 7.1L4 20l1.4-4.2A8 8 0 1 1 20 11.5z"/></svg><svg viewBox="0 0 24 24"><path d="M21 4 3 11l7 2.5L12.5 21z"/></svg><span class="sp"></span><svg viewBox="0 0 24 24"><path d="M6 3.5h12v17l-6-4.2-6 4.2z"/></svg></div><p class="p-txt"><b>Audioguide</b> Per la tua mostra, zero dispositivi da ricaricare.</p></div></div></div></div></div>
+    <div class="mini">
+      <div class="gr"><div class="gr-t">Il racconto<span>musei e borghi</span></div>
+        <figure class="crea"><img src="img/026.jpg" alt="Fai rivivere i personaggi del tuo museo"><figcaption>per i curatori di museo</figcaption></figure>
+        <figure class="crea"><img src="img/028.jpg" alt="Il borgo ha storie millenarie"><figcaption>per gli amministratori</figcaption></figure>
+      </div>
+      <div class="gr"><div class="gr-t">I costi<span>mostre</span></div>
+        <figure class="crea"><img src="img/029.jpg" alt="L’IA scrive l’audioguida"><figcaption>l’IA scrive l’audioguida</figcaption></figure>
+        <figure class="crea"><img src="img/030.jpg" alt="Zero dispositivi da ricaricare"><figcaption>zero dispositivi</figcaption></figure>
+      </div>
+      <div class="gr solo"><div class="gr-t">Le lingue</div>
+        <figure class="crea"><img src="img/027.jpg" alt="Il tuo borgo parla solo italiano"><figcaption>47 lingue<br>per gli amministratori</figcaption></figure>
+      </div>
+    </div>
+  </div>
+  <div class="testo">
+    <div class="mono occhiello"><b>03</b>Cultura e turismo · B2B</div>
+    <h2 class="cliente">Audioguide per musei, mostre e borghi</h2>
+    <div class="fatti"><span class="lt"><b>Lead totali</b>18+</span><span><b>Refresh base</b>10 creative a settimana</span><span><b>Obiettivo</b>richieste di demo</span></div>
+    <div class="strat"><div class="etichetta">La strategia</div><p class="p">Il target è rappresentato da direttori di musei, curatori di mostre temporanee e amministratori di borghi.<div><br></div><div>Ogni angle parte da un problema reale del target: i <b>tempi</b> per preparare un’audioguida, i <b>costi</b>, i <b>visitatori stranieri </b>che visitano senza capire.</div></p></div>
+    <div class="ris"><div class="etichetta">Risultati · “Audioguide pronte in 4 giorni”</div>
+      <div class="kpi"><div><strong>18</strong><span>lead B2B</span></div><div><strong>25,51 €</strong><span>costo<br>per lead</span></div><div><strong>8,90 €</strong><span>CPM</span></div></div>
+      <p class="scarto">459&nbsp;€ di spesa · 51.616 impression</p>
+    </div>
+  </div>
+  <footer class="piede"></footer>
+</section>
+
+<section id="bioedilizia" data-titolo="Bioedilizia · le ads" class="pag ev dx">
+  <div class="pannello"></div>
+  <header class="testa mono"><span class="chi"><b>Davide Todescato</b> · Portfolio 2026</span><span class="cap"><i>03 · Bioedilizia · 1 di 2</i><span>08</span></span></header>
+  <div class="testo">
+    <div class="mono occhiello"><b>03</b>Bioedilizia · privati e tecnici</div>
+    <h2 class="cliente">Case in legno e paglia: un webinar al mese</h2>
+    <div class="fatti"><span class="lt"><b>Lead totali</b>1.000+</span><span><b>Budget Meta</b>1.500 € a webinar</span><span><b>Obiettivo</b>iscritti ai webinar</span></div>
+    <div class="strat"><div class="etichetta">La strategia</div><p class="p">Il cliente sceglie l'argomento protagonista dell'evento. Io <b>scrivo la landing page</b> e la impagino sul CMS, scrivo le <b>email di onboarding</b>, creo le automazioni per gli iscritti, che ricevono un <b>flusso separato di follow-up</b>, e <b>creo immagini e reel</b> per sponsorizzare l'evento.<div><br></div><div>Organizziamo due tipi di eventi online: per committenti privati e per tecnici professionisti. Questa differenza richiede diversi toni di voce.</div></p></div>
+    <div class="ris"><div class="etichetta">Risultati · costo per lead in calo per i committenti</div>
+      <div class="kpi"><div><strong>8,61 €</strong><span>/lead (committenti) <em style="font-style:normal;white-space:nowrap">- ottobre 26</em></span></div><div><strong>1,44 €</strong><span>/lead (tecnici) <em style="font-style:normal;white-space:nowrap">- 904 lead</em></span></div></div>
+      <div class="barre">
+        <div><span class="t">nov 2025</span><span class="bar"><i style="width:99.9%"></i></span><b>38,19 €</b></div>
+        <div><span class="t">gen 2026</span><span class="bar"><i style="width:57.6%"></i></span><b>22,02 €</b></div>
+        <div><span class="t">lug 2026</span><span class="bar"><i style="width:30.4%"></i></span><b>11,60 €</b></div>
+        <div class="s"><span class="t">ago 2026 · tecnici</span><span class="bar"><i style="width:3.8%"></i></span><b>1,44 €</b></div>
+        <div class="s"><span class="t">ott 2026</span><span class="bar"><i style="width:22.5%"></i></span><b>8,61 €</b></div>
+      </div>
+    </div>
+  </div>
+  <div class="scena">
+    <div class="col-tel"><div class="tel-guida"><span class="tel-nome">La prova tecnica · la termocamera · 1 di 6</span><a class="tel-invito" href="https://davidetodescato.github.io/portfolio/#bioedilizia" data-vivo="Scorri per vedere le altre versioni →">Guarda le altre online →</a></div><div class="tel "><div class="tel-schermo"><div class="tel-barra"><span>9:41</span><i></i></div><div class="tel-traccia"><div class="post fb" data-angle="La prova tecnica · la termocamera"><div class="p-testa"><i class="av">C</i><span><b>Case in paglia</b><em>Sponsorizzato · ◍</em></span></div><p class="p-txt">Webinar gratuito “Calore Naturale”: casa in legno e paglia. Giovedì 19 novembre 2026, ore 19:00.</p><img src="img/003.jpg" alt="La termocamera"><div class="p-cta fb"><span>Case in paglia</span><b>Iscriviti gratis</b></div><div class="p-reaz"><span>Mi piace</span><span>Commenta</span><span>Condividi</span></div></div><div class="post ig" data-angle="L’evento · webinar gratuito"><div class="p-testa"><i class="av">C</i><span><b>Case in paglia</b><em>Sponsorizzato</em></span></div><img src="img/031.jpg" alt="Webinar gratuito"><div class="p-cta ig">Iscriviti gratis<span>›</span></div><div class="p-icone"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9.2-8.6C1.2 8.3 3 5 6.3 5c2 0 3.2 1.1 3.9 2.2h3.6C14.5 6.1 15.7 5 17.7 5 21 5 22.8 8.3 21.2 11.4 19 15.6 12 20 12 20z"/></svg><svg viewBox="0 0 24 24"><path d="M20 11.5a8 8 0 0 1-11.6 7.1L4 20l1.4-4.2A8 8 0 1 1 20 11.5z"/></svg><svg viewBox="0 0 24 24"><path d="M21 4 3 11l7 2.5L12.5 21z"/></svg><span class="sp"></span><svg viewBox="0 0 24 24"><path d="M6 3.5h12v17l-6-4.2-6 4.2z"/></svg></div><p class="p-txt"><b>Case in paglia</b> Webinar gratuito “Calore Naturale”: giovedì 19 novembre, ore 19:00.</p></div><div class="post fb" data-angle="Il comfort · 19 gradi in casa"><div class="p-testa"><i class="av">C</i><span><b>Case in paglia</b><em>Sponsorizzato · ◍</em></span></div><p class="p-txt">Pareti tiepide: in una casa in paglia stai bene anche a 19 gradi.</p><img src="img/032.jpg" alt="19 gradi"><div class="p-cta fb"><span>Case in paglia</span><b>Iscriviti gratis al webinar</b></div><div class="p-reaz"><span>Mi piace</span><span>Commenta</span><span>Condividi</span></div></div><div class="post ig" data-angle="Il dato · 40% di dispersione in meno"><div class="p-testa"><i class="av">C</i><span><b>Case in paglia</b><em>Sponsorizzato</em></span></div><img src="img/033.jpg" alt="40% di calore disperso"><div class="p-cta ig">Iscriviti gratis<span>›</span></div><div class="p-icone"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9.2-8.6C1.2 8.3 3 5 6.3 5c2 0 3.2 1.1 3.9 2.2h3.6C14.5 6.1 15.7 5 17.7 5 21 5 22.8 8.3 21.2 11.4 19 15.6 12 20 12 20z"/></svg><svg viewBox="0 0 24 24"><path d="M20 11.5a8 8 0 0 1-11.6 7.1L4 20l1.4-4.2A8 8 0 1 1 20 11.5z"/></svg><svg viewBox="0 0 24 24"><path d="M21 4 3 11l7 2.5L12.5 21z"/></svg><span class="sp"></span><svg viewBox="0 0 24 24"><path d="M6 3.5h12v17l-6-4.2-6 4.2z"/></svg></div><p class="p-txt"><b>Case in paglia</b> Casa in legno e paglia: 40% di calore disperso in meno rispetto al valore stabilito dalla legge.</p></div><div class="post fb" data-angle="Il comfort · pareti tiepide"><div class="p-testa"><i class="av">C</i><span><b>Case in paglia</b><em>Sponsorizzato · ◍</em></span></div><p class="p-txt">Pareti tiepide: in una casa in paglia stai bene anche a 19 gradi.</p><img src="img/034.jpg" alt="Pareti tiepide"><div class="p-cta fb"><span>Case in paglia</span><b>Iscriviti gratis</b></div><div class="p-reaz"><span>Mi piace</span><span>Commenta</span><span>Condividi</span></div></div><div class="post ig" data-angle="Il comfort · la stufa, la neve fuori"><div class="p-testa"><i class="av">C</i><span><b>Case in paglia</b><em>Sponsorizzato</em></span></div><img src="img/035.jpg" alt="Calore naturale"><div class="p-cta ig">Iscriviti gratis<span>›</span></div><div class="p-icone"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9.2-8.6C1.2 8.3 3 5 6.3 5c2 0 3.2 1.1 3.9 2.2h3.6C14.5 6.1 15.7 5 17.7 5 21 5 22.8 8.3 21.2 11.4 19 15.6 12 20 12 20z"/></svg><svg viewBox="0 0 24 24"><path d="M20 11.5a8 8 0 0 1-11.6 7.1L4 20l1.4-4.2A8 8 0 1 1 20 11.5z"/></svg><svg viewBox="0 0 24 24"><path d="M21 4 3 11l7 2.5L12.5 21z"/></svg><span class="sp"></span><svg viewBox="0 0 24 24"><path d="M6 3.5h12v17l-6-4.2-6 4.2z"/></svg></div><p class="p-txt"><b>Case in paglia</b> Calore naturale in una casa in legno e paglia (calda tutto l’inverno).</p></div></div></div></div></div>
+    <div class="mini">
+      <div class="gr tre"><div class="gr-t">Il comfort<span>tre varianti</span></div>
+        <figure class="crea"><img src="img/032.jpg" alt="19 gradi"><figcaption>19 gradi in casa</figcaption></figure>
+        <figure class="crea"><img src="img/034.jpg" alt="Pareti tiepide"><figcaption>pareti tiepide</figcaption></figure>
+        <figure class="crea"><img src="img/035.jpg" alt="Calore naturale"><figcaption>la stufa,<br>la neve fuori</figcaption></figure>
+      </div>
+      <div class="gr due"><div class="gr-t">L’evento</div><div class="gr-t">Il dato</div>
+        <figure class="crea"><img src="img/031.jpg" alt="Webinar gratuito"><figcaption>webinar gratuito</figcaption></figure>
+        <figure class="crea"><img src="img/033.jpg" alt="40% di calore disperso"><figcaption>40% di dispersione in meno</figcaption></figure>
+      </div>
+    </div>
+  </div>
+  <footer class="piede"></footer>
+</section>
+
+<section id="webinar" data-titolo="Bioedilizia · il webinar" class="pag wb2">
+  <header class="testa mono"><span class="chi"><b>Davide Todescato</b> · Portfolio 2026</span><span class="cap"><i>03 · Bioedilizia · 2 di 2</i><span>09</span></span></header>
+  <div class="alto">
+    <div class="mono occhiello"><b>03</b>Bioedilizia · il webinar</div>
+    <h2 class="cliente">Dalla prima inserzione all’evento su Zoom</h2>
+  </div>
+  <div class="cal">
+    <div class="cal-filo"></div>
+    <div class="g"><span class="quando">Due settimane prima</span><i class="pt"></i><b class="n">01</b><h4>Partono le campagne</h4><ul><li>Immagini e video pronti</li><li>Ads per privati o per tecnici</li><li>Refresh finché i KPI tengono</li></ul></div>
+    <div class="g"><span class="quando">Iscrizioni</span><i class="pt"></i><b class="n">02</b><h4>Landing page ed email</h4><ul><li>Landing page impaginata sul CMS</li><li>Email di onboarding</li><li>Automazioni: gli iscritti ricevono comunicazioni separate</li></ul></div>
+    <div class="g"><span class="quando">Prima dell’evento</span><i class="pt"></i><b class="n">03</b><h4>Lo Zoom del cliente</h4><ul><li>Configuro l’account Zoom</li><li>Programmo l’avvio per il giorno stesso</li></ul></div>
+    <div class="g oggi"><span class="quando">Il giorno del webinar</span><i class="pt"></i><b class="n">04</b><h4>L’evento parte</h4><ul><li>Giovedì 19 novembre 2026, ore 19</li><li>Mi assicuro che tutto si svolga regolarmente</li></ul></div>
+    <div class="g"><span class="quando">Dopo l’evento</span><i class="pt"></i><b class="n">05</b><h4>L’offerta riservata</h4><ul><li>3 email con l’offerta</li><li>Separate per chi si era iscritto e per chi ha partecipato</li></ul></div>
+  </div>
+  <div class="basso">
+    <p class="p">Seguo da solo i progetti webinar, dal titolo all’evento. Pianifico attività e scadenze e mi coordino con sviluppatori e copywriter.</p>
+    <div class="cop2">
+      <figure class="crea yt"><img src="img/036.jpg" alt="Copertina YouTube del webinar"><figcaption><b>Copertina YouTube</b>novembre 2026</figcaption></figure>
+      <figure class="crea ev1"><img src="img/037.jpg" alt="Giovedì 19 novembre 2026, ore 19"><figcaption><b>L’inserzione</b>la data dell’evento</figcaption></figure>
+    </div>
+  </div>
+  <footer class="piede"></footer>
+</section>
+
+<section id="formazione" data-titolo="Formazione" class="pag scuro fo2">
+  <header class="testa mono"><span class="chi"><b>Davide Todescato</b> · Portfolio 2026</span><span class="cap"><i>03 · Formazione</i><span>10</span></span></header>
+  <div class="alto">
+    <div class="mono occhiello"><b>03</b>Formazione · privati e professionisti</div>
+    <h2 class="cliente">Corsi di formazione</h2>
+  </div>
+  <div class="blocchi">
+    <div class="blocco">
+      <h3 class="b-tit">Corsi di chitarra<span>B2C</span></h3>
+      <div class="b-corpo">
+        <div class="col-tel"><div class="tel-guida"><span class="tel-nome">Il prezzo · risparmio in evidenza · 1 di 3</span><a class="tel-invito" href="https://davidetodescato.github.io/portfolio/#formazione" data-vivo="Scorri per vedere le altre versioni →">Guarda le altre online →</a></div><div class="tel "><div class="tel-schermo"><div class="tel-barra"><span>9:41</span><i></i></div><div class="tel-traccia"><div class="post fb" data-angle="Il prezzo · risparmio in evidenza"><div class="p-testa"><i class="av">C</i><span><b>Corsi di chitarra</b><em>Sponsorizzato · ◍</em></span></div><p class="p-txt">Oggi risparmi 90 €: 3 corsi di chitarra acustica a 59 € invece di 149 €.</p><img src="img/038.jpg" alt="Corso di chitarra acustica"><div class="p-cta fb"><span>Corsi di chitarra</span><b>Scopri di più</b></div><div class="p-reaz"><span>Mi piace</span><span>Commenta</span><span>Condividi</span></div></div><div class="post ig" data-angle="La quantità · 80+ lezioni e bonus"><div class="p-testa"><i class="av">C</i><span><b>Corsi di chitarra</b><em>Sponsorizzato</em></span></div><img src="img/039.jpg" alt="80+ lezioni"><div class="p-cta ig">Scopri di più<span>›</span></div><div class="p-icone"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9.2-8.6C1.2 8.3 3 5 6.3 5c2 0 3.2 1.1 3.9 2.2h3.6C14.5 6.1 15.7 5 17.7 5 21 5 22.8 8.3 21.2 11.4 19 15.6 12 20 12 20z"/></svg><svg viewBox="0 0 24 24"><path d="M20 11.5a8 8 0 0 1-11.6 7.1L4 20l1.4-4.2A8 8 0 1 1 20 11.5z"/></svg><svg viewBox="0 0 24 24"><path d="M21 4 3 11l7 2.5L12.5 21z"/></svg><span class="sp"></span><svg viewBox="0 0 24 24"><path d="M6 3.5h12v17l-6-4.2-6 4.2z"/></svg></div><p class="p-txt"><b>Corsi di chitarra</b> 80+ lezioni di chitarra elettrica, +5 corsi bonus gratis, accesso immediato.</p></div><div class="post fb" data-angle="Il risultato · in 4 mesi"><div class="p-testa"><i class="av">C</i><span><b>Corsi di chitarra</b><em>Sponsorizzato · ◍</em></span></div><p class="p-txt">Padroneggia la chitarra ritmica in 4 mesi: 12 unità, oltre 70 lezioni, 4 corsi bonus.</p><img src="img/040.jpg" alt="Chitarra ritmica in 4 mesi"><div class="p-cta fb"><span>Corsi di chitarra</span><b>Accedi al corso</b></div><div class="p-reaz"><span>Mi piace</span><span>Commenta</span><span>Condividi</span></div></div></div></div></div></div>
+        <div class="b-dx">
+          <dl><dt>Target</dt><dd>chi vuole imparare a suonare</dd><dt>Tono</dt><dd>diretto, da offerta</dd><dt>Argomenti</dt><dd>prezzo, numero di lezioni, risultato in pochi mesi, il docente come garanzia</dd><dt>Grafica</dt><dd>colori pieni, prezzo in grande</dd></dl>
+          <div class="b-crea">
+            <figure class="crea"><img src="img/039.jpg" alt="80+ lezioni"><figcaption><b>La quantità</b>80+ lezioni e bonus</figcaption></figure>
+            <figure class="crea"><img src="img/040.jpg" alt="Chitarra ritmica in 4 mesi"><figcaption><b>Il risultato</b>in 4 mesi</figcaption></figure>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="blocco">
+      <h3 class="b-tit">Medicina estetica<span>B2B</span></h3>
+      <div class="b-corpo">
+        <div class="col-tel"><div class="tel-guida"><span class="tel-nome">La scena · la chat tra colleghi · 1 di 5</span><a class="tel-invito" href="https://davidetodescato.github.io/portfolio/#formazione" data-vivo="Scorri per vedere le altre versioni →">Guarda le altre online →</a></div><div class="tel "><div class="tel-schermo"><div class="tel-barra"><span>9:41</span><i></i></div><div class="tel-traccia"><div class="post ig" data-angle="La scena · la chat tra colleghi"><div class="p-testa"><i class="av">F</i><span><b>Formazione medica</b><em>Sponsorizzato</em></span></div><img src="img/041.jpg" alt="Chat"><div class="p-cta ig">Accedi al summit<span>›</span></div><div class="p-icone"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9.2-8.6C1.2 8.3 3 5 6.3 5c2 0 3.2 1.1 3.9 2.2h3.6C14.5 6.1 15.7 5 17.7 5 21 5 22.8 8.3 21.2 11.4 19 15.6 12 20 12 20z"/></svg><svg viewBox="0 0 24 24"><path d="M20 11.5a8 8 0 0 1-11.6 7.1L4 20l1.4-4.2A8 8 0 1 1 20 11.5z"/></svg><svg viewBox="0 0 24 24"><path d="M21 4 3 11l7 2.5L12.5 21z"/></svg><span class="sp"></span><svg viewBox="0 0 24 24"><path d="M6 3.5h12v17l-6-4.2-6 4.2z"/></svg></div><p class="p-txt"><b>Formazione medica</b> Complicanze in medicina estetica: dosi, tempi e farmaci, nell’ordine esatto.</p></div><div class="post fb" data-angle="La domanda · hai il protocollo?"><div class="p-testa"><i class="av">F</i><span><b>Formazione medica</b><em>Sponsorizzato · ◍</em></span></div><p class="p-txt">Complicanze da filler? Hai il protocollo da seguire passo passo?</p><img src="img/042.jpg" alt="Hai il protocollo?"><div class="p-cta fb"><span>Formazione medica</span><b>Accedi subito al summit</b></div><div class="p-reaz"><span>Mi piace</span><span>Commenta</span><span>Condividi</span></div></div><div class="post ig" data-angle="Il dato · 3 pazienti su 10"><div class="p-testa"><i class="av">F</i><span><b>Formazione medica</b><em>Sponsorizzato</em></span></div><img src="img/043.jpg" alt="3 su 10 pazienti"><div class="p-cta ig">Accedi al summit<span>›</span></div><div class="p-icone"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9.2-8.6C1.2 8.3 3 5 6.3 5c2 0 3.2 1.1 3.9 2.2h3.6C14.5 6.1 15.7 5 17.7 5 21 5 22.8 8.3 21.2 11.4 19 15.6 12 20 12 20z"/></svg><svg viewBox="0 0 24 24"><path d="M20 11.5a8 8 0 0 1-11.6 7.1L4 20l1.4-4.2A8 8 0 1 1 20 11.5z"/></svg><svg viewBox="0 0 24 24"><path d="M21 4 3 11l7 2.5L12.5 21z"/></svg><span class="sp"></span><svg viewBox="0 0 24 24"><path d="M6 3.5h12v17l-6-4.2-6 4.2z"/></svg></div><p class="p-txt"><b>Formazione medica</b> 3 su 10 pazienti hanno una variante vascolare senza saperlo.</p></div><div class="post fb" data-angle="La voce del medico · la complicanza"><div class="p-testa"><i class="av">F</i><span><b>Formazione medica</b><em>Sponsorizzato · ◍</em></span></div><p class="p-txt">“Ho fatto il filler nel modo giusto, ma è comparsa una complicanza.” Mancava il protocollo.</p><img src="img/044.jpg" alt="Ho fatto il filler nel modo giusto"><div class="p-cta fb"><span>Formazione medica</span><b>Accedi al summit</b></div><div class="p-reaz"><span>Mi piace</span><span>Commenta</span><span>Condividi</span></div></div><div class="post ig" data-angle="La domanda · cerchi su Google?"><div class="p-testa"><i class="av">F</i><span><b>Formazione medica</b><em>Sponsorizzato</em></span></div><img src="img/045.jpg" alt="Se un filler va storto"><div class="p-cta ig">Accedi ora<span>›</span></div><div class="p-icone"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9.2-8.6C1.2 8.3 3 5 6.3 5c2 0 3.2 1.1 3.9 2.2h3.6C14.5 6.1 15.7 5 17.7 5 21 5 22.8 8.3 21.2 11.4 19 15.6 12 20 12 20z"/></svg><svg viewBox="0 0 24 24"><path d="M20 11.5a8 8 0 0 1-11.6 7.1L4 20l1.4-4.2A8 8 0 1 1 20 11.5z"/></svg><svg viewBox="0 0 24 24"><path d="M21 4 3 11l7 2.5L12.5 21z"/></svg><span class="sp"></span><svg viewBox="0 0 24 24"><path d="M6 3.5h12v17l-6-4.2-6 4.2z"/></svg></div><p class="p-txt"><b>Formazione medica</b> Se un filler va storto, cerchi su Google? Serve il protocollo.</p></div></div></div></div></div>
+        <div class="b-dx">
+          <dl><dt>Target</dt><dd>medici estetici</dd><dt>Tono</dt><dd>tra colleghi</dd><dt>Argomenti</dt><dd>complicanze da filler, il protocollo, il summit online</dd><dt>Grafica</dt><dd>scene reali: la chat, l’ambulatorio</dd></dl>
+          <div class="b-crea">
+            <figure class="crea"><img src="img/042.jpg" alt="Hai il protocollo?"><figcaption><b>La domanda</b>hai il protocollo?</figcaption></figure>
+            <figure class="crea"><img src="img/043.jpg" alt="3 su 10 pazienti"><figcaption><b>Il dato</b>3 pazienti su 10</figcaption></figure>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer class="piede"></footer>
+</section>
+
+<section id="estetica" data-titolo="Estetica · B2B" class="pag lg lg2 cap1">
+  <div class="pannello"></div>
+  <header class="testa mono"><span class="chi"><b>Davide Todescato</b> · Portfolio 2026</span><span class="cap"><i>03 · Estetica professionale · B2B</i><span>11</span></span></header>
+  <div class="alto">
+    <div><div class="mono occhiello"><b>03</b>Estetica professionale · B2B</div>
+    <h2 class="cliente">Laser e macchinari per centri estetici</h2></div>
+    <div class="mono dati">B2B · centri estetici</div>
+  </div>
+  <div class="sx">
+    <div class="etichetta">La strategia</div>
+    <p class="p">Ogni macchinario ha il suo set di creative.</p>
+    <div class="etichetta">Le linee guida</div>
+    <ol class="lg-regole">
+      <li>Testi imposti dal cliente</li>
+      <li>Macchinario sempre visibile</li>
+      <li>Colore che ricorda il brand del macchinario</li>
+      <li>“A rate”: a volte sì, a volte no</li>
+    </ol>
+    <p class="lg-flusso">Le tengo tutte scritte nel mio <b>flusso di creazione immagini con Claude Code</b>, che le applica a ogni creativa nuova.</p>
+    <a class="rimando" href="#studio-creativo">→ Come le tengo in ordine · slide 14</a>
+  </div>
+  <div class="tel-lg"><div class="tel-guida"><span class="tel-nome">Monolith · il prezzo a rate · 1 di 5</span><a class="tel-invito" href="https://davidetodescato.github.io/portfolio/#estetica" data-vivo="Scorri per vedere le altre versioni →">Guarda le altre online →</a></div><div class="tel "><div class="tel-schermo"><div class="tel-barra"><span>9:41</span><i></i></div><div class="tel-traccia"><div class="post fb q" data-angle="Monolith · il prezzo a rate"><div class="p-testa"><i class="av">L</i><span><b>Laser estetici</b><em>Sponsorizzato · ◍</em></span></div><p class="p-txt">Un’interfaccia intuitiva che semplifica il lavoro: il laser è potente e facile da usare.</p><div class="ann"><img src="img/046.jpg" alt="MeDioStar Monolith, facile da usare"><span class="num" style="left:58%;top:53%">1</span><span class="num" style="left:88%;top:24%">2</span><span class="num" style="left:46%;top:41%">3</span><span class="num" style="left:58%;top:70%">4</span></div><div class="p-cta fb"><span>Laser estetici</span><b>Scopri di più</b></div><div class="p-reaz"><span>Mi piace</span><span>Commenta</span><span>Condividi</span></div></div><div class="post ig q" data-angle="Therm · il risultato"><div class="p-testa"><i class="av">L</i><span><b>Laser estetici</b><em>Sponsorizzato</em></span></div><img src="img/047.jpg" alt="Allenamento estetico"><div class="p-cta ig">Scopri di più<span>›</span></div><div class="p-icone"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9.2-8.6C1.2 8.3 3 5 6.3 5c2 0 3.2 1.1 3.9 2.2h3.6C14.5 6.1 15.7 5 17.7 5 21 5 22.8 8.3 21.2 11.4 19 15.6 12 20 12 20z"/></svg><svg viewBox="0 0 24 24"><path d="M20 11.5a8 8 0 0 1-11.6 7.1L4 20l1.4-4.2A8 8 0 1 1 20 11.5z"/></svg><svg viewBox="0 0 24 24"><path d="M21 4 3 11l7 2.5L12.5 21z"/></svg><span class="sp"></span><svg viewBox="0 0 24 24"><path d="M6 3.5h12v17l-6-4.2-6 4.2z"/></svg></div><p class="p-txt"><b>Laser estetici</b> Microcorrente, calore e stimolazione muscolare: il primo allenamento estetico dei tessuti.</p></div><div class="post fb q" data-angle="Red Edition · il pelo"><div class="p-testa"><i class="av">L</i><span><b>Laser estetici</b><em>Sponsorizzato · ◍</em></span></div><p class="p-txt">Finalmente un laser che lavora su ogni tipo di pelo.</p><img src="img/048.jpg" alt="Su ogni tipo di pelo"><div class="p-cta fb"><span>Laser estetici</span><b>Scopri di più</b></div><div class="p-reaz"><span>Mi piace</span><span>Commenta</span><span>Condividi</span></div></div><div class="post ig q" data-angle="Prime · l’operatrice"><div class="p-testa"><i class="av">L</i><span><b>Laser estetici</b><em>Sponsorizzato</em></span></div><img src="img/049.jpg" alt="Primo laser"><div class="p-cta ig">Scopri di più<span>›</span></div><div class="p-icone"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9.2-8.6C1.2 8.3 3 5 6.3 5c2 0 3.2 1.1 3.9 2.2h3.6C14.5 6.1 15.7 5 17.7 5 21 5 22.8 8.3 21.2 11.4 19 15.6 12 20 12 20z"/></svg><svg viewBox="0 0 24 24"><path d="M20 11.5a8 8 0 0 1-11.6 7.1L4 20l1.4-4.2A8 8 0 1 1 20 11.5z"/></svg><svg viewBox="0 0 24 24"><path d="M21 4 3 11l7 2.5L12.5 21z"/></svg><span class="sp"></span><svg viewBox="0 0 24 24"><path d="M6 3.5h12v17l-6-4.2-6 4.2z"/></svg></div><p class="p-txt"><b>Laser estetici</b> Con il primo laser eviti errori e guadagni efficacia.</p></div><div class="post fb q" data-angle="Red Edition · il comfort"><div class="p-testa"><i class="av">L</i><span><b>Laser estetici</b><em>Sponsorizzato · ◍</em></span></div><p class="p-txt">Epilazione laser anche sui fototipi più scuri.</p><img src="img/050.jpg" alt="Senza surriscaldamento"><div class="p-cta fb"><span>Laser estetici</span><b>Scopri di più</b></div><div class="p-reaz"><span>Mi piace</span><span>Commenta</span><span>Condividi</span></div></div></div></div></div></div>
+  <div class="griglia4">
+    <figure class="crea"><img src="img/047.jpg" alt="Allenamento estetico"><figcaption><b>Therm</b>il risultato</figcaption></figure>
+    <figure class="crea"><img src="img/048.jpg" alt="Su ogni tipo di pelo"><figcaption><b>Red Edition</b>il pelo</figcaption></figure>
+    <figure class="crea"><img src="img/049.jpg" alt="Primo laser"><figcaption><b>Prime</b>l’operatrice</figcaption></figure>
+    <figure class="crea"><img src="img/050.jpg" alt="Senza surriscaldamento"><figcaption><b>Red Edition</b>il comfort</figcaption></figure>
+  </div>
+  <footer class="piede"></footer>
+</section>
+
+<section id="automotive" data-titolo="Automotive" class="pag scuro dub dub2 cap1">
+  <div class="pannello"></div>
+  <header class="testa mono"><span class="chi"><b>Davide Todescato</b> · Portfolio 2026</span><span class="cap"><i>03 · Automotive</i><span>12</span></span></header>
+  <div class="alto">
+    <div><div class="mono occhiello"><b>03</b>Automotive · B2C</div>
+    <h2 class="cliente">Vendita di auto e moto usate</h2></div>
+    <div class="mono dati">Refresh settimanale · Obiettivo:<br>garantire un flusso&nbsp;costante di richieste di valutazione</div>
+  </div>
+  <p class="strat2">Chi vende un’auto o una moto ha tre dubbi: quanto ci mette, di chi fidarsi, quanto tempo perde. Ogni angle risponde a uno di questi.</p>
+  <div class="dubbi">
+    <div>
+      <span class="nn2">01</span><h3>«Quanto ci metto?»</h3><p class="ris2">Il gancio vincente</p>
+      <div class="coppia"><div class="col-tel"><div class="tel-guida"><span class="tel-nome">Moto · le chiavi in mano · 1 di 2</span><a class="tel-invito" href="https://davidetodescato.github.io/portfolio/#automotive" data-vivo="Scorri per vedere l’altra versione →">Guarda l’altra online →</a></div><div class="tel "><div class="tel-schermo"><div class="tel-barra"><span>9:41</span><i></i></div><div class="tel-traccia"><div class="post ig" data-angle="Moto · le chiavi in mano"><div class="p-testa"><i class="av">A</i><span><b>Auto e moto usate</b><em>Sponsorizzato</em></span></div><img src="img/006.jpg" alt="Vendi la tua moto e incassi subito"><div class="p-cta ig">Richiedi la valutazione<span>›</span></div><div class="p-icone"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9.2-8.6C1.2 8.3 3 5 6.3 5c2 0 3.2 1.1 3.9 2.2h3.6C14.5 6.1 15.7 5 17.7 5 21 5 22.8 8.3 21.2 11.4 19 15.6 12 20 12 20z"/></svg><svg viewBox="0 0 24 24"><path d="M20 11.5a8 8 0 0 1-11.6 7.1L4 20l1.4-4.2A8 8 0 1 1 20 11.5z"/></svg><svg viewBox="0 0 24 24"><path d="M21 4 3 11l7 2.5L12.5 21z"/></svg><span class="sp"></span><svg viewBox="0 0 24 24"><path d="M6 3.5h12v17l-6-4.2-6 4.2z"/></svg></div><p class="p-txt"><b>Auto e moto usate</b> Vendi la tua moto e incassi subito.</p></div><div class="post fb" data-angle="Auto · il garage"><div class="p-testa"><i class="av">A</i><span><b>Auto e moto usate</b><em>Sponsorizzato · ◍</em></span></div><p class="p-txt">Verona e provincia: vendi la tua auto in 27 giorni.</p><img src="img/051.jpg" alt="Vendi la tua auto in 27 giorni"><div class="p-cta fb"><span>Auto e moto usate</span><b>Richiedi la valutazione</b></div><div class="p-reaz"><span>Mi piace</span><span>Commenta</span><span>Condividi</span></div></div></div></div></div></div><div class="ferme">
+        <figure class="crea guida"><img src="img/006.jpg" alt="Vendi la tua moto e incassi subito"><figcaption><b>Moto</b>le chiavi in mano</figcaption></figure>
+        <figure class="crea"><img src="img/051.jpg" alt="Vendi la tua auto in 27 giorni"><figcaption><b>Auto</b>il garage</figcaption></figure>
+      </div></div>
+    </div>
+    <div>
+      <span class="nn2">02</span><h3>«Posso fidarmi?»</h3><p class="ris2">La riprova sociale</p>
+      <div class="coppia"><div class="col-tel"><div class="tel-guida"><span class="tel-nome">Moto · il numero in grande · 1 di 2</span><a class="tel-invito" href="https://davidetodescato.github.io/portfolio/#automotive" data-vivo="Scorri per vedere l’altra versione →">Guarda l’altra online →</a></div><div class="tel "><div class="tel-schermo"><div class="tel-barra"><span>9:41</span><i></i></div><div class="tel-traccia"><div class="post ig" data-angle="Moto · il numero in grande"><div class="p-testa"><i class="av">A</i><span><b>Auto e moto usate</b><em>Sponsorizzato</em></span></div><img src="img/052.jpg" alt="Veicoli venduti"><div class="p-cta ig">Richiedi la valutazione<span>›</span></div><div class="p-icone"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9.2-8.6C1.2 8.3 3 5 6.3 5c2 0 3.2 1.1 3.9 2.2h3.6C14.5 6.1 15.7 5 17.7 5 21 5 22.8 8.3 21.2 11.4 19 15.6 12 20 12 20z"/></svg><svg viewBox="0 0 24 24"><path d="M20 11.5a8 8 0 0 1-11.6 7.1L4 20l1.4-4.2A8 8 0 1 1 20 11.5z"/></svg><svg viewBox="0 0 24 24"><path d="M21 4 3 11l7 2.5L12.5 21z"/></svg><span class="sp"></span><svg viewBox="0 0 24 24"><path d="M6 3.5h12v17l-6-4.2-6 4.2z"/></svg></div><p class="p-txt"><b>Auto e moto usate</b> 4.000+ veicoli venduti. Gratis per chi vende.</p></div><div class="post fb" data-angle="Auto · la schermata"><div class="p-testa"><i class="av">A</i><span><b>Auto e moto usate</b><em>Sponsorizzato · ◍</em></span></div><p class="p-txt">“La mia vettura è stata venduta in pochi giorni.” 9 appuntamenti su 10 si concludono con la prima visita.</p><img src="img/053.jpg" alt="Recensione"><div class="p-cta fb"><span>Auto e moto usate</span><b>Richiedi la valutazione</b></div><div class="p-reaz"><span>Mi piace</span><span>Commenta</span><span>Condividi</span></div></div></div></div></div></div><div class="ferme">
+        <figure class="crea"><img src="img/052.jpg" alt="Veicoli venduti"><figcaption><b>Moto</b>il numero in grande</figcaption></figure>
+        <figure class="crea"><img src="img/053.jpg" alt="Recensione"><figcaption><b>Auto</b>la schermata</figcaption></figure>
+      </div></div>
+    </div>
+    <div>
+      <span class="nn2">03</span><h3>«Quanto tempo perdo?»</h3><p class="ris2">I perditempo li gestisco io</p>
+      <div class="coppia"><div class="col-tel"><div class="tel-guida"><span class="tel-nome">Moto · in viaggio · 1 di 2</span><a class="tel-invito" href="https://davidetodescato.github.io/portfolio/#automotive" data-vivo="Scorri per vedere l’altra versione →">Guarda l’altra online →</a></div><div class="tel "><div class="tel-schermo"><div class="tel-barra"><span>9:41</span><i></i></div><div class="tel-traccia"><div class="post ig" data-angle="Moto · in viaggio"><div class="p-testa"><i class="av">A</i><span><b>Auto e moto usate</b><em>Sponsorizzato</em></span></div><img src="img/054.jpg" alt="Continua a guidarla"><div class="p-cta ig">Richiedi la valutazione<span>›</span></div><div class="p-icone"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9.2-8.6C1.2 8.3 3 5 6.3 5c2 0 3.2 1.1 3.9 2.2h3.6C14.5 6.1 15.7 5 17.7 5 21 5 22.8 8.3 21.2 11.4 19 15.6 12 20 12 20z"/></svg><svg viewBox="0 0 24 24"><path d="M20 11.5a8 8 0 0 1-11.6 7.1L4 20l1.4-4.2A8 8 0 1 1 20 11.5z"/></svg><svg viewBox="0 0 24 24"><path d="M21 4 3 11l7 2.5L12.5 21z"/></svg><span class="sp"></span><svg viewBox="0 0 24 24"><path d="M6 3.5h12v17l-6-4.2-6 4.2z"/></svg></div><p class="p-txt"><b>Auto e moto usate</b> Se vuoi vendere la tua moto, puoi continuare a guidarla mentre io gestisco i perditempo.</p></div><div class="post fb" data-angle="Auto · la citazione"><div class="p-testa"><i class="av">A</i><span><b>Auto e moto usate</b><em>Sponsorizzato · ◍</em></span></div><p class="p-txt">“La mia vettura è stata venduta in pochi giorni.” 9 appuntamenti su 10 si concludono con la prima visita.</p><img src="img/055.jpg" alt="Appuntamenti alla prima visita"><div class="p-cta fb"><span>Auto e moto usate</span><b>Richiedi la valutazione</b></div><div class="p-reaz"><span>Mi piace</span><span>Commenta</span><span>Condividi</span></div></div></div></div></div></div><div class="ferme">
+        <figure class="crea"><img src="img/054.jpg" alt="Continua a guidarla"><figcaption><b>Moto</b>in viaggio</figcaption></figure>
+        <figure class="crea"><img src="img/055.jpg" alt="Appuntamenti alla prima visita"><figcaption><b>Auto</b>la citazione</figcaption></figure>
+      </div></div>
+    </div>
+  </div>
+  <footer class="piede"></footer>
+</section>
+
+<section id="video" data-titolo="Video ads" class="pag vid vid2">
+  <div class="pannello"></div>
+  <header class="testa mono"><span class="chi"><b>Davide Todescato</b> · Portfolio 2026</span><span class="cap"><i>03 · Video ads · reel 9:16</i><span>13</span></span></header>
+  <div class="alto">
+    <h2 class="titolo">Video ads: un hook diverso <mark>per ogni leva psicologica.</mark></h2>
+    <p class="p">Script e montaggio, con riprese reali, b-roll, voce AI e sottotitoli. Due video brevi per la vendita di auto usate e due lunghi per integratori, ognuno costruito su una leva diversa.</p>
+  </div>
+  <div class="video">
+    <div class="v"><div class="telv"><div class="tel-barra"><span>9:41</span><i></i></div><img src="img/056.jpg" data-video="video/la-perdita.mp4" alt="Video: avversione alla perdita"></div><div class="n mono">Avversione alla perdita <span>auto · 25 s</span></div><p>“Stai perdendo 2.000 € sulla vendita della tua auto.”</p></div>
+    <div class="v"><div class="telv"><div class="tel-barra"><span>9:41</span><i></i></div><img src="img/057.jpg" data-video="video/l-incubo.mp4" alt="Video: agitazione del problema"></div><div class="n mono">Agitazione del problema <span>auto · 43 s</span></div><p>“Vendere la tua auto è diventato un incubo?”</p></div>
+    <div class="v"><div class="telv"><div class="tel-barra"><span>9:41</span><i></i></div><img src="img/058.jpg" data-video="video/l-autorita.mp4" alt="Video: autorità"></div><div class="n mono">Autorità <span>integratori · 74 s</span></div><p>“Dolori addominali, crampi e gonfiore che sembrano non avere soluzione.”</p></div>
+    <div class="v"><div class="telv"><div class="tel-barra"><span>9:41</span><i></i></div><img src="img/059.jpg" data-video="video/i-sensi.mp4" alt="Video: leva sensoriale"></div><div class="n mono">Leva sensoriale <span>integratori · 68 s</span></div><p>“Quel bruciore che ti costringe ad alzarti da tavola.”</p></div>
+  </div>
+  <footer class="piede"></footer>
+</section>
+
+<section id="studio-creativo" data-titolo="Studio Creativo · il sistema" class="pag scuro stu">
+  <div class="pannello"></div>
+  <header class="testa mono"><span class="chi"><b>Davide Todescato</b> · Portfolio 2026</span><span class="cap"><i>04 · Studio Creativo · 1 di 3</i><span>14</span></span></header>
+  <div class="alto">
+    <h2 class="titolo">Un sistema diviso per ruoli. <mark>Ognuno fa un lavoro solo.</mark></h2>
+    <p class="p">Una dozzina di clienti, dall’edilizia ai musei, e creative da produrre in continuazione. Per questo ho progettato su Claude Code un sistema AI multi-agente per produrre immagini e montare video. Il sistema decide cosa legge ogni agente, in che ordine lavorano e chi controlla il risultato.</p>
+  </div>
+  <div class="flusso">
+    <div class="step carta"><span class="mono">01</span><h3>Scout</h3><p>Estrae a campione i riferimenti fra le inserzioni che hanno già funzionato e conta le parole di ognuno.</p></div>
+    <div class="step carta"><span class="mono">02</span><h3>Stratega</h3><p>Trova chi compra davvero dal cliente e con quali parole racconta il suo problema.</p></div>
+    <div class="step carta"><span class="mono">03</span><h3>Copywriter</h3><p>Scrive i testi con la stessa densità del riferimento.</p></div>
+    <div class="step carta io"><span class="mono">Io</span><h3>Approvo il copy</h3><p>Mi fermo io: nessun centesimo speso in immagini prima della mia approvazione.</p></div>
+    <div class="step carta"><span class="mono">04</span><h3>Art director</h3><p>Scrive il brief visivo.</p></div>
+    <div class="step carta"><span class="mono">05</span><h3>Immagini e video</h3><p>Genera le immagini e monta i video, poi passano i controlli.</p></div>
+  </div>
+  <div class="regole">
+    <div><h3>Il sistema impara</h3><p>Le inserzioni che vincono tornano nel sistema. Registro perché hanno funzionato, il motivo entra nella scheda del cliente e il set successivo parte da lì.</p></div>
+    <div><h3>Le regole restano dove nascono</h3><p>Una correzione fatta su un cliente resta su quel cliente. Diventa regola per tutti solo quando lo decido io.</p></div>
+    <div><h3>Immagini e video</h3><p>Lo stesso sistema lavora sulle immagini e sul montaggio dei video. Copy, testi nelle immagini e sottotitoli passano sempre da me.</p></div>
+  </div>
+  <footer class="piede"></footer>
+</section>
+
+<section id="regole" data-titolo="Studio Creativo · le regole" class="pag reg">
+  <div class="pannello"></div>
+  <header class="testa mono"><span class="chi"><b>Davide Todescato</b> · Portfolio 2026</span><span class="cap"><i>04 · Studio Creativo · 2 di 3</i><span>15</span></span></header>
+  <div class="sx">
+    <h2 class="titolo">Il mestiere, <mark>scritto in regole.</mark></h2>
+    <p class="p">Ogni correzione che faccio a una headline diventa una regola scritta, con la frase prima e dopo. Tre esempi veri:</p>
+    <div class="pd">
+      <div class="carta"><span class="mono">Una frase non apre con una negazione</span><p class="prima"><s>Non dalle finestre.</s></p><p class="dopo">Quasi tutti danno la colpa alle finestre.</p></div>
+      <div class="carta"><span class="mono">Il nome della lezione non è un beneficio</span><p class="prima"><s>Le estensioni e l’accordo Am7/9 cambiano il colore del giro.</s></p><p class="dopo">Gli accordi che suoni da anni cominciano a suonare nuovi.</p></div>
+      <div class="carta"><span class="mono">Il prodotto si chiama col suo nome intero</span><p class="prima"><s>Accedi al manuale.</s></p><p class="dopo">Leggi nel manuale le otto verifiche.</p></div>
+    </div>
+  </div>
+  <div class="dx">
+    <div class="etichetta">I controlli</div>
+    <div class="controlli">
+      <div><h3>Sul testo</h3><p>Un controllo dedicato rilegge ogni testo e segnala l’italiano che un madrelingua non userebbe mai. La promessa dell’inserzione deve trovarsi anche nella landing.</p></div>
+      <div><h3>Sull’immagine, a macchina</h3><p>Uno script legge il testo dentro l’immagine generata e lo confronta con quello approvato. Un altro verifica che il logo sia quello vero del cliente.</p></div>
+      <div><h3>Il prossimo passo</h3><p>Un banco di prova con casi fissi, da rilanciare dopo ogni modifica: per sapere se una regola nuova ha migliorato le creative o ne ha rotta un’altra.</p></div>
+    </div>
+    <blockquote class="citazione">“Un modello scrive in pochi secondi la stessa inserzione che scriverebbe per chiunque. Il mio lavoro è decidere cosa è buono e scriverlo in modo che il modello lo rispetti ogni volta.”</blockquote>
+  </div>
+  <footer class="piede"></footer>
+</section>
+
+<section id="dal-vivo" data-titolo="Studio Creativo · dal vivo" class="pag viv">
+  <div class="pannello"></div>
+  <header class="testa mono"><span class="chi"><b>Davide Todescato</b> · Portfolio 2026</span><span class="cap"><i>04 · Studio Creativo · 3 di 3</i><span>16</span></span></header>
+  <div class="sx">
+    <h2 class="titolo">Lo Studio,<br><mark>mentre lavora.</mark></h2>
+    <p class="p">La demo online simula una produzione intera, dal brief al set finito. Reparto per reparto si vede chi lavora, cosa riceve, cosa consegna e dove mi fermo io a decidere.</p>
+    <div class="viv-cifre">
+      <div><b>13</b><span>passi dal brief<br>al set finito</span></div>
+      <div><b>2</b><span>decisioni mie: testi e idee,<br>poi il set finito</span></div>
+      <div><b>10</b><span>creative<br>per set</span></div>
+    </div>
+    <a class="tasto" href="https://davidetodescato.github.io/studio-creazione-immagini/" target="_blank" rel="noopener">Guarda il flusso al lavoro<span>→</span></a>
+    <p class="viv-nota mono">Si apre nel browser, da computer o da telefono</p>
+  </div>
+  <div class="pc">
+    <div class="pc-schermo"><img src="img/060.jpg" alt="Lo Studio da computer: l’art director al lavoro, passo 6 di 13"></div>
+    <div class="pc-collo"></div><div class="pc-base"></div>
+    <div class="viv-et mono">Da computer · passo 6 di 13</div>
+  </div>
+  <div class="viv-tel">
+    <div class="telv"><div class="tel-barra"><span>9:41</span><i></i></div><img src="img/061.jpg" alt="Lo Studio da telefono: la bottega e la scheda del passo"></div>
+    <div class="viv-et mono">Da telefono</div>
+  </div>
+  <footer class="piede"></footer>
+</section>
+
+<section id="contatti" data-titolo="Contatti" class="pag scuro fine">
+  <div class="pannello"></div>
+  <header class="testa mono"><span class="chi"><b>Davide Todescato</b> · Portfolio 2026</span><span class="cap"><i>Contatti</i><span>17</span></span></header>
+  <h2>Leggo i numeri, capisco chi c’è dall’altra parte e scrivo la prossima creatività.</h2>
+  <div class="cont">
+    <div class="carta"><span class="mono">Email</span><a href="mailto:davide.todescato17@gmail.com">davide.todescato17@gmail.com</a></div>
+    <div class="carta"><span class="mono">Telefono</span><a href="tel:+393393603704">339 360 3704</a></div>
+    <div class="carta"><span class="mono">Base</span><p>Lonigo (VI) · Veneto</p></div>
+  </div>
+  <footer class="piede"></footer>
+</section>
+
+<script src="interattivo.js"></script>
+</body></html>
