@@ -53,8 +53,10 @@
     avanz.style.width=(i/(pagine.length-1)*100)+'%';
     indice.querySelectorAll('a').forEach((a,k)=>a.classList.toggle('qui',k===i));
     history.replaceState(null,'','#'+p.id);}
-  const oss=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>.55)aggiorna(slide.indexOf(e.target));}),{threshold:[.55]});
-  slide.forEach(s=>oss.observe(s));
+  // sezione attuale = quella che occupa il centro dello schermo (vale anche da telefono, dove le sezioni sono più alte dello schermo)
+  let rafS=0;
+  const trova=()=>{rafS=0;const c=innerHeight/2;const k=slide.findIndex(x=>{const b=x.getBoundingClientRect();return b.top<=c&&b.bottom>c;});if(k>=0&&k!==ora)aggiorna(k);};
+  addEventListener('scroll',()=>{if(!rafS)rafS=requestAnimationFrame(trova);},{passive:true});
   prec.onclick=()=>vai(ora-1); succ.onclick=()=>vai(ora+1);
   dove.onclick=e=>{e.stopPropagation();indice.classList.toggle('aperto');};
   indice.onclick=e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();indice.classList.remove('aperto');vai(+a.dataset.i);};

@@ -42,11 +42,14 @@
   .scena .tel .tel-fr.sx,.tel .tel-fr.sx{left:-14px!important}
   .scena .tel .tel-fr.dx,.tel .tel-fr.dx{right:-14px!important}
   .duello{font-size:14px}
-  .scarica{top:auto;bottom:70px;right:12px;font-size:11px;padding:12px 14px}
+  /* barra in basso: PDF a sinistra, sezioni a destra, su una fascia propria che non copre i testi */
+  body{padding-bottom:68px}
+  body:after{content:"";position:fixed;left:0;right:0;bottom:0;height:68px;background:rgba(237,227,212,.97);border-top:1px solid var(--filo);z-index:29}
+  .scarica{top:auto;bottom:12px;right:auto;left:12px;font-size:11px;padding:0 14px;height:44px;display:flex;align-items:center;border-radius:4px}
   /* navigazione: barra piccola in basso */
   .nav{top:auto;bottom:12px;right:12px;transform:none;flex-direction:row}
   .nav .dove{flex-direction:row;padding:0 10px;gap:4px;border-top:0;border-bottom:0;border-left:1px solid rgba(220,118,80,.3);border-right:1px solid rgba(220,118,80,.3)}
-  .indice{right:12px;left:12px;top:auto;bottom:70px;transform:none;min-width:0;max-height:70vh;overflow:auto}
+  .indice{right:12px;left:12px;top:auto;bottom:76px;transform:none;min-width:0;max-height:70vh;overflow:auto}
   .indice.aperto{transform:none}
   .lb .pr{left:6px}.lb .su{right:6px}
   .lb img,.lb video{max-width:94vw}
