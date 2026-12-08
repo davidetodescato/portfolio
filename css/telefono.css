@@ -134,7 +134,7 @@
   .dub2 .dubbi>div{padding:0!important;border:0!important}
   .dub2 .dubbi .coppia{flex-direction:column;align-items:stretch!important;gap:20px}
   .dub2 .ferme{flex-direction:row!important;gap:14px!important}
-  .dub2 .ferme figure{flex:1}
+  .dub2 .ferme figure{flex:1 1 0;min-width:0}
   .dub2 .dubbi .coppia .ferme img{width:100%!important;height:auto!important;aspect-ratio:4/5}
   .dub2 .tel .tel-fr{width:40px!important;height:40px!important;font-size:18px!important}
   /* video: due per riga */
@@ -182,4 +182,78 @@
 /* tablet e telefono in orizzontale: la colonna resta leggibile, non si allarga fino al bordo */
 @media screen and (min-width:560px) and (max-width:820px),screen and (min-width:560px) and (max-height:500px) and (orientation:landscape){
   .pag>:where(*),.ev .testo>:where(*){width:100%!important;max-width:620px!important;margin-left:auto!important;margin-right:auto!important}
+}
+
+/* ===== Seconda passata (8/12 sera): spazi a scala fissa, testata di sezione, frecce, tinte, slide 16 ===== */
+@media screen and (max-width:820px),screen and (max-height:500px) and (orientation:landscape){
+  :root{--s1:8px;--s2:12px;--s3:16px;--s4:24px;--s5:32px;--s6:48px}
+  .pag{padding:0 20px var(--s6)!important;gap:var(--s4)!important;border-bottom:0}
+  .cop{padding-top:var(--s5)!important}
+  .p,.p b{line-height:1.6}
+  .occhiello+.cliente,.occhiello+h2{margin-top:var(--s1)}
+  .ev .strat,.ev .ris{margin-top:0!important}
+  .etichetta{margin-bottom:var(--s1)}
+  /* testata: dice "qui inizia un'altra pagina" e resta in alto finché si è nella sezione */
+  .pag>.testa{position:sticky!important;top:0;z-index:20;margin:0 -20px!important;width:auto!important;max-width:none!important;padding:var(--s3) 20px var(--s2)!important;background:var(--fondo);border-bottom:1px solid var(--filo);box-shadow:0 6px 14px -12px rgba(43,32,25,.5)}
+  .pag>.testa .cap{width:100%;flex-direction:row-reverse;justify-content:flex-end;align-items:center;gap:var(--s2)}
+  .pag>.testa .cap span{font:600 26px/1 var(--sans);color:var(--arancio);letter-spacing:-.6px;font-variant-numeric:tabular-nums}
+  .pag>.testa .cap i{font-size:11px;line-height:1.35}
+  /* frecce: pulsanti pieni da 44 px, appena fuori dal telefono */
+  .tel .tel-fr,.dub2 .tel .tel-fr{width:44px!important;height:44px!important;top:42%!important;font-size:0!important;color:transparent}
+  .tel .tel-fr:before{width:10px!important;height:10px!important;border-width:0 3px 3px 0!important}
+  .scena .tel .tel-fr.sx,.tel .tel-fr.sx{left:-22px!important}
+  .scena .tel .tel-fr.dx,.tel .tel-fr.dx{right:-22px!important}
+  /* barra in basso: PDF corto, a destra posizione e nome della sezione */
+  .scarica{font-size:0!important;padding:0 14px!important;width:auto}
+  .scarica:before{content:"PDF ↓";font-size:12px;letter-spacing:.4px}
+  .nav .dove{gap:5px!important;padding:0 12px!important;max-width:calc(100vw - 210px);overflow:hidden}
+  .nav .dove .nome{display:block;font-style:normal;font-family:var(--sans);font-size:12px;color:var(--scuro);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-left:6px;min-width:0}
+  /* metodo: tutte le creative uguali, due per riga, l'angle come titolo del gruppo */
+  .met .angoli{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:var(--s4) var(--s3)!important}
+  .met .angoli .a:has(.pila:not(.una)){grid-column:1/3}
+  .met .angoli .a>b{display:block;border-top:1px solid var(--nero);padding-top:var(--s1);margin:0!important}
+  .met .pila,.met .pila.una{gap:var(--s3)!important}
+  .met .pila img,.met .pila img:nth-child(2){width:calc(50% - 8px)!important}
+  .met .pila.una img{width:100%!important}
+  /* webinar: copertina e inserzione affiancate, stessa altezza */
+  .wb2 .cop2{display:grid!important;grid-template-columns:2.22fr 1fr;gap:var(--s2)!important;align-items:start}
+  .wb2 .cop2 .yt img{aspect-ratio:16/9!important;object-fit:cover}
+  .wb2 .cop2 .ev1 img{width:100%!important;aspect-ratio:4/5!important;object-fit:cover}
+  .wb2 .cop2 figcaption{font-size:11px}
+  /* tinte dei settori: le card da telefono */
+  .ev .scena,.tel-lg,.lg .griglia4,.dub .dubbi>div{
+    background:
+      radial-gradient(circle at 86% 8%,color-mix(in srgb,var(--t1,transparent) var(--k1,26%),transparent),transparent 55%),
+      radial-gradient(circle at 8% 94%,color-mix(in srgb,var(--t2,transparent) var(--k2,20%),transparent),transparent 50%),
+      linear-gradient(165deg,var(--sabbia),color-mix(in srgb,var(--sabbia) calc(100% - var(--k0,12%)),var(--t1,var(--sabbia))));
+    border-radius:24px;padding:var(--s4) var(--s3)!important}
+  .ev .scena{gap:var(--s5)!important}
+  .tel-lg{border-radius:24px 24px 0 0;margin-bottom:calc(-1 * var(--s4))!important;padding-bottom:var(--s3)!important}
+  .lg .griglia4{border-radius:0 0 24px 24px;padding-top:var(--s3)!important}
+  .dub .dubbi{gap:var(--s3)!important}
+  .dub .dubbi>div{padding:var(--s4) var(--s3)!important}
+  .fo2 .blocco{padding:var(--s4) var(--s3)!important}
+  /* 16 · lo Studio dal vivo: la stanza sfocata a tutta pagina, il telefono in primo piano */
+  #dal-vivo{background:linear-gradient(rgba(43,32,25,.3),rgba(43,32,25,.7) 55%,rgba(43,32,25,.94)),var(--stanza) center top/cover;--nero:#f6efe4;--testo:#e6d9c6;--grigio:#bfae98;--filo:rgba(237,227,212,.22);color:var(--nero)}
+  #dal-vivo>.testa{background:rgba(43,32,25,.88)}
+  #dal-vivo .sx .p{font-size:16px}
+  #dal-vivo .viv-cifre{flex-direction:row!important;gap:var(--s3)!important;margin-top:var(--s3)!important}
+  #dal-vivo .viv-cifre div{flex-direction:column;gap:2px!important;border-top:1px solid var(--filo);flex:1}
+  #dal-vivo .viv-cifre b{font-size:22px;min-width:0}
+  #dal-vivo .viv-cifre span{font-size:11px;line-height:1.35}
+  #dal-vivo .viv-cifre span br{display:none}
+  #dal-vivo .tasto{margin-top:var(--s4)!important;align-self:flex-start;font-size:17px;padding:16px 24px}
+  #dal-vivo .viv-nota{color:var(--grigio)}
+  #dal-vivo .pc{display:none!important}
+  #dal-vivo .viv-tel{order:-1;margin:var(--s2) auto 0!important}
+  #dal-vivo .viv-tel .telv{width:min(300px,80vw)!important;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+  #dal-vivo .viv-et{display:none}
+  #dal-vivo .link{background:transparent;color:#f6efe4;border-color:rgba(246,239,228,.5)}
+}
+@media screen and (max-width:820px), screen and (max-height:500px) and (orientation:landscape){
+  .lg .griglia4{grid-auto-rows:auto!important;row-gap:var(--s4)!important;padding-bottom:var(--s4)!important}
+  .lg .griglia4 figure{height:auto!important;display:flex!important;flex-direction:column;gap:8px}
+  .lg .griglia4 figcaption{position:static!important;transform:none!important;margin:0!important;white-space:normal!important}
+  .lg .griglia4 figcaption b{display:block}
+  .lg .griglia4 figcaption b:after{content:none!important}
 }

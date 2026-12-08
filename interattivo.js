@@ -47,7 +47,7 @@
   indice.innerHTML=pagine.map((p,i)=>`<a href="#${p.id}" data-i="${i}"><span>${n2(i)}</span>${p.dataset.titolo}</a>`).join('');
   function vai(i){i=Math.max(0,Math.min(pagine.length-1,i));slide[i].scrollIntoView({behavior:'smooth'});}
   function aggiorna(i){ora=i;const p=pagine[i];
-    dove.innerHTML=`<b>${n2(i)}</b><span>—</span><span>${String(pagine.length).padStart(2,'0')}</span>`;
+    dove.innerHTML=`<b>${n2(i)}</b><span>—</span><span>${String(pagine.length).padStart(2,'0')}</span><em class="nome">${p.dataset.titolo}</em>`;
     dove.title=p.dataset.titolo+' · apri l’indice';
     prec.disabled=i===0; succ.disabled=i===pagine.length-1;
     avanz.style.width=(i/(pagine.length-1)*100)+'%';

@@ -2,7 +2,7 @@
 <html lang="it"><head><meta charset="utf-8"><title>Portfolio Davide Todescato 2026</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* v3 · Calma e livelli.
    Panna = il racconto. Pannelli sabbia arrotondati, staccati dal bordo = dove stanno i lavori. Carte chiare con ombra lieve = informazioni.
@@ -13,10 +13,11 @@
 :root{
   /* PIANO TIPOGRAFICO 8/12 · unica scala, rapporto ~1,25 · non usare grandezze fuori da qui */
   --t-h1:56pt; --t-h2:28pt; --t-num:22pt; --t-num2:15pt; --t-h3:13pt; --t-lead:11pt; --t-p:9.5pt; --t-et:7.4pt; --t-cap:6.8pt;
+  --w-testo:430; --w-forte:680;
   /* PALETTE 8/12 · esattamente tre colori: marroncino chiaro, marrone scuro, arancione (solo dettagli).
      Ogni altro tono è una sfumatura di questi tre. */
   --chiaro:#ede3d4; --scuro:#2b2019; --arancio:#dc7650;
-  --fondo:var(--chiaro); --sabbia:#e2d4c0; --carta:#f6efe4; --nero:var(--scuro); --testo:#574639; --grigio:#8c7764; --filo:#d5c4ad;
+  --fondo:var(--chiaro); --sabbia:#e2d4c0; --carta:#f6efe4; --nero:var(--scuro); --testo:#4a3a2e; --grigio:#8c7764; --filo:#d5c4ad;
   --accento:var(--arancio); --pesca:var(--carta); --alone:rgba(220,118,80,.26);
   --blu:var(--arancio);
   --r-img:0; --r-card:2mm; --r-pan:7mm;
@@ -27,7 +28,7 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-body{background:#777;font-family:var(--sans);color:var(--nero);font-size:var(--t-p);line-height:1.5}
+body{background:#777;font-family:var(--sans);font-weight:var(--w-testo);color:var(--nero);font-size:var(--t-p);line-height:1.5}
 a{color:inherit;text-decoration:none}
 img{display:block}
 .pag{width:297mm;height:210mm;background:var(--fondo);position:relative;overflow:hidden;page-break-after:always}
@@ -49,14 +50,14 @@ img{display:block}
 
 /* ---------- testi ---------- */
 .occhiello{color:var(--grigio)}
-.occhiello b{color:var(--accento);font-weight:600;margin-right:1.6mm}
+.occhiello b{color:var(--accento);font-weight:var(--w-forte);margin-right:1.6mm}
 h2{font-weight:600;letter-spacing:-.9pt;line-height:1.06}
 .titolo{font-size:var(--t-h2);letter-spacing:-1.2pt;line-height:1.06}
 mark{background:linear-gradient(transparent 60%,var(--alone) 60%,var(--alone) 90%,transparent 90%);color:inherit;-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 .4mm}
 .cliente{font-size:var(--t-h2);letter-spacing:-1pt;margin-top:2.6mm}
 .etichetta{font-family:var(--mono);font-size:var(--t-cap);letter-spacing:.6pt;text-transform:uppercase;font-weight:600;color:var(--nero);margin-bottom:1.6mm}
 .p{font-size:var(--t-p);line-height:1.56;color:var(--testo)}
-.p b{color:var(--nero);font-weight:600}
+.p b{color:var(--nero);font-weight:var(--w-forte)}
 .fatti{display:flex;margin-top:4.5mm;border-top:.25mm solid var(--nero);border-bottom:.25mm solid var(--filo)}
 .fatti span{flex:1 1 auto;padding:1.9mm 3mm 1.7mm;border-left:.25mm solid var(--filo);font-size:var(--t-p);color:var(--testo);line-height:1.3}
 .fatti span:first-child{border-left:0;padding-left:0}
@@ -66,7 +67,7 @@ mark{background:linear-gradient(transparent 60%,var(--alone) 60%,var(--alone) 90
 .crea{position:relative;z-index:0}
 .crea img{box-shadow:var(--e2);background:#fff;border-radius:var(--r-img)}
 .crea figcaption{position:absolute;left:0;right:-4mm;top:100%;padding-top:1.7mm;font-family:var(--mono);font-size:var(--t-cap);letter-spacing:.3pt;line-height:1.35;color:var(--testo)}
-.crea figcaption b{display:block;color:var(--nero);font-weight:600;text-transform:uppercase;letter-spacing:.5pt}
+.crea figcaption b{display:block;color:var(--nero);font-weight:var(--w-forte);text-transform:uppercase;letter-spacing:.5pt}
 .crea figcaption .k{color:var(--nero);font-weight:600}
 /* l'alone: la creatività da guardare per prima */
 .guida:before{content:"";position:absolute;inset:-16mm;background:radial-gradient(closest-side,var(--alone),rgba(220,118,80,0));z-index:-1}
@@ -135,7 +136,7 @@ mark{background:linear-gradient(transparent 60%,var(--alone) 60%,var(--alone) 90
 .duello .dv.w{color:var(--accento)}
 .duello .ult{border-bottom:0}
 .scarto{margin-top:2.6mm;font-family:var(--mono);font-size:var(--t-et);letter-spacing:.3pt;text-transform:uppercase;color:var(--nero)}
-.scarto b{color:var(--accento);font-weight:600}
+.scarto b{color:var(--accento);font-weight:var(--w-forte)}
 .barre{margin-top:3.2mm}
 .barre div{display:grid;grid-template-columns:24mm 1fr 13mm;gap:2mm;align-items:center;padding:.5mm 0}
 .barre .t{font-family:var(--mono);font-size:var(--t-cap);letter-spacing:.2pt;color:var(--testo)}
@@ -143,7 +144,7 @@ mark{background:linear-gradient(transparent 60%,var(--alone) 60%,var(--alone) 90
 .barre .bar i{display:block;height:100%;background:var(--testo);border-radius:99mm}
 .barre .s .bar i{background:var(--accento)}
 .barre b{font-family:var(--mono);font-size:var(--t-cap);font-weight:500;text-align:right}
-.barre .s b{font-weight:600;color:var(--accento)}
+.barre .s b{font-weight:var(--w-forte);color:var(--accento)}
 
 /* ===== SERIE ===== */
 .se .alto{position:absolute;left:16mm;right:16mm;top:27mm;display:grid;grid-template-columns:120mm 1fr;gap:16mm}
@@ -159,18 +160,18 @@ mark{background:linear-gradient(transparent 60%,var(--alone) 60%,var(--alone) 90
 .fila .gruppo .crea img{height:42mm}
 .fila .gruppo .crea.guida img{height:54mm}
 .fila-t{position:absolute;left:16mm;right:16mm;top:112mm;display:flex;justify-content:space-between;color:var(--testo)}
-.fila-t b{color:var(--nero);font-weight:600}
+.fila-t b{color:var(--nero);font-weight:var(--w-forte)}
 .fila-t.q{top:122mm}
 .gruppi{position:absolute;left:16mm;right:16mm;top:112mm;display:grid;grid-template-columns:1fr 1fr;gap:20mm;color:var(--testo)}
 .gruppi div{border-top:.25mm solid var(--nero);padding-top:1.4mm}
-.gruppi b{color:var(--nero);font-weight:600}
+.gruppi b{color:var(--nero);font-weight:var(--w-forte)}
 
 /* ===== COPERTINA ===== */
 .cop .pannello{right:8mm;top:8mm;bottom:8mm;width:141mm;background:radial-gradient(circle at 52% 50%,rgba(220,118,80,.30),rgba(220,118,80,0) 58%),var(--sabbia)}
 .cop .sx{position:absolute;left:16mm;top:14mm;bottom:14mm;width:116mm;display:flex;flex-direction:column}
 .cop h1{font-weight:600;font-size:var(--t-h1);line-height:.92;letter-spacing:-2.6pt;margin-top:12mm}
 .cop .ruolo{font-size:var(--t-lead);line-height:1.45;color:var(--testo);margin-top:6mm;max-width:106mm}
-.cop .ruolo b{color:var(--nero);font-weight:600}
+.cop .ruolo b{color:var(--nero);font-weight:var(--w-forte)}
 .indice-cop{margin-top:auto}
 .indice-cop .etichetta{color:var(--grigio);font-weight:500}
 .indice-cop ol{list-style:none;display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:column;grid-template-rows:repeat(5,auto);column-gap:8mm;border-top:.25mm solid var(--nero)}
@@ -199,7 +200,7 @@ mark{background:linear-gradient(transparent 60%,var(--alone) 60%,var(--alone) 90
 .rami i{position:absolute;left:50%;top:3.5mm;height:4.5mm;border-left:.25mm solid var(--grigio)}
 .angoli{display:grid;grid-template-columns:repeat(3,1fr);gap:3mm;text-align:left}
 .angoli .a{display:flex;flex-direction:column;align-items:center}
-.angoli .a b{font-family:var(--mono);font-size:var(--t-cap);letter-spacing:.5pt;text-transform:uppercase;font-weight:600;margin-bottom:2mm}
+.angoli .a b{font-family:var(--mono);font-size:var(--t-cap);letter-spacing:.5pt;text-transform:uppercase;font-weight:var(--w-forte);margin-bottom:2mm}
 .pila{position:relative;width:38mm;height:43mm}
 .pila img{position:absolute;width:26mm;height:32.5mm;border-radius:var(--r-img);box-shadow:var(--e2)}
 .pila img:nth-child(1){left:0;top:0}
@@ -259,7 +260,7 @@ mark{background:linear-gradient(transparent 60%,var(--alone) 60%,var(--alone) 90
 .insieme{position:absolute;left:10mm;right:10mm;top:56mm;border:.3mm solid var(--nero);border-radius:9mm;background:var(--sabbia);padding:9mm 5mm 5mm}
 .insieme>.nome,.sotto>.nome{position:absolute;top:0;transform:translateY(-50%);left:7mm;font-family:var(--mono);font-size:var(--t-et);font-weight:600;letter-spacing:.6pt;text-transform:uppercase;color:var(--nero);background:var(--fondo);padding:.6mm 2.4mm;border:.3mm solid var(--nero);border-radius:99mm}
 .insieme>.comune{font-family:var(--mono);font-size:var(--t-et);letter-spacing:.3pt;text-transform:uppercase;color:var(--testo);padding:0 2mm}
-.insieme>.comune b{color:var(--nero);font-weight:600;margin-right:1.6mm}
+.insieme>.comune b{color:var(--nero);font-weight:var(--w-forte);margin-right:1.6mm}
 .insieme .due{display:grid;grid-template-columns:1fr 1fr;gap:6mm;margin-top:9mm}
 .sotto{position:relative;border:.25mm solid var(--nero);border-radius:6mm;background:var(--carta);padding:8mm 5mm 9mm}
 .sotto.b2c{background:var(--carta)}
@@ -285,11 +286,11 @@ mark{background:linear-gradient(transparent 60%,var(--alone) 60%,var(--alone) 90
 .scaletta li:before{content:"";position:absolute;left:-7mm;top:.9mm;width:2.2mm;height:2.2mm;border-radius:50%;background:var(--fondo);border:.3mm solid var(--nero);box-sizing:border-box}
 .scaletta .r1{display:flex;gap:2.4mm;align-items:baseline}
 .scaletta .r1 .mono{color:var(--grigio);font-size:var(--t-cap)}
-.scaletta .r1 b{font-size:var(--t-p);font-weight:600;letter-spacing:-.2pt;color:var(--nero)}
+.scaletta .r1 b{font-size:var(--t-p);font-weight:var(--w-forte);letter-spacing:-.2pt;color:var(--nero)}
 .scaletta p{font-size:var(--t-p);line-height:1.4;color:var(--testo);margin-top:.4mm}
 .scaletta li.data{padding-bottom:0}
 .scaletta li.data:before{background:var(--accento);border-color:var(--accento)}
-.scaletta li.data b{font-size:var(--t-p);font-weight:600;color:var(--accento)}
+.scaletta li.data b{font-size:var(--t-p);font-weight:var(--w-forte);color:var(--accento)}
 .web .sx{position:absolute;left:16mm;top:27mm;width:128mm}
 .web .sx .p{margin-top:5mm}
 .web .vis{position:absolute;right:16mm;top:30mm;width:124mm;display:flex;gap:7mm;align-items:flex-end}
@@ -536,13 +537,13 @@ mark{background:linear-gradient(transparent 60%,var(--alone) 60%,var(--alone) 90
 .p-testa b{font:600 7.4pt var(--sans)}
 .p-testa em{font:400 6.8pt var(--sans);font-style:normal;color:var(--grigio)}
 .p-txt{font:400 7.4pt/1.35 var(--sans);color:var(--scuro);padding:1.4mm 3mm 2mm;margin:0;display:block}
-.p-txt b{font-weight:600}
+.p-txt b{font-weight:var(--w-forte)}
 .p-cta{display:flex;align-items:center;justify-content:space-between;font:600 7.4pt var(--sans)}
 .p-cta.ig{padding:2.2mm 3mm;border-bottom:.25mm solid var(--filo);color:var(--scuro)}
 .p-cta.ig span{font-size:10pt;line-height:1}
 .p-cta.fb{background:var(--sabbia);padding:2mm 3mm}
 .p-cta.fb span{font-weight:400;color:var(--testo);font-size:6.8pt}
-.p-cta.fb b{background:var(--chiaro);border:.25mm solid var(--filo);border-radius:1mm;padding:1mm 2.4mm;font-weight:600}
+.p-cta.fb b{background:var(--chiaro);border:.25mm solid var(--filo);border-radius:1mm;padding:1mm 2.4mm;font-weight:var(--w-forte)}
 .p-icone{display:flex;gap:3mm;padding:2mm 3mm .6mm;align-items:center}
 .p-icone svg{width:5.2mm;height:5.2mm;fill:none;stroke:var(--scuro);stroke-width:1.7;stroke-linejoin:round}
 .p-icone .sp{flex:1}
@@ -600,8 +601,41 @@ mark{background:linear-gradient(transparent 60%,var(--alone) 60%,var(--alone) 90
 .fatti span.lt{font-size:var(--t-num2);font-weight:600;letter-spacing:-.5pt;color:var(--nero);line-height:1.05}
 
 /* PAGINE SCURE 8/12 · marrone scuro: ritmo nello scorrimento e peso alle pagine chiave */
-.pag.scuro{--fondo:var(--scuro);--sabbia:#3a2c22;--carta:#413228;--nero:var(--chiaro);--testo:#cdbda8;--grigio:#9c8774;--filo:#4f3e31;--pesca:#413228;--alone:rgba(220,118,80,.2);color:var(--nero)}
+.pag.scuro{--fondo:var(--scuro);--sabbia:#3a2c22;--carta:#413228;--nero:var(--chiaro);--testo:#dccdb9;--grigio:#9c8774;--filo:#4f3e31;--pesca:#413228;--alone:rgba(220,118,80,.2);color:var(--nero)}
 .pag.scuro .crea img,.pag.scuro .big img{box-shadow:0 1mm 4mm rgba(0,0,0,.35)}
+
+/* ===== 8/12 sera · TINTE DEI SETTORI =====
+   Ogni progetto prende due colori dalle sue creative (script sui colori dominanti) e li usa SOLO nello sfondo della card:
+   una sfumatura leggera dal fondo di base verso la tinta e due punti luce sfocati. Testi e pulsanti restano nei tre colori. */
+#udito,#invisibile{--t1:#3b54bd;--t2:#d49a5c}
+#occhiali{--t1:#245fa2;--t2:#b8763f}
+#cultura{--t1:#8a2f3c;--t2:#c08a3e}
+#bioedilizia,#webinar{--t1:#a65a32;--t2:#c08e4e}
+#estetica{--t1:#b0566e;--t2:#9b7fc4}
+#automotive{--t1:#1e4ea5;--t2:#d87434}
+.fo2 .blocco:first-child{--t1:#d0a215;--t2:#c11c31}
+.fo2 .blocco:last-child{--t1:#2f7fc1;--t2:#7fc3e0}
+.tinta,.ev .pannello,.lg .pannello,.dub .pannello,.wb2 .cal,.fo2 .blocco{
+  background:
+    radial-gradient(circle at 86% 12%,color-mix(in srgb,var(--t1,transparent) var(--k1,26%),transparent),transparent 52%),
+    radial-gradient(circle at 10% 92%,color-mix(in srgb,var(--t2,transparent) var(--k2,20%),transparent),transparent 48%),
+    linear-gradient(165deg,var(--sabbia),color-mix(in srgb,var(--sabbia) calc(100% - var(--k0,12%)),var(--t1,var(--sabbia))))}
+.pag.scuro{--k1:40%;--k2:28%;--k0:22%}
+/* ===== FRECCE DEI TELEFONI: pulsanti pieni, freccia spessa ===== */
+.tel .tel-fr{width:9.4mm;height:9.4mm;border:0;background:var(--carta,#f6efe4);color:var(--arancio);font-size:0;box-shadow:0 .3mm .8mm rgba(43,32,25,.18),0 2mm 5mm rgba(43,32,25,.22);align-items:center;justify-content:center}
+.pag.scuro .tel .tel-fr{background:#f6efe4}
+.tel .tel-fr:before{content:"";width:2.4mm;height:2.4mm;border:solid var(--arancio);border-width:0 .75mm .75mm 0;transform:rotate(135deg);margin-left:.8mm}
+.tel .tel-fr.dx:before{transform:rotate(-45deg);margin-left:-.8mm}
+.tel .tel-fr:hover{background:var(--arancio)}.tel .tel-fr:hover:before{border-color:#f6efe4}
+.scena .tel .tel-fr.sx,.fo2 .tel .tel-fr.sx,.tel-lg .tel .tel-fr.sx,.dub2 .tel .tel-fr.sx,.tel .tel-fr.sx{left:-4.7mm}
+.scena .tel .tel-fr.dx,.fo2 .tel .tel-fr.dx,.tel-lg .tel .tel-fr.dx,.dub2 .tel .tel-fr.dx,.tel .tel-fr.dx{right:-4.7mm}
+.dub2 .tel .tel-fr{width:8mm;height:8mm;font-size:0}
+.tel.vivo .tel-fr{display:flex}
+/* 16 · la stanza dello Studio, sfocata, come fondo del pannello */
+#dal-vivo{--stanza:url(img/062.jpg)}
+.viv .pannello{background:linear-gradient(rgba(43,32,25,.25),rgba(43,32,25,.45)),var(--stanza) center/cover}
+.viv .viv-et{color:#efe4d4}
+.viv .testa .cap,.viv .testa .cap i{color:#efe4d4;position:relative;z-index:2}
 </style>
 <link rel="stylesheet" href="css/interattivo.css">
 <link rel="stylesheet" href="css/telefono.css">
@@ -683,7 +717,7 @@ mark{background:linear-gradient(transparent 60%,var(--alone) 60%,var(--alone) 90
   <header class="testa mono"><span class="chi"><b>Davide Todescato</b> · Portfolio 2026</span><span class="cap"><i>02 · Il metodo</i><span>03</span></span></header>
   <div class="sx">
     <h2 class="titolo">Varianza Creativa</h2>
-    <p class="p">Andromeda, il sistema con cui Meta sceglie a chi mostrare le inserzioni, necessita di varianza creativa, sia in termini di testi sia in termini di grafica.<br><br><b>Scelgo angle diversi&nbsp;e per ognuno creo più varianti</b>.</p>
+    <p class="p">Andromeda, il sistema con cui Meta sceglie a chi mostrare le inserzioni, necessita di <b>varianza creativa</b>, sia in termini di testi sia in termini di grafica.<br><br><b>Scelgo angle diversi&nbsp;e per ognuno creo più varianti</b>.</p>
   </div>
   <div class="schema carta">
     <div class="prod"><span class="mono">esempio</span><p>Apparecchio acustico invisibile</p></div>
@@ -697,7 +731,7 @@ mark{background:linear-gradient(transparent 60%,var(--alone) 60%,var(--alone) 90
   </div>
   <div class="passi">
     <div><span class="n">01</span><h3>Angle e copy li scelgo io</h3><p>Studio la landing del cliente, la Libreria inserzioni di Meta, i commenti e le domande frequenti.<br><b>Poi valido angle e pain point.</b></p></div>
-    <div><span class="n">02</span><h3>Più varianti per ogni angle</h3><p>Ogni angle lo declino in più varianti visive: foto, pagina di giornale, notifica, chat, illustrazione. Cambiano immagine e formato. Andromeda saprà come e quando <b>mostrare le creatività al pubblico corretto.</b></p></div>
+    <div><span class="n">02</span><h3>Più varianti per ogni angle</h3><p>Ogni angle lo declino in <b>più varianti visive</b>: foto, pagina di giornale, notifica, chat, illustrazione. Cambiano immagine e formato. Andromeda saprà come e quando <b>mostrare le creatività al pubblico corretto.</b></p></div>
     <div><span class="n">03</span><h3>Il refresh</h3><p>Ogni campagna richiede un refresh di creatività. Duplico gli angle che performano&nbsp;<b>aggiornando le grafiche,</b> spengo quelli che non rendono e ne testo di nuovi.</p></div>
     <div><span class="n">04</span><h3>Cosa guardo</h3><p>Dipende dal cliente e dal tipo di prodotto o servizio che offre.<br><b>CPL </b>come primo KPI, poi <b>CPM </b>e <b>CPA</b>, il <b>ROAS </b>quando ci sono prodotti in vendita e la frequenza.</p></div>
   </div>
@@ -1084,9 +1118,9 @@ mark{background:linear-gradient(transparent 60%,var(--alone) 60%,var(--alone) 90
     <h2 class="titolo">Lo Studio,<br><mark>mentre lavora.</mark></h2>
     <p class="p">La demo online simula una produzione intera, dal brief al set finito. Reparto per reparto si vede chi lavora, cosa riceve, cosa consegna e dove mi fermo io a decidere.</p>
     <div class="viv-cifre">
-      <div><b>13</b><span>passi dal brief<br>al set finito</span></div>
-      <div><b>2</b><span>decisioni mie: testi e idee,<br>poi il set finito</span></div>
-      <div><b>10</b><span>creative<br>per set</span></div>
+      <div><b>13</b><span>passi dal brief<br> al set finito</span></div>
+      <div><b>2</b><span>decisioni mie: testi e idee,<br> poi il set finito</span></div>
+      <div><b>10</b><span>creative<br> per set</span></div>
     </div>
     <a class="tasto" href="https://davidetodescato.github.io/studio-creazione-immagini/" target="_blank" rel="noopener">Guarda il flusso al lavoro<span>→</span></a>
     <p class="viv-nota mono">Si apre nel browser, da computer o da telefono</p>
