@@ -234,21 +234,21 @@
   .dub .dubbi>div{padding:var(--s4) var(--s3)!important}
   .fo2 .blocco{padding:var(--s4) var(--s3)!important}
   /* 16 · lo Studio dal vivo: la stanza sfocata a tutta pagina, il telefono in primo piano */
-  #dal-vivo{background:linear-gradient(rgba(43,32,25,.3),rgba(43,32,25,.7) 55%,rgba(43,32,25,.94)),var(--stanza) center top/cover;--nero:#f6efe4;--testo:#e6d9c6;--grigio:#bfae98;--filo:rgba(237,227,212,.22);color:var(--nero)}
-  #dal-vivo>.testa{background:rgba(43,32,25,.88)}
-  #dal-vivo .sx .p{font-size:16px}
-  #dal-vivo .viv-cifre{flex-direction:row!important;gap:var(--s3)!important;margin-top:var(--s3)!important}
-  #dal-vivo .viv-cifre div{flex-direction:column;gap:2px!important;border-top:1px solid var(--filo);flex:1}
-  #dal-vivo .viv-cifre b{font-size:22px;min-width:0}
-  #dal-vivo .viv-cifre span{font-size:11px;line-height:1.35}
-  #dal-vivo .viv-cifre span br{display:none}
-  #dal-vivo .tasto{margin-top:var(--s4)!important;align-self:flex-start;font-size:17px;padding:16px 24px}
-  #dal-vivo .viv-nota{color:var(--grigio)}
-  #dal-vivo .pc{display:none!important}
-  #dal-vivo .viv-tel{order:-1;margin:var(--s2) auto 0!important}
-  #dal-vivo .viv-tel .telv{width:min(300px,80vw)!important;box-shadow:0 20px 60px rgba(0,0,0,.5)}
-  #dal-vivo .viv-et{display:none}
-  #dal-vivo .link{background:transparent;color:#f6efe4;border-color:rgba(246,239,228,.5)}
+  #dal-vivo-vecchio{background:linear-gradient(rgba(43,32,25,.3),rgba(43,32,25,.7) 55%,rgba(43,32,25,.94)),var(--stanza) center top/cover;--nero:#f6efe4;--testo:#e6d9c6;--grigio:#bfae98;--filo:rgba(237,227,212,.22);color:var(--nero)}
+  #dal-vivo-vecchio>.testa{background:rgba(43,32,25,.88)}
+  #dal-vivo-vecchio .sx .p{font-size:16px}
+  #dal-vivo-vecchio .viv-cifre{flex-direction:row!important;gap:var(--s3)!important;margin-top:var(--s3)!important}
+  #dal-vivo-vecchio .viv-cifre div{flex-direction:column;gap:2px!important;border-top:1px solid var(--filo);flex:1}
+  #dal-vivo-vecchio .viv-cifre b{font-size:22px;min-width:0}
+  #dal-vivo-vecchio .viv-cifre span{font-size:11px;line-height:1.35}
+  #dal-vivo-vecchio .viv-cifre span br{display:none}
+  #dal-vivo-vecchio .tasto{margin-top:var(--s4)!important;align-self:flex-start;font-size:17px;padding:16px 24px}
+  #dal-vivo-vecchio .viv-nota{color:var(--grigio)}
+  #dal-vivo-vecchio .pc{display:none!important}
+  #dal-vivo-vecchio .viv-tel{order:-1;margin:var(--s2) auto 0!important}
+  #dal-vivo-vecchio .viv-tel .telv{width:min(300px,80vw)!important;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+  #dal-vivo-vecchio .viv-et{display:none}
+  #dal-vivo-vecchio .link{background:transparent;color:#f6efe4;border-color:rgba(246,239,228,.5)}
 }
 @media screen and (max-width:820px), screen and (max-height:500px) and (orientation:landscape){
   .lg .griglia4{grid-auto-rows:auto!important;row-gap:var(--s4)!important;padding-bottom:var(--s4)!important}
@@ -256,4 +256,57 @@
   .lg .griglia4 figcaption{position:static!important;transform:none!important;margin:0!important;white-space:normal!important}
   .lg .griglia4 figcaption b{display:block}
   .lg .griglia4 figcaption b:after{content:none!important}
+}
+
+/* 10/12 · pagine unite e pagina Progetti, da telefono */
+@media screen and (max-width:820px), screen and (max-height:500px) and (orientation:landscape){
+  .pag.cm .sx .titolo{font-size:30px!important}
+  .pag.cm .sx .p,.pag.cm .msx .p{font-size:16px!important;line-height:1.55!important}
+  .pag.cm .msx .titolo{font-size:26px!important}
+  .pag.cm .dom{display:block!important;width:auto!important;padding:18px 20px!important}
+  .pag.cm .dom h3{font-size:17px!important}
+  .pag.cm .dom p{font-size:15px!important}
+  .pag.cm .dom>div{padding:12px 0!important}
+  .pag.cm .schema{width:auto!important}
+  .pag.cm .pila,.pag.cm .pila.una{height:auto!important}
+  .pag.cm .passi h3{font-size:18px!important}
+  .pag.cm .passi p{font-size:15px!important;line-height:1.55!important}
+  .pag.prog{min-height:0!important;padding-bottom:var(--s5)!important}
+  .pag.prog .prog-t{position:relative!important;left:auto!important;bottom:auto!important;font-size:68px!important;letter-spacing:-2.5px!important;margin:var(--s5) 0 var(--s3)!important}
+  .pag.prog>.testa{background:var(--arancio)!important;border-color:rgba(246,239,228,.3)!important}
+  .pag.prog>.testa .cap>span,.pag.prog>.testa .cap i{color:#f6efe4!important}
+  .pag.prog .piede .link{color:#f6efe4!important;border-color:rgba(246,239,228,.6)!important;background:transparent!important}
+  .pag.bw .cliente{font-size:30px!important}
+  .pag.bw .strat .p{font-size:16px!important;line-height:1.55!important}
+  .pag.bw .wfrase{font-size:15px!important}
+  .pag.bw .wcal .t{padding:10px 0 10px 26px!important}
+  .pag.bw .wcal .pt{top:14px!important;width:12px!important;height:12px!important}
+  .pag.bw .wcal .t:before{left:5px!important}
+  .pag.bw .wcal h4{display:block!important;font-size:17px!important;margin:4px 0 2px!important}
+  .pag.bw .wcal p{font-size:14px!important;line-height:1.5!important}
+  .pag.bw .wcal .quando{font-size:11px!important}
+  .pag.bw .scena{height:auto!important;width:auto!important;position:relative!important;right:auto!important;top:auto!important;display:flex!important;flex-direction:column!important;align-items:center!important}
+  .pag.bw .scena .col-tel{width:auto!important;height:auto!important}
+  .pag.bw .col-land{width:auto!important;padding:0!important;align-items:center}
+  .pag.bw .telv.land{width:min(260px,72vw)!important}
+  .pag.bw .land-et,.pag.bw .mini figcaption{font-size:11px!important}
+  .pag.bw .mini{width:100%!important;display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s4) var(--s3)!important}
+  .pag.bw .mini .crea img{width:100%!important;height:auto!important;aspect-ratio:4/5}
+  .pag.bw .ris-h{position:relative!important;top:auto!important;left:auto!important;width:100%!important}
+  .pag.bw .ris-h .kpi strong{font-size:26px!important}
+  .pag.sv .alto .titolo{font-size:30px!important}
+  .pag.sv .alto .p{font-size:16px!important;line-height:1.55!important}
+  .pag.sv .flusso{grid-template-columns:1fr!important;width:auto!important}
+  .pag.sv .step h3{font-size:18px!important}
+  .pag.sv .step p{font-size:15px!important;line-height:1.5!important}
+  .pag.sv .sv-giu{display:flex!important;flex-direction:column!important;align-items:stretch!important;width:auto!important;gap:var(--s4)!important}
+  .pag.sv .viv-cifre{flex-direction:row!important;gap:var(--s3)!important}
+  .pag.sv .viv-cifre div{flex-direction:column;gap:2px!important;border-top:1px solid var(--filo);flex:1}
+  .pag.sv .viv-cifre b{font-size:22px!important}
+  .pag.sv .viv-cifre span{font-size:11px!important;line-height:1.35}
+  .pag.sv .sv-giu .tasto{align-self:flex-start;font-size:17px!important;padding:16px 24px!important}
+  .pag.sv .pc{display:none!important}
+  .pag.sv .viv-tel{width:auto!important;margin:0 auto!important}
+  .pag.sv .viv-tel .telv{width:min(280px,78vw)!important}
+  .pag.sv .viv-et{display:none!important}
 }

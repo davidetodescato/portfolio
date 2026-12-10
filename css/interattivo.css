@@ -1,9 +1,9 @@
 /* v4 · versione interattiva a tre colori (8/12): marroncino chiaro, marrone scuro, arancione per ciò che si clicca. */
 @media screen{
   .solo-stampa{display:none!important}
-  html{scroll-snap-type:y mandatory;overflow-y:scroll;scroll-behavior:smooth;background:#d9c9b2}
-  body{background:#d9c9b2}
-  .slide{height:100vh;display:flex;align-items:center;justify-content:center;scroll-snap-align:start;overflow:hidden}
+  html{scroll-snap-type:none;overflow-y:scroll;scroll-behavior:smooth;background:#fff}
+  body{background:#fff}
+  .slide{height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden}
   .slide>.pag{flex-shrink:0;transform:scale(var(--k,1));transform-origin:center;box-shadow:0 2px 6px rgba(43,32,25,.12),0 18px 50px rgba(43,32,25,.18)}
   /* creatività: si sollevano un poco e si aprono a schermo intero */
   .pag img:not(.no-zoom){cursor:zoom-in;transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s ease}
