@@ -160,11 +160,14 @@
   .fine h2{font-size:30px!important}
   .fine .cont{display:grid!important;gap:12px}
   .fine .cont a,.fine .cont p{font-size:17px}
-  /* clienti: dati, telefono, creative, poi il riquadro dei numeri */
+  /* clienti: dati, strategia e subito il riquadro dei numeri, poi telefono e creative (12/12: il recruiter vede i risultati senza scorrere tutte le creative) */
   .ev .testo{display:contents!important}
   .ev .testo>*{order:1}
   .ev .scena{order:2}
-  .ev .testo>.ris{order:3}
+  .ev .testo>.ris{order:1}
+  /* Bioedilizia: i risultati in cima alle creative, il calendario del webinar dopo */
+  .pag.bw .scena .ris-h{order:-1}
+  .pag.bw .wcal{order:3}
   .ev .strat .p{font-size:15px}
 
   .tel .post img{width:100%!important;height:auto!important}
@@ -196,7 +199,7 @@
   /* testata: dice "qui inizia un'altra pagina" e resta in alto finché si è nella sezione */
   .pag>.testa{position:sticky!important;top:0;z-index:20;margin:0 -20px!important;width:auto!important;max-width:none!important;padding:var(--s3) 20px var(--s2)!important;background:var(--fondo);border-bottom:1px solid var(--filo);box-shadow:0 6px 14px -12px rgba(43,32,25,.5)}
   .pag>.testa .cap{width:100%;flex-direction:row-reverse;justify-content:flex-end;align-items:center;gap:var(--s2)}
-  .pag>.testa .cap span{font:600 26px/1 var(--sans);color:var(--arancio);letter-spacing:-.6px;font-variant-numeric:tabular-nums}
+  .pag>.testa .cap span{font:600 26px/1 var(--sans);color:var(--arancio-t,#9e4824);letter-spacing:-.6px;font-variant-numeric:tabular-nums}
   .pag>.testa .cap i{font-size:11px;line-height:1.35}
   /* frecce: pulsanti pieni da 44 px, appena fuori dal telefono */
   .tel .tel-fr,.dub2 .tel .tel-fr{width:44px!important;height:44px!important;top:42%!important;font-size:0!important;color:transparent}
