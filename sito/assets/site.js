@@ -23,6 +23,22 @@
       if (!li.contains(e.target) && matchMedia('(min-width:861px)').matches) { li.classList.remove('open'); li.querySelector('button').setAttribute('aria-expanded', false); }
     });
   });
+  // giorno / notte: la scelta resta salvata su questo browser
+  const mode = top.querySelector('.mode');
+  const setMode = (day) => {
+    document.documentElement.dataset.theme = day ? 'day' : '';
+    if (!day) delete document.documentElement.dataset.theme;
+    mode.setAttribute('aria-label', day ? 'Passa alla versione notte' : 'Passa alla versione giorno');
+    document.querySelector('meta[name=theme-color]')?.setAttribute('content', day ? '#f4ede2' : '#1b1411');
+  };
+  if (mode) {
+    setMode(document.documentElement.dataset.theme === 'day');
+    mode.addEventListener('click', () => {
+      const day = document.documentElement.dataset.theme !== 'day';
+      setMode(day);
+      try { localStorage.setItem('tema', day ? 'day' : 'night'); } catch (e) {}
+    });
+  }
   // un link del menu chiude il pannello da telefono
   top.querySelectorAll('.menu a').forEach((a) => a.addEventListener('click', () => {
     top.classList.remove('open'); burger.setAttribute('aria-expanded', false); document.body.style.overflow = '';
@@ -52,6 +68,17 @@
   };
   const root = document.body.dataset.root || '';
   const esc = (t) => String(t).replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt(0) + ';');
+  // icone disegnate qui (niente loghi o icone di app vere)
+  const SVG = {
+    sig: '<svg viewBox="0 0 18 12" aria-hidden="true"><rect x="0" y="8" width="3" height="4" rx=".8"/><rect x="5" y="5.5" width="3" height="6.5" rx=".8"/><rect x="10" y="3" width="3" height="9" rx=".8"/><rect x="15" y="0" width="3" height="12" rx=".8"/></svg>',
+    wifi: '<svg viewBox="0 0 16 12" aria-hidden="true"><path d="M8 2.3c2.4 0 4.5.9 6.1 2.4L15.4 3.3A10.5 10.5 0 0 0 8 .3 10.5 10.5 0 0 0 .6 3.3l1.3 1.4A8.7 8.7 0 0 1 8 2.3z"/><path d="M8 5.8c1.4 0 2.7.5 3.7 1.4l1.3-1.4A7.3 7.3 0 0 0 8 3.9a7.3 7.3 0 0 0-5 1.9l1.3 1.4A5.4 5.4 0 0 1 8 5.8z"/><path d="M8 9.1c.7 0 1.3.3 1.8.7L8 11.7 6.2 9.8c.5-.4 1.1-.7 1.8-.7z"/></svg>',
+    bat: '<svg class="bt" viewBox="0 0 28 13" aria-hidden="true"><rect x=".5" y=".5" width="24" height="12" rx="3.8" fill="none" stroke="currentColor" stroke-opacity=".4"/><rect x="2.5" y="2.5" width="17" height="8" rx="2"/><path d="M26 4.4v4.2a2.2 2.2 0 0 0 0-4.2z" fill-opacity=".45"/></svg>',
+    chev: '<svg viewBox="0 0 8 13" aria-hidden="true"><path d="M1.5 1.5 6.5 6.5 1.5 11.5"/></svg>',
+    acts: '<div class="acts" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20.5S3.5 15.3 3.5 9.2A4.6 4.6 0 0 1 12 6.6a4.6 4.6 0 0 1 8.5 2.6c0 6.1-8.5 11.3-8.5 11.3z"/></svg><svg viewBox="0 0 24 24"><path d="M20.5 11.6a8.4 8.4 0 0 1-12.3 7.4L3.5 20.5l1.5-4.6a8.4 8.4 0 1 1 15.5-4.3z"/></svg><svg viewBox="0 0 24 24"><path d="M14 4.5 21 11.5 14 18.5"/><path d="M21 11.5H10a6.5 6.5 0 0 0-6.5 6.5v1.5"/></svg></div>',
+  };
+  const bar = () => `<div class="bar"><span class="t">9:41</span><i class="island" aria-hidden="true"></i><span class="ic">${SVG.sig}${SVG.wifi}${SVG.bat}</span></div>`;
+  // un post: intestazione, creatività, invito all'azione, azioni, didascalia
+  const post = (n, sub, src, alt, l, w, attrs = '') => `<article class="post"${attrs}><header><i class="av" aria-hidden="true">${esc(n[0])}</i><span><b>${esc(n)}</b><small>${esc(sub)}</small></span><i class="more" aria-hidden="true">···</i></header><img loading="lazy" src="${src}" alt="${esc(alt)}"><div class="cta"><span>Scopri di più</span>${SVG.chev}</div>${SVG.acts}<p class="cap"><b>${esc(n)}</b> ${esc(l)}${w ? '<span class="win">Winner</span>' : ''}</p></article>`;
   document.querySelectorAll('[data-feed]').forEach((el) => {
     const keys = FEEDS[el.dataset.feed] || [el.dataset.feed];
     const many = keys.length > 1;
@@ -61,21 +88,61 @@
       return (many ? `<section class="cg"><p class="grp">${esc(c.t)}</p>` : '<section class="cg">') + c.p.map((it) => {
         k++;
         if (!Array.isArray(it)) {
-          return `<article class="post vid"><video muted loop playsinline preload="none" poster="${root}img/${it.img}.jpg" data-src="${root}video/${it.v}.mp4" aria-label="${esc(it.l)}"></video><button class="snd" type="button" aria-pressed="false">Audio</button><div class="ov"><b>${esc(c.n)}</b><small>Sponsorizzato</small><em>${esc(it.l)}</em></div><div class="acts" aria-hidden="true"><i>♥</i><i>💬</i><i>➤</i></div></article>`;
+          return `<article class="post vid"><video muted loop playsinline preload="none" poster="${root}img/${it.img}.jpg" data-src="${root}video/${it.v}.mp4" aria-label="${esc(it.l)}"></video><button class="snd" type="button" aria-pressed="false">Audio</button><div class="ov"><b>${esc(c.n)}</b><small>Sponsorizzato</small><em>${esc(it.l)}</em></div>${SVG.acts}</article>`;
         }
         const [f, l, w] = it;
-        return `<article class="post"><header><i>${esc(c.n[0])}</i><span>${esc(c.n)}<small>Sponsorizzato</small></span></header><img loading="lazy" src="${root}img/${f}.jpg" alt="${esc(l)}"><footer><em>${esc(l)}</em>${w ? '<span class="win">Winner</span>' : ''}</footer></article>`;
+        return post(c.n, 'Sponsorizzato', `${root}img/${f}.jpg`, l, l, w);
       }).join('') + '</section>';
     }).join('');
     const name = many ? 'Creative' : C[keys[0]].t;
-    el.innerHTML = (k > 1 ? '<p class="hint"><i class="led" aria-hidden="true"></i>Scrolla per vedere tutte le creatività <span class="arr" aria-hidden="true">↓</span></p>' : '') + `<div class="phone"><div class="scr" tabindex="0" role="region" aria-label="${esc(name)}: ${k} creative, scorri per vederle"><div class="bar"><span>9:41</span><i class="island" aria-hidden="true"></i><span>${k} ${k === 1 ? 'creativa' : 'creative'}</span></div>${body}</div></div>`;
+    el.innerHTML = (k > 1 ? `<p class="hint"><i class="led" aria-hidden="true"></i>Scrolla per vedere tutte le ${k} creatività <span class="arr" aria-hidden="true">↓</span></p>` : '') + `<div class="phone"><div class="scr" tabindex="0" role="region" aria-label="${esc(name)}: ${k} creative, scorri per vederle">${bar()}${body}</div></div>`;
   });
+
+  // ---------- apertura: una creatività per progetto, nel mezzo iPhone che si scorre a mano ----------
+  const show = document.querySelector('.show');
+  if (show) {
+    const S = [
+      ['Udito', 'casi/udito/', 'Centro acustico', '001', 'Apparecchio acustico invisibile', 'Sulla punta del dito'],
+      ['Auto e moto', 'casi/auto-moto/', 'Auto e moto usate', '006', 'Vendi la tua moto e incassi subito', 'Le chiavi in mano'],
+      ['Bioedilizia', 'casi/bioedilizia/', 'Case in paglia', '003', 'Webinar «Calore Naturale», la prova con la termocamera', 'La prova tecnica'],
+    ];
+    const lab = (i) => `${S[i][0]} · ${i + 1} di ${S.length}`;
+    const scr = show.querySelector('.scr');
+    scr.innerHTML = bar() + '<div class="track">' + S.map((s, i) => post(s[2], 'Sponsorizzato', `img/${s[3]}.jpg`, s[4], s[5], 0, ` data-lab="${esc(lab(i))}" data-href="${s[1]}"`)).join('') + '</div>';
+    const slides = [...scr.querySelectorAll('.post')];
+    const tag = show.querySelector('.show-lab'), go = show.querySelector('.show-go');
+    const [up, down] = show.querySelectorAll('.show-btn');
+    const top0 = () => slides[0].offsetTop;
+    const cur = () => slides.reduce((b, s, i) => (Math.abs(s.offsetTop - top0() - scr.scrollTop) < Math.abs(slides[b].offsetTop - top0() - scr.scrollTop) ? i : b), 0);
+    const upd = () => {
+      const i = cur(); tag.textContent = slides[i].dataset.lab; go.href = slides[i].dataset.href;
+      up.disabled = i === 0; down.disabled = i === slides.length - 1;
+    };
+    upd();
+    scr.addEventListener('scroll', upd, { passive: true });
+    const to = (i) => scr.scrollTo({ top: slides[i].offsetTop - top0(), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    up.addEventListener('click', () => to(Math.max(0, cur() - 1)));
+    down.addEventListener('click', () => to(Math.min(slides.length - 1, cur() + 1)));
+    // trascinamento col mouse, come col dito
+    let y0 = null, s0 = 0;
+    scr.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse' || e.button) return; y0 = e.clientY; s0 = scr.scrollTop; scr.classList.add('drag'); scr.setPointerCapture(e.pointerId); });
+    scr.addEventListener('pointermove', (e) => { if (y0 !== null) scr.scrollTop = s0 - (e.clientY - y0); });
+    const end = () => { if (y0 === null) return; y0 = null; scr.classList.remove('drag'); to(cur()); };
+    scr.addEventListener('pointerup', end); scr.addEventListener('pointercancel', end);
+  }
+
+  // ---------- l'ora nei telefoni è quella vera di chi guarda ----------
+  const clock = () => {
+    const t = new Date().toLocaleTimeString('it-IT', { hour: 'numeric', minute: '2-digit' });
+    document.querySelectorAll('.bar .t').forEach((s) => { s.textContent = t; });
+  };
+  clock(); setInterval(clock, 20000);
 
   // ---------- «Scrolla»: ogni 3 secondi il feed accenna uno scroll, finché non lo tocchi ----------
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
     const seen = new Set();
     const ob = new IntersectionObserver((es) => es.forEach((e) => (e.isIntersecting ? seen.add(e.target) : seen.delete(e.target))), { threshold: 0.5 });
-    document.querySelectorAll('.ph').forEach((ph) => {
+    document.querySelectorAll('.ph, .show').forEach((ph) => {
       const scr = ph.querySelector('.scr');
       if (!scr || !ph.querySelector('.hint')) return;
       ob.observe(ph);
