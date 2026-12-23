@@ -1,0 +1,12 @@
+// Il nuovo portfolio su Cloudflare: un Worker che serve solo i file della cartella sito/.
+// Il portfolio di oggi (index.html nella radice) resta su GitHub Pages finché il nuovo non è approvato.
+{
+  "name": "portfolio",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./sito",
+    "not_found_handling": "404-page"
+  },
+  // Serve alle anteprime dei rami di prova (Workers Builds): senza questo blocco l'anteprima fallisce.
+  "previews": {}
+}
