@@ -68,8 +68,27 @@
       }).join('') + '</section>';
     }).join('');
     const name = many ? 'Creative' : C[keys[0]].t;
-    el.innerHTML = (k > 1 ? '<p class="hint">Scorri dentro il telefono ↕</p>' : '') + `<div class="phone"><div class="scr" tabindex="0" role="region" aria-label="${esc(name)}: ${k} creative, scorri per vederle"><div class="bar"><span>9:41</span><i class="island" aria-hidden="true"></i><span>${k} ${k === 1 ? 'creativa' : 'creative'}</span></div>${body}</div></div>`;
+    el.innerHTML = (k > 1 ? '<p class="hint"><i class="led" aria-hidden="true"></i>Scrolla per vedere tutte le creatività <span class="arr" aria-hidden="true">↓</span></p>' : '') + `<div class="phone"><div class="scr" tabindex="0" role="region" aria-label="${esc(name)}: ${k} creative, scorri per vederle"><div class="bar"><span>9:41</span><i class="island" aria-hidden="true"></i><span>${k} ${k === 1 ? 'creativa' : 'creative'}</span></div>${body}</div></div>`;
   });
+
+  // ---------- «Scrolla»: ogni 3 secondi il feed accenna uno scroll, finché non lo tocchi ----------
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+    const seen = new Set();
+    const ob = new IntersectionObserver((es) => es.forEach((e) => (e.isIntersecting ? seen.add(e.target) : seen.delete(e.target))), { threshold: 0.5 });
+    document.querySelectorAll('.ph').forEach((ph) => {
+      const scr = ph.querySelector('.scr');
+      if (!scr || !ph.querySelector('.hint')) return;
+      ob.observe(ph);
+      const stop = () => { ph.dataset.touched = '1'; ph.classList.remove('nudge'); };
+      scr.addEventListener('pointerdown', stop, { passive: true });
+      scr.addEventListener('wheel', stop, { passive: true });
+      scr.addEventListener('scroll', () => { if (scr.scrollTop > 20) stop(); }, { passive: true });
+    });
+    setInterval(() => seen.forEach((ph) => {
+      if (ph.dataset.touched || ph.closest('[hidden]')) return;
+      ph.classList.remove('nudge'); void ph.offsetWidth; ph.classList.add('nudge');
+    }), 3000);
+  }
 
   // ---------- i video nei telefoni: partono muti quando si vedono, il tasto accende l'audio ----------
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
