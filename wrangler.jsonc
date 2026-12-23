@@ -6,5 +6,7 @@
   "assets": {
     "directory": "./sito",
     "not_found_handling": "404-page"
-  }
+  },
+  // Serve alle anteprime dei rami di prova (Workers Builds): senza questo blocco l'anteprima fallisce.
+  "previews": {}
 }
