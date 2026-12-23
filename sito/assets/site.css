@@ -108,14 +108,23 @@ p{margin:0}
 .camps b{font-size:clamp(30px,3.2vw,46px);font-stretch:70%;font-weight:900;line-height:1}
 .camps span{font-size:15px}
 
-/* ---------- il telefono che si scorre ---------- */
-.ph{justify-self:center;display:grid;justify-items:center;gap:10px}
-.phone{height:min(66vh,600px);aspect-ratio:9/18.5;max-width:100%;border-radius:42px;background:#120c14;padding:11px;box-shadow:0 40px 70px -30px #000c}
-.scr{height:100%;border-radius:32px;overflow-y:auto;overscroll-behavior:contain;scroll-snap-type:y proximity;background:#f2ede8;scrollbar-width:none}
+/* ---------- il telefono che si scorre ----------
+   Un iPhone vero, tagliato sotto: si vede solo quanto serve a un video 9:16 (le immagini 4:5 e 3:4 ci stanno con margine).
+   --pw = larghezza del telefono; lo schermo è alto 16/9 della sua larghezza più la barra in alto. */
+.ph{--pw:clamp(260px,24vw,320px);justify-self:center;display:grid;justify-items:center;gap:12px}
+.phone{position:relative;width:var(--pw);padding:10px 10px 0;border-radius:52px 52px 0 0;background:#0c090d;
+ box-shadow:inset 0 0 0 1.5px #5b5560,inset 0 0 0 4px #1a161b,0 40px 70px -30px #000c;
+ -webkit-mask-image:linear-gradient(#000 calc(100% - 56px),transparent);mask-image:linear-gradient(#000 calc(100% - 56px),transparent)}
+.phone::before,.phone::after{content:"";position:absolute;width:3px;border-radius:2px;background:#4a444e}
+.phone::before{left:-3px;top:120px;height:56px;box-shadow:0 70px 0 #4a444e}
+.phone::after{right:-3px;top:150px;height:84px}
+.scr{--sw:calc(var(--pw) - 20px);height:calc(var(--sw) * 16 / 9 + 92px);border-radius:42px 42px 0 0;overflow-y:auto;overscroll-behavior:contain;scroll-snap-type:y proximity;background:#f2ede8;scrollbar-width:none}
 .scr::-webkit-scrollbar{display:none}
-.bar{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;padding:10px 18px 8px;background:#f2ede8;color:#111;font:600 12px Archivo,sans-serif}
-.grp{position:sticky;top:30px;z-index:1;margin:6px 10px 0;padding:6px 12px;border-radius:999px;background:var(--dark);color:var(--ink);font:700 11px Archivo,sans-serif;text-transform:uppercase;width:max-content;max-width:calc(100% - 20px)}
-.post{margin:8px;background:#fff;border-radius:14px;overflow:hidden;scroll-snap-align:start;scroll-margin-top:64px;color:#111}
+.bar{position:sticky;top:0;z-index:3;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:44px;padding:0 22px;background:#f2ede8;color:#111;font:600 12px Archivo,sans-serif}
+.bar span:last-child{text-align:right;font-weight:500}
+.island{width:84px;height:24px;border-radius:999px;background:#000}
+.grp{position:sticky;top:50px;z-index:2;margin:6px 10px 0;padding:6px 12px;border-radius:999px;background:var(--dark);color:var(--ink);font:700 11px Archivo,sans-serif;text-transform:uppercase;width:max-content;max-width:calc(100% - 20px)}
+.post{margin:8px;background:#fff;border-radius:14px;overflow:hidden;scroll-snap-align:start;scroll-margin-top:84px;color:#111}
 .post header{display:flex;gap:8px;align-items:center;padding:8px 10px;font:600 12px/1.2 Archivo,sans-serif}
 .post header i{width:24px;height:24px;border-radius:50%;background:var(--dark);color:var(--ink);display:grid;place-items:center;font-style:normal;font-size:11px;flex:none}
 .post header small{display:block;font-weight:400;color:#666;font-size:11px}
@@ -123,8 +132,23 @@ p{margin:0}
 .post footer{display:flex;justify-content:space-between;gap:8px;padding:8px 10px;font:500 11px/1.3 Archivo,sans-serif;color:#444}
 .post footer em{font-style:normal;font-weight:700;color:#111}
 .post footer .win{background:var(--acc);color:var(--dark);border-radius:999px;padding:2px 8px;font-weight:700;flex:none}
-.hint{font-size:13px;font-weight:600;opacity:.75}
-@media(max-width:820px){.phone{height:560px}}
+/* video verticale: occupa tutto lo schermo sotto la barra, come un reel */
+.post.vid{position:relative;margin:0;border-radius:0;background:#000;scroll-margin-top:44px}
+.post.vid video{width:100%;aspect-ratio:9/16;object-fit:cover;cursor:pointer}
+.post.vid .ov{position:absolute;left:12px;right:56px;bottom:16px;color:#fff;font:500 12px/1.35 Archivo,sans-serif;text-shadow:0 1px 3px #000a;pointer-events:none}
+.post.vid .ov b{display:block;font-size:13px}.post.vid .ov small{opacity:.85}.post.vid .ov em{display:block;font-style:normal;font-weight:700;margin-top:4px}
+.post.vid .acts{position:absolute;right:10px;bottom:18px;display:grid;gap:14px;color:#fff;font-style:normal;text-align:center;pointer-events:none}
+.post.vid .acts i{font-style:normal;font-size:20px;filter:drop-shadow(0 1px 2px #000a)}
+.snd{position:absolute;top:10px;right:10px;min-height:32px;padding:0 12px;border:0;border-radius:999px;background:#000a;color:#fff;font:700 11px Archivo,sans-serif;cursor:pointer}
+.snd::before{content:"🔇 "}.snd[aria-pressed=true]::before{content:"🔊 "}
+.snd:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.hint{font-size:13px;font-weight:600;opacity:.75;margin:0}
+/* in home il telefono esce dal fondo della carta: la carta lo taglia */
+.card{overflow:hidden}
+.card[hidden]{display:none}
+.card .ph{align-self:end;margin-bottom:-40px}
+.card .phone{-webkit-mask-image:none;mask-image:none}
+@media(max-width:820px){.ph{--pw:min(300px,82vw)}.card .ph{margin-bottom:-28px}}
 
 /* ---------- pagine dei casi ---------- */
 .case-hero{padding-block:150px 64px}
@@ -165,17 +189,11 @@ p{margin:0}
 .spec{display:grid;grid-template-columns:8em minmax(0,1fr);gap:8px 16px;margin:20px 0;font-size:15px}
 .spec dt{font-weight:800;color:var(--acc)}
 .spec dd{margin:0}
-.reels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:720px}
-.reel{margin:0;border-radius:18px;overflow:hidden;background:var(--dark)}
-.reel video{width:100%;aspect-ratio:9/16;object-fit:cover;background:#000}
-.reel figcaption{padding:12px 14px 16px}
-.reel b{display:block;color:var(--acc);font-size:13px;text-transform:uppercase}
-.reel q{display:block;font-weight:700;margin-top:6px;line-height:1.3}
 .next{padding:80px 0;border-top:1px solid #ffffff1a}
 .next .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px}
 .next a.big{font-size:clamp(36px,6vw,84px);font-weight:900;font-stretch:72%;text-transform:uppercase;text-decoration:none;line-height:.95}
 .next a.big:hover{color:var(--acc)}
-@media(max-width:820px){.case-hero{padding-top:120px}.top{backdrop-filter:none;background:var(--bg)}.camp .wrap{grid-template-columns:1fr;gap:32px}.camp:nth-of-type(even) .ph{order:0}.facts{grid-template-columns:1fr 1fr}.reels{grid-template-columns:1fr 1fr;gap:10px}}
+@media(max-width:820px){.case-hero{padding-top:120px}.top{backdrop-filter:none;background:var(--bg)}.camp .wrap{grid-template-columns:1fr;gap:32px}.camp:nth-of-type(even) .ph{order:0}.facts{grid-template-columns:1fr 1fr}}
 
 /* ---------- il passaggio in pixel verso lo Studio ---------- */
 .st{height:260vh}
