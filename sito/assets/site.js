@@ -23,6 +23,22 @@
       if (!li.contains(e.target) && matchMedia('(min-width:861px)').matches) { li.classList.remove('open'); li.querySelector('button').setAttribute('aria-expanded', false); }
     });
   });
+  // giorno / notte: la scelta resta salvata su questo browser
+  const mode = top.querySelector('.mode');
+  const setMode = (day) => {
+    document.documentElement.dataset.theme = day ? 'day' : '';
+    if (!day) delete document.documentElement.dataset.theme;
+    mode.setAttribute('aria-label', day ? 'Passa alla versione notte' : 'Passa alla versione giorno');
+    document.querySelector('meta[name=theme-color]')?.setAttribute('content', day ? '#f4ede2' : '#1b1411');
+  };
+  if (mode) {
+    setMode(document.documentElement.dataset.theme === 'day');
+    mode.addEventListener('click', () => {
+      const day = document.documentElement.dataset.theme !== 'day';
+      setMode(day);
+      try { localStorage.setItem('tema', day ? 'day' : 'night'); } catch (e) {}
+    });
+  }
   // un link del menu chiude il pannello da telefono
   top.querySelectorAll('.menu a').forEach((a) => a.addEventListener('click', () => {
     top.classList.remove('open'); burger.setAttribute('aria-expanded', false); document.body.style.overflow = '';

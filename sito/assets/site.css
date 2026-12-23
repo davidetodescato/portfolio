@@ -1,5 +1,7 @@
 /* Portfolio di Davide Todescato: stile comune a tutte le pagine. */
-:root{color-scheme:dark;--bg:#2a1830;--deep:#1d1022;--card2:#432a4b;--ink:#f6eee6;--acc:#ff9f70;--soft:#f3d9c6;--dark:#1a0f1f}
+:root{color-scheme:dark;--bg:#1b1411;--deep:#120d0b;--card2:#2f2520;--ink:#f6eee3;--acc:#f26a2c;--soft:#f1e6d6;--dark:#120d0b;--brush:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.0016 .55' numOctaves='3' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.08 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23n%29'/%3E%3C/svg%3E");--sheen:#ffffff12;--glow:#f26a2c;--glow-a:11%;--edge:#ffffff1f}
+/* versione giorno: stessi materiali, fondo chiaro */
+:root[data-theme=day]{color-scheme:light;--bg:#f4ede2;--deep:#e9e0d2;--card2:#e2d5c2;--ink:#1b1411;--acc:#ea5f24;--soft:#fffaf2;--dark:#1b1411;--brush:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.0016 .55' numOctaves='3' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.14 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23n%29'/%3E%3C/svg%3E");--sheen:#ffffff80;--glow:#ff7a3a;--glow-a:10%;--edge:#1b14111a}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:84px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
@@ -296,4 +298,81 @@ p{margin:0}
 .contact .links a:hover{background:var(--acc);color:var(--dark);border-color:var(--acc)}
 .foot{margin-top:80px;font-size:13px;opacity:.7}
 
-@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.vs td:not(:first-child){white-space:nowrap}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.vs td:not(:first-child){white-space:nowrap}}
+
+/* ---------- linee guida, come in un impaginato ----------
+   Colonne sottili dietro ai contenuti (4 su desktop, 2 su telefono), una riga sotto il nome
+   e i segni di taglio sopra il pannello del telefono. Mai sopra testi e creatività. */
+:root{--ln:color-mix(in srgb,var(--ink) 7%,transparent);--ln2:color-mix(in srgb,var(--ink) 16%,transparent)}
+.hero,.mani,.method,.work,.contact{position:relative;isolation:isolate}
+.hero::after,.mani::after,.method::after,.work::after,.contact::after{content:"";position:absolute;z-index:-1;inset:0 max(24px,calc(50% - 636px));pointer-events:none;
+ background:linear-gradient(90deg,var(--ln) 1px,transparent 1px) 0 0/25% 100%,linear-gradient(var(--ln),var(--ln)) 100% 0/1px 100% no-repeat}
+.method::after{inset:0 24px}
+.hero .row{border-top:1px solid var(--ln2);padding-top:26px;margin-top:30px}
+.hero-in{position:relative}
+.hero-in::before{content:"";position:absolute;right:24px;bottom:calc(clamp(440px,calc(100svh - 230px),660px) + 10px);width:calc(var(--panel) + 24px);height:14px;margin-right:-12px;pointer-events:none;
+ background:linear-gradient(var(--ln2),var(--ln2)) 0 100%/10px 1px no-repeat,linear-gradient(var(--ln2),var(--ln2)) 12px 0/1px 10px no-repeat,linear-gradient(var(--ln2),var(--ln2)) 100% 100%/10px 1px no-repeat,linear-gradient(var(--ln2),var(--ln2)) calc(100% - 12px) 0/1px 10px no-repeat}
+.work>.wrap>h2,.method h2,.contact h2{position:relative}
+.method h2::before,.work>.wrap>h2::before{content:"";position:absolute;left:0;right:0;top:-28px;height:1px;background:var(--ln2)}
+@media(max-width:820px){
+ .hero::after,.mani::after,.method::after,.work::after,.contact::after{inset:0 24px;background-size:50% 100%,1px 100%}
+ .hero-in::before{display:none}
+ .hero .row{margin-top:22px;padding-top:20px}
+}
+
+/* ---------- materiali: metallo spazzolato (notte = 2, giorno = 5) ----------
+   La spazzolatura è orizzontale, quindi i riflessi di luce si allungano in verticale:
+   i punti luce arancioni sono ellissi strette e alte, lievi. Rame delicato e uniforme. */
+:root{--cu:linear-gradient(100deg,#d4602c 0%,#ec7c45 34%,#f2925f 46%,#e26a34 60%,#cc5a28 100%);--glow-c:color-mix(in srgb,var(--glow) var(--glow-a),transparent)}
+:root[data-theme=day]{--cu:linear-gradient(100deg,#cf5520 0%,#e8672c 36%,#f07c44 48%,#e0602a 62%,#c84f1e 100%)}
+.top{border-bottom-color:var(--edge)}
+.menu>li>a:hover,.menu>li>button:hover,.menu>li>button[aria-expanded=true]{background:color-mix(in srgb,var(--ink) 9%,transparent)}
+.burger{border-color:color-mix(in srgb,var(--ink) 25%,transparent)}
+.kpi span{border-color:color-mix(in srgb,var(--ink) 22%,transparent)}
+.drop{border-color:var(--edge)}.drop hr{border-top-color:var(--edge)}
+:root[data-theme=day] .drop{background:#fffaf2;box-shadow:0 30px 60px -24px #0005}
+:root[data-theme=day] .drop li a:hover,:root[data-theme=day] .drop li a[aria-current]{color:#fffaf2}
+.hero,.method,.contact,.case-hero{background:var(--brush) 0 0/520px 260px,linear-gradient(105deg,transparent 30%,var(--sheen) 48%,transparent 66%),var(--bg)}
+.hero::before{background:radial-gradient(10% 55% at 66% 58%,var(--glow-c),transparent 70%),radial-gradient(8% 45% at 93% 30%,color-mix(in srgb,var(--glow) calc(var(--glow-a) * .7),transparent),transparent 70%)}
+.mani{background:var(--brush) 0 0/520px 260px,radial-gradient(9% 55% at 84% 40%,var(--glow-c),transparent 70%),linear-gradient(105deg,transparent 35%,var(--sheen) 55%,transparent 72%),var(--deep)}
+.method::before{background:radial-gradient(8% 50% at 90% 30%,var(--glow-c),transparent 70%)}
+.work{background:var(--brush) 0 0/520px 260px,radial-gradient(8% 50% at 12% 30%,var(--glow-c),transparent 70%),linear-gradient(105deg,transparent 30%,var(--sheen) 50%,transparent 68%),var(--dark)}
+:root[data-theme=day] .work{background:var(--brush) 0 0/520px 260px,radial-gradient(8% 50% at 12% 30%,var(--glow-c),transparent 70%),linear-gradient(105deg,transparent 30%,var(--sheen) 50%,transparent 68%),var(--deep)}
+.contact{background:var(--brush) 0 0/520px 260px,radial-gradient(9% 60% at 80% 60%,var(--glow-c),transparent 70%),linear-gradient(105deg,transparent 30%,var(--sheen) 48%,transparent 66%),var(--bg)}
+.camp:nth-of-type(odd){background:var(--brush) 0 0/520px 260px,var(--deep)}
+.next{background:var(--brush) 0 0/520px 260px,radial-gradient(8% 60% at 85% 50%,var(--glow-c),transparent 70%),var(--card2)}
+:root[data-theme=day] .mani,:root[data-theme=day] .work,:root[data-theme=day] .contact{box-shadow:inset 0 30px 40px -34px #0003}
+/* rame: lieve sul cognome e sui numeri; pulsanti pieni e uniformi */
+.hero h1 span:last-child{background:var(--cu);-webkit-background-clip:text;background-clip:text;color:transparent}
+.nums{background:var(--brush) 0 0/520px 260px,linear-gradient(100deg,transparent 30%,#ffffff1f 46%,transparent 62%),var(--acc);box-shadow:inset 0 1px 0 #ffffff59,inset 0 -1px 0 #0000002e;color:#120d0b}
+.pill{background:linear-gradient(180deg,color-mix(in srgb,var(--acc) 94%,#fff),var(--acc));box-shadow:inset 0 1px 0 #ffffff33}
+.pill:hover{background:var(--ink);color:var(--bg)}
+.card .pill{background:var(--ct);box-shadow:none}
+/* pannello del telefono e riquadri: metallo scuro con bordo che prende luce */
+.show{background:var(--brush) 0 0/520px 260px,linear-gradient(105deg,transparent 20%,#ffffff17 42%,transparent 60%),linear-gradient(180deg,#3a312c,#1e1714);border:1px solid #ffffff1f;border-bottom:0;box-shadow:inset 0 1px 0 #ffffff38,0 -30px 80px -50px var(--glow),0 30px 60px -30px #000b;color:#f6eee3;--ink:#f6eee3}
+:root[data-theme=day] .show{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.0016 .55' numOctaves='3' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.08 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23n%29'/%3E%3C/svg%3E") 0 0/520px 260px,linear-gradient(105deg,transparent 20%,#ffffff17 42%,transparent 60%),linear-gradient(180deg,#3a312c,#1e1714)}
+.show::after{background:linear-gradient(#1e171400,#1e1714e6 70%)}
+.show-ctl{background:#120d0bf0}
+.show-btn,.show-btn:disabled{background:#f6eee31a}
+.how div{background:var(--brush) 0 0/520px 260px,linear-gradient(180deg,color-mix(in srgb,var(--deep) 88%,#fff2),var(--deep));border:1px solid var(--edge);box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 18%,transparent),0 18px 30px -22px #0008}
+:root[data-theme=day] .how div{background:var(--brush) 0 0/520px 260px,linear-gradient(180deg,#fbf6ee,#e7ddcf)}
+.card{background:var(--brush) 0 0/520px 260px,linear-gradient(105deg,transparent 25%,#ffffff22 45%,transparent 62%),var(--cb);border:1px solid #ffffff2e;box-shadow:inset 0 1px 0 #ffffff59,inset 0 -1px 0 #0000004d,0 30px 50px -30px #000b}
+.card[style*="--cb:var(--acc)"]{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.0016 .55' numOctaves='3' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.14 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23n%29'/%3E%3C/svg%3E") 0 0/520px 260px,linear-gradient(105deg,transparent 30%,#ffffff26 46%,transparent 62%),var(--acc)}
+:root[data-theme=day] .card[style*="--cb:var(--ink)"]{--cb:#1b1411!important;--ct:#f4ede2!important}
+:root[data-theme=day] .card[style*="--cb:var(--card2)"]{--cb:#e2d5c2!important;--ct:#1b1411!important}
+.phone{background:linear-gradient(140deg,#d8c3b2 0%,#8a7466 16%,#4a3c34 45%,#7a6558 78%,#e2cdbd 100%)}
+.phone::before,.phone::after{background:linear-gradient(90deg,#6a5548,#d8c3b2)}
+.phone::before{box-shadow:0 calc(var(--pw) * .18) 0 #a08878}
+.facts div,.steps li,.vs{background:var(--brush) 0 0/520px 260px,var(--deep);border:1px solid var(--edge)}
+.camp:nth-of-type(odd) .facts div,.camp:nth-of-type(odd) .steps li,.camp:nth-of-type(odd) .vs{background:var(--brush) 0 0/520px 260px,var(--bg)}
+.vs th,.vs td{border-top-color:var(--edge)}
+.contact .links a,.contact .links span{border-color:color-mix(in srgb,var(--ink) 60%,transparent)}
+/* pulsante giorno / notte */
+.mode{display:grid;place-items:center;width:44px;height:44px;margin-left:4px;border:1px solid color-mix(in srgb,var(--ink) 22%,transparent);border-radius:50%;background:none;color:inherit;cursor:pointer;order:3}
+.mode:hover{background:color-mix(in srgb,var(--ink) 9%,transparent)}
+.mode svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.mode .sun{display:none}:root[data-theme=day] .mode .sun{display:block}:root[data-theme=day] .mode .moon{display:none}
+@media(max-width:860px){.mode{order:0;margin-left:0}.top.open .mode{display:grid}}
+/* la testata dei casi è dentro .wrap: il fondo spazzolato va a tutta larghezza */
+.case-hero{position:relative;isolation:isolate;background:none}
+.case-hero::before{content:"";position:absolute;inset:0 calc(50% - 50vw);z-index:-1;background:var(--brush) 0 0/520px 260px,radial-gradient(8% 55% at 88% 40%,var(--glow-c),transparent 70%),linear-gradient(105deg,transparent 30%,var(--sheen) 48%,transparent 66%),var(--deep)}
