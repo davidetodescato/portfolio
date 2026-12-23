@@ -339,7 +339,7 @@ b,strong{font-weight:600}
 :root[data-theme=day] .drop li a:hover,:root[data-theme=day] .drop li a[aria-current]{color:#fffaf2}
 .hero,.method,.contact,.case-hero{background:var(--brush) 0 0/520px 260px,linear-gradient(105deg,transparent 30%,var(--sheen) 48%,transparent 66%),var(--bg)}
 .hero::before{background:radial-gradient(10% 55% at 66% 58%,var(--glow-c),transparent 70%),radial-gradient(8% 45% at 93% 30%,color-mix(in srgb,var(--glow) calc(var(--glow-a) * .7),transparent),transparent 70%)}
-.mani{background:var(--brush) 0 0/520px 260px,radial-gradient(9% 55% at 84% 40%,var(--glow-c),transparent 70%),linear-gradient(105deg,transparent 35%,var(--sheen) 55%,transparent 72%),var(--deep)}
+.mani{background:var(--brush) 0 0/520px 260px,var(--deep)}
 .method::before{background:radial-gradient(8% 50% at 90% 30%,var(--glow-c),transparent 70%)}
 .work{background:var(--brush) 0 0/520px 260px,radial-gradient(8% 50% at 12% 30%,var(--glow-c),transparent 70%),linear-gradient(105deg,transparent 30%,var(--sheen) 50%,transparent 68%),var(--dark)}
 :root[data-theme=day] .work{background:var(--brush) 0 0/520px 260px,radial-gradient(8% 50% at 12% 30%,var(--glow-c),transparent 70%),linear-gradient(105deg,transparent 30%,var(--sheen) 50%,transparent 68%),var(--deep)}
@@ -390,3 +390,10 @@ b,strong{font-weight:600}
 .steps b{font-weight:600}
 .hero .row p b,.camp .txt>p b{font-weight:600}
 .card .label{font-weight:600}
+
+/* manifesto: fondo pulito; una linea sottile a sinistra si riempie di arancio mentre le parole si accendono */
+.mani .pin{position:sticky}
+.mani .pin::before,.mani .pin::after{content:"";position:absolute;left:max(0px,calc(24px - 40px));top:50%;width:2px;height:min(62vh,520px);transform:translateY(-50%);border-radius:2px;background:var(--ln2)}
+.mani .pin::after{background:var(--acc);transform:translateY(-50%) scaleY(clamp(0,calc(var(--p,0) * 1.25),1));transform-origin:top}
+.mani .pin{padding-left:max(24px,calc(24px + 16px))}
+@media(min-width:1400px){.mani .pin::before,.mani .pin::after{left:-16px}.mani .pin{padding-left:24px}}
