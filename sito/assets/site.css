@@ -59,6 +59,8 @@ p{margin:0}
 .hero .row p b{color:var(--acc)}
 .float{position:absolute;width:var(--w);left:var(--x);top:var(--t);border-radius:14px;box-shadow:0 30px 60px -20px #0009;transform:translate3d(calc(var(--mx,0) * var(--d) * 30px),calc(var(--y,0) * var(--d) * -0.5px + var(--my,0) * var(--d) * 20px),0) rotate(var(--r));z-index:var(--z,1)}
 @media(max-width:820px){.float:nth-of-type(n+4){display:none}.hero{padding-top:96px}}
+/* desktop: il nome lascia spazio a destra alle creatività (la O finale arriva dove prima c'era la A) */
+@media(min-width:821px){.hero h1{font-size:clamp(52px,12.4vw,202px)}}
 
 /* manifesto che si accende parola per parola */
 .mani{height:260vh;background:var(--deep)}
