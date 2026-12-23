@@ -71,6 +71,28 @@
     el.innerHTML = (k > 1 ? '<p class="hint"><i class="led" aria-hidden="true"></i>Scrolla per vedere tutte le creatività <span class="arr" aria-hidden="true">↓</span></p>' : '') + `<div class="phone"><div class="scr" tabindex="0" role="region" aria-label="${esc(name)}: ${k} creative, scorri per vederle"><div class="bar"><span>9:41</span><i class="island" aria-hidden="true"></i><span>${k} ${k === 1 ? 'creativa' : 'creative'}</span></div>${body}</div></div>`;
   });
 
+  // ---------- apertura: il mezzo iPhone passa da un progetto all'altro da solo ----------
+  const show = document.querySelector('.show');
+  if (show) {
+    const track = show.querySelector('.track');
+    const slides = [...track.children];
+    const lab = show.querySelector('.show-lab'), go = show.querySelector('.show-go');
+    track.append(slides[0].cloneNode(true)); // copia della prima: il giro ricomincia senza salti
+    let i = 0, paused = false;
+    const goTo = (n, anim = true) => {
+      track.style.transition = anim ? '' : 'none';
+      track.style.transform = `translateY(${track.children[0].offsetTop - track.children[n].offsetTop}px)`;
+      const s = slides[n % slides.length];
+      lab.textContent = s.dataset.lab; go.href = s.dataset.href;
+    };
+    track.addEventListener('transitionend', () => { if (i === slides.length) { i = 0; goTo(0, false); } });
+    show.addEventListener('pointerenter', () => { paused = true; });
+    show.addEventListener('pointerleave', () => { paused = false; });
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setInterval(() => { if (!paused && !document.hidden) { i++; goTo(i); } }, 2800);
+    }
+  }
+
   // ---------- «Scrolla»: ogni 3 secondi il feed accenna uno scroll, finché non lo tocchi ----------
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
     const seen = new Set();
