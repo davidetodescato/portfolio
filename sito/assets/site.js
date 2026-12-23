@@ -71,33 +71,36 @@
     el.innerHTML = (k > 1 ? '<p class="hint"><i class="led" aria-hidden="true"></i>Scrolla per vedere tutte le creatività <span class="arr" aria-hidden="true">↓</span></p>' : '') + `<div class="phone"><div class="scr" tabindex="0" role="region" aria-label="${esc(name)}: ${k} creative, scorri per vederle"><div class="bar"><span>9:41</span><i class="island" aria-hidden="true"></i><span>${k} ${k === 1 ? 'creativa' : 'creative'}</span></div>${body}</div></div>`;
   });
 
-  // ---------- apertura: il mezzo iPhone passa da un progetto all'altro da solo ----------
+  // ---------- apertura: il mezzo iPhone si scorre a mano (rotella, trascinamento, dito, tastini) ----------
   const show = document.querySelector('.show');
   if (show) {
-    const track = show.querySelector('.track');
-    const slides = [...track.children];
+    const scr = show.querySelector('.scr');
+    const slides = [...show.querySelectorAll('.track > .post')];
     const lab = show.querySelector('.show-lab'), go = show.querySelector('.show-go');
-    track.append(slides[0].cloneNode(true)); // copia della prima: il giro ricomincia senza salti
-    let i = 0, paused = false;
-    const goTo = (n, anim = true) => {
-      track.style.transition = anim ? '' : 'none';
-      track.style.transform = `translateY(${track.children[0].offsetTop - track.children[n].offsetTop}px)`;
-      const s = slides[n % slides.length];
-      lab.textContent = s.dataset.lab; go.href = s.dataset.href;
+    const top0 = () => slides[0].offsetTop;
+    const cur = () => slides.reduce((b, s, k) => (Math.abs(s.offsetTop - top0() - scr.scrollTop) < Math.abs(slides[b].offsetTop - top0() - scr.scrollTop) ? k : b), 0);
+    const upd = () => { const s = slides[cur()]; lab.textContent = s.dataset.lab; go.href = s.dataset.href; };
+    scr.addEventListener('scroll', upd, { passive: true });
+    show.querySelectorAll('.show-btn').forEach((b) => b.addEventListener('click', () => {
+      const n = Math.max(0, Math.min(slides.length - 1, cur() + Number(b.dataset.dir)));
+      scr.scrollTo({ top: slides[n].offsetTop - top0(), behavior: 'smooth' });
+    }));
+    // trascinamento col mouse, come col dito
+    let y0 = null, s0 = 0;
+    scr.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') return; y0 = e.clientY; s0 = scr.scrollTop; scr.classList.add('drag'); scr.setPointerCapture(e.pointerId); });
+    scr.addEventListener('pointermove', (e) => { if (y0 !== null) scr.scrollTop = s0 - (e.clientY - y0); });
+    const end = () => {
+      if (y0 === null) return; y0 = null; scr.classList.remove('drag');
+      scr.scrollTo({ top: slides[cur()].offsetTop - top0(), behavior: 'smooth' });
     };
-    track.addEventListener('transitionend', () => { if (i === slides.length) { i = 0; goTo(0, false); } });
-    show.addEventListener('pointerenter', () => { paused = true; });
-    show.addEventListener('pointerleave', () => { paused = false; });
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      setInterval(() => { if (!paused && !document.hidden) { i++; goTo(i); } }, 2800);
-    }
+    scr.addEventListener('pointerup', end); scr.addEventListener('pointercancel', end);
   }
 
   // ---------- «Scrolla»: ogni 3 secondi il feed accenna uno scroll, finché non lo tocchi ----------
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
     const seen = new Set();
     const ob = new IntersectionObserver((es) => es.forEach((e) => (e.isIntersecting ? seen.add(e.target) : seen.delete(e.target))), { threshold: 0.5 });
-    document.querySelectorAll('.ph').forEach((ph) => {
+    document.querySelectorAll('.ph, .show').forEach((ph) => {
       const scr = ph.querySelector('.scr');
       if (!scr || !ph.querySelector('.hint')) return;
       ob.observe(ph);

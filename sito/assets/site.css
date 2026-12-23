@@ -58,18 +58,26 @@ p{margin:0}
 .hero .row p{max-width:30em;font-size:clamp(18px,1.6vw,22px)}
 .hero .row p b{color:var(--acc)}
 /* apertura: a sinistra il nome, a destra il mezzo iPhone che scorre da solo (come nel PDF) */
-.hero-in{display:grid;grid-template-columns:minmax(0,1fr) clamp(320px,31vw,410px);gap:48px;align-items:end}
+.hero-in{display:grid;grid-template-columns:minmax(0,1fr) clamp(280px,25vw,345px);gap:48px;align-items:end}
 .hero-txt{padding-bottom:56px}
-.show{align-self:end;height:min(calc(100svh - 150px),640px);min-height:440px;border-radius:28px 28px 0 0;background:var(--card2);padding:20px 22px 0;display:grid;grid-template-rows:auto minmax(0,1fr);gap:16px;overflow:hidden}
+.show{position:relative;align-self:end;height:min(calc(100svh - 160px),600px);min-height:420px;border-radius:28px 28px 0 0;background:var(--card2);padding:20px 22px 0;display:grid;grid-template-rows:auto minmax(0,1fr);gap:16px;overflow:hidden}
 .show-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font:700 12px/1.2 Archivo,sans-serif;text-transform:uppercase;letter-spacing:.06em}
 .show-go{color:var(--acc);text-decoration:underline;text-underline-offset:3px}
 .show-phone{--pw:100%;width:100%;padding:10px 10px 0;border-radius:48px 48px 0 0;height:calc(100% + 70px);-webkit-mask-image:none;mask-image:none}
-.show-phone .scr{height:100%;overflow:hidden;border-radius:38px 38px 0 0;scroll-snap-type:none}
-.show .track{transition:transform .8s cubic-bezier(.65,0,.35,1)}
-.show .post{margin:0 0 10px;border-radius:0;scroll-margin-top:0}
+.show-phone .scr{height:100%;overflow-y:auto;overscroll-behavior-y:auto;border-radius:38px 38px 0 0;scroll-snap-type:y mandatory;cursor:grab}
+.show-phone .scr.drag{cursor:grabbing;scroll-snap-type:none;user-select:none}
+.show .post{scroll-snap-align:start;scroll-margin-top:44px}
+.show .post img{pointer-events:none}
+.show-ctl{position:absolute;z-index:5;left:50%;bottom:18px;transform:translateX(-50%);display:flex;align-items:center;gap:6px;padding:5px;border-radius:999px;background:#1a0f1fe6;color:#f6eee6;box-shadow:0 10px 24px -8px #000c}
+.show-ctl .hint{background:none;padding:4px 8px;font-size:12.5px}
+.show-btn{width:34px;height:34px;border:0;border-radius:50%;background:#f6eee61f;color:inherit;font:800 16px Archivo,sans-serif;cursor:pointer}
+.show-btn:hover{background:var(--acc);color:var(--dark)}.show-btn:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.show.nudge .track{animation:peek .9s ease-in-out}
+.show.nudge .hint .arr{animation:arr .9s ease-in-out}
+.show .post{margin:0 0 10px;border-radius:0}
 .show .post img.wide{aspect-ratio:4/5;object-fit:cover;object-position:18% 50%}
-@media(min-width:821px){.hero h1{font-size:clamp(52px,9.6vw,148px)}}
-@media(max-width:820px){.hero{padding-top:96px}.hero-in{grid-template-columns:1fr;gap:28px}.hero-txt{padding-bottom:0}.show{height:400px;min-height:0;margin-inline:-4px}}
+@media(min-width:821px){.hero h1{font-size:clamp(52px,11vw,158px)}}
+@media(max-width:820px){.hero{padding-top:96px}.hero-in{grid-template-columns:1fr;gap:28px}.hero-txt{padding-bottom:0}.show{height:420px;min-height:0}}
 
 /* manifesto che si accende parola per parola */
 .mani{height:260vh;background:var(--deep)}
@@ -88,7 +96,7 @@ p{margin:0}
 @media(max-width:820px){.nums .wrap{grid-template-columns:1fr 1fr;row-gap:36px}}
 
 /* metodo */
-.method{padding:120px 0 100px}
+.method{padding-block:120px 100px}
 .method h2{font-size:clamp(56px,10vw,150px)}
 .method .lede{max-width:34em;margin:18px 0 48px;font-size:19px}
 .qs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
@@ -100,7 +108,7 @@ p{margin:0}
 .kpi{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
 .kpi span{border:1px solid #ffffff33;border-radius:999px;padding:6px 14px;font-size:14px}
 .kpi abbr{text-decoration:none;font-weight:800}
-@media(max-width:820px){.qs{grid-template-columns:1fr 1fr}.how{grid-template-columns:1fr}}
+@media(max-width:820px){.method{padding-block:80px 72px}.method .lede{margin:12px 0 32px;font-size:17px}.qs{grid-template-columns:1fr 1fr;gap:28px 16px}.qs b{font-size:24px;line-height:1;overflow-wrap:anywhere}.qs span{font-size:15px;line-height:1.45;display:block}.how{grid-template-columns:1fr;gap:12px;margin-top:40px}.how div{padding:22px 20px;border-radius:18px}.how h3{font-size:26px;margin-bottom:8px}.how p{font-size:15.5px;line-height:1.5}.kpi{margin-top:24px}.kpi span{font-size:13px;padding:6px 12px}}
 
 /* home: una carta per settore */
 .work{padding:100px 0 60px;background:var(--dark)}
