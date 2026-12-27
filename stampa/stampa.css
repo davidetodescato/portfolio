@@ -125,7 +125,6 @@ body{margin:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .pg .tx>.chiave,.pg .half .chiave{font-size:17px;line-height:1.16;margin:0 0 12px}
 .pg .half .chiave{font-size:15px}
 .pg .trio .intro .chiave,.trio .intro .chiave{font-size:16px;margin:0 0 6px;max-width:none}.trio .intro .chiave .label{display:none}
-/* finiture alternate, come sul sito */
-.pg:nth-child(3n of .pg){background:var(--bg)}
-.pg:nth-child(3n+2 of .pg){background:var(--brush-v) 0 0/260px 520px,linear-gradient(180deg,transparent 10%,var(--sheen) 45%,transparent 80%),var(--deep)}
+/* una pagina spazzolata, una con il solo colore, come sul sito */
+.pg:nth-child(even of .pg){background:var(--bg)}
 .racc.sei .thumbs{grid-template-columns:repeat(6,1fr)}
