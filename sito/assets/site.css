@@ -164,7 +164,7 @@ b,strong{font-weight:600}
 /* un post del feed: generico, non copia nessuna app */
 .post{background:#fff;color:#0f0f0f;scroll-snap-align:start;scroll-margin-top:calc(var(--u) * 54);font:400 max(10.5px,calc(var(--u) * 14))/1.35 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Archivo,sans-serif;border-top:1px solid #ededed}
 .post header{display:flex;align-items:center;gap:calc(var(--u) * 10);padding:calc(var(--u) * 10) calc(var(--u) * 12)}
-.post .av{display:grid;place-items:center;flex:none;width:calc(var(--u) * 34);height:calc(var(--u) * 34);border-radius:50%;background:var(--dark);color:var(--ink);font:800 max(10px,calc(var(--u) * 14)) Archivo,sans-serif;box-shadow:0 0 0 calc(var(--u) * 2) #fff,0 0 0 calc(var(--u) * 3.2) #dcdcdc}
+.post .av{display:grid;place-items:center;flex:none;width:calc(var(--u) * 34);height:calc(var(--u) * 34);border-radius:50%;background:var(--dark);color:#f4ede2;font:800 max(10px,calc(var(--u) * 14)) Archivo,sans-serif;box-shadow:0 0 0 calc(var(--u) * 2) #fff,0 0 0 calc(var(--u) * 3.2) #dcdcdc}
 .post header span{flex:1;line-height:1.2}
 .post header b{display:block;font-weight:600}
 .post header small{display:block;color:#737373;font-size:max(10px,calc(var(--u) * 12))}

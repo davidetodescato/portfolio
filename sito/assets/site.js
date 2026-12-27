@@ -51,7 +51,7 @@
     occhiali: { t: 'Occhiali acustici', n: 'Centro ottico', p: [['017', 'La tecnologia sull\u2019oggetto', 1], ['018', 'Senza smartphone, giornale'], ['019', 'Novità 2026, giornale'], ['020', 'Sul comodino'], ['021', 'Il colore come novità'], ['022', 'La voce di un figlio']] },
     invisibile: { t: 'Apparecchio invisibile', n: 'Centro acustico', p: [['023', 'La misura, sul giornale', 1], ['001', 'Sulla punta del dito'], ['007', 'Accanto a una moneta'], ['009', 'La frase di una cliente'], ['010', 'Dove va a finire'], ['024', 'L\u2019orecchio e basta']] },
     nutra: { t: 'Integratori', n: 'Integratori', p: [{ v: 'l-autorita', img: '050', l: 'Autorità · 74 s' }, ['005', 'Sveglio. Lucido. Senza caffè.'], { v: 'i-sensi', img: '051', l: 'Leva sensoriale · 68 s' }] },
-    cultura: { t: 'Musei, mostre e borghi', n: 'Audioguide', p: [['025', 'Il tempo: pronte in 4 giorni', 1], ['026', 'Il racconto'], ['027', 'Le lingue'], ['028', 'Per gli amministratori'], ['029', 'L\u2019IA scrive l\u2019audioguida'], ['030', 'Zero dispositivi']] },
+    cultura: { t: 'Musei, mostre e borghi', n: 'Audioguide', p: [['053', 'La domanda al responsabile', 1], ['025', 'Il tempo: pronte in 4 giorni'], ['026', 'Il racconto'], ['029', 'L\u2019IA scrive l\u2019audioguida'], ['030', 'Zero dispositivi'], ['027', 'Le lingue'], ['028', 'Per gli amministratori']] },
     bio: { t: 'Webinar «Calore Naturale»', n: 'Case in paglia', p: [['003', 'La prova tecnica'], ['031', 'L\u2019evento'], ['032', 'Il comfort: 19 gradi'], ['033', 'Il dato: 40% in meno'], ['034', 'La landing']] },
     chitarra: { t: 'Corsi di chitarra', n: 'Corsi di chitarra', p: [['004', 'L\u2019offerta'], ['035', 'Il prezzo'], ['036', 'La quantità'], ['037', 'Il risultato in 4 mesi']] },
     medicina: { t: 'Medicina estetica', n: 'Formazione medica', p: [['038', 'La chat tra colleghi'], ['039', 'La domanda'], ['040', 'Il dato: 3 su 10'], ['041', 'La frase del medico'], ['042', 'Il protocollo']] },
@@ -107,6 +107,13 @@
     '013': { h: 'La domanda diretta', q: 'Hai diritto al Bonus Udito?', d: 'È la domanda che chi guarda si sta già facendo, scritta in grande. Per avere la risposta deve verificare.', r: '31 lead · 5,41 € a lead' },
     '014': { h: 'Lo specchio', q: 'Bonus Udito: scopri se ne hai diritto', d: 'Una signora in cucina con il telefono in mano: chi guarda l’inserzione è nella stessa situazione, e può fare lo stesso gesto.' },
     '016': { h: 'La scena familiare', q: 'Incentivi statali fino a 1.500 €', d: 'Parla anche a figli e nipoti. Mostra una tavola in cui il nonno segue la conversazione e ride con gli altri.' },
+    '053': { h: 'La domanda al responsabile', q: 'Sei il responsabile di un Museo?', d: 'Chi dirige un museo capisce dalla prima riga che si parla di lui. Subito sotto trova due cose di cui risponde: l’esperienza dei visitatori e le entrate.', r: '43 lead · 21,57 € a lead' },
+    '025': { h: 'Il tempo', q: 'Audioguide pronte in 4 giorni', d: 'Per chi rimanda perché immagina un lavoro lungo. I giorni sono già nel titolo, prima ancora di spiegare il prodotto.', r: '18 lead · 25,51 € a lead' },
+    '026': { h: 'Il racconto', q: 'Fai rivivere i personaggi del tuo museo', d: 'Il curatore conosce già la storia di quel ritratto, il visitatore no. La dama esce dalla cornice e la racconta lei.' },
+    '029': { h: 'Chi scrive i testi', q: 'A partire dal tuo catalogo, l’IA scrive l’audioguida smart per ogni opera', d: 'Il curatore parte da un catalogo che ha già. Sotto trova anche tempi, lingue e costi.' },
+    '030': { h: 'Un pensiero in meno', q: 'Per la tua mostra, zero dispositivi da ricaricare', d: 'La curatrice è in mezzo all’allestimento, tra casse e quadri da appendere. Le tolgo una cosa da gestire: i contenuti vanno sul telefono dei visitatori.' },
+    '027': { h: 'Il contrasto', q: 'Il tuo borgo parla solo italiano. I turisti no.', d: 'L’amministratore riconosce la sua piazza e il problema dei turisti stranieri. Subito sotto trova la soluzione: 47 lingue.' },
+    '028': { h: 'L’orgoglio', q: 'Il borgo ha storie millenarie da raccontare', d: 'Parto da quello che il borgo ha già. La chiesa in piazza è la stessa sullo schermo: si capisce a cosa serve l’audioguida senza spiegarlo.' },
   };
   document.querySelectorAll('[data-note]').forEach((box) => {
     const key = box.dataset.note, items = C[key].p;

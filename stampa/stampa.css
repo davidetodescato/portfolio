@@ -128,3 +128,4 @@ body{margin:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 /* finiture alternate, come sul sito */
 .pg:nth-child(3n of .pg){background:var(--bg)}
 .pg:nth-child(3n+2 of .pg){background:var(--brush-v) 0 0/260px 520px,linear-gradient(180deg,transparent 10%,var(--sheen) 45%,transparent 80%),var(--deep)}
+.racc.sei .thumbs{grid-template-columns:repeat(6,1fr)}

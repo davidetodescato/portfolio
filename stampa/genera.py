@@ -90,19 +90,20 @@ page('about', 'Chi sono e il metodo', f'''<div class="ab-l"><p class="big">{mani
 # 3-5 · udito
 u = case('udito')
 # il caso raccontato a passi: testata, angle con la nota della winner, risultati
-us = sp(read('casi/udito/index.html'))
-rc_testa = re.search(r'<div class="rc-testa">(.*?)</div></div></div>', us).group(1) + '</div></div>'
-rc_vs = re.search(r'<div class="rc-fine">(<div class="vs".*?</div>)', us).group(1)
-rc_poi = re.search(r'(<div class="poi">.*?</div>)', us).group(1)
+def racconto(slug):
+    s = sp(read(f'casi/{slug}/index.html'))
+    return (re.search(r'<div class="rc-testa">(.*?)</div></div></div>', s).group(1) + '</div></div>'
+            + re.search(r'<div class="rc-fine">(<div class="vs".*?</div>)', s).group(1)
+            + re.search(r'(<div class="poi">.*?</div>)', s).group(1))
 for i, (txt, feed) in enumerate(u['secs']):
     if feed == 'incentivi':
-        page('case racc', f'Salute dell’udito · {i + 1} di 3', f'<div class="tx"><p class="kick">Salute dell’udito</p>{rc_testa}{rc_vs}{rc_poi}</div>{ph(feed)}<div class="side">{txt}{thumbs(feed)}</div>', 'casi/udito/')
+        page('case racc', f'Salute dell’udito · {i + 1} di 3', f'<div class="tx"><p class="kick">Salute dell’udito</p>{racconto("udito")}</div>{ph(feed)}<div class="side">{txt}{thumbs(feed)}</div>', 'casi/udito/')
         continue
     page('case', f'Salute dell’udito · {i + 1} di 3', f'<div class="tx"><p class="kick">Salute dell’udito</p>{txt}</div>{ph(feed)}{thumbs(feed)}', 'casi/udito/')
 
 # 6 · audioguide
 a = case('audioguide'); txt, feed = a['secs'][0]
-page('case', 'Audioguide', f'<div class="tx"><p class="kick">Cultura e turismo · B2B</p>{txt}</div>{ph(feed)}{thumbs(feed)}', 'casi/audioguide/')
+page('case racc sei', 'Audioguide', f'<div class="tx"><p class="kick">Cultura e turismo</p>{racconto("audioguide")}</div>{ph(feed)}<div class="side">{txt}{thumbs(feed)}</div>', 'casi/audioguide/')
 
 # 7 · bioedilizia
 b = case('bioedilizia'); (t1, f1), (t2, _) = b['secs'][0], b['secs'][1]
