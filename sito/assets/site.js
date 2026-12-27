@@ -47,7 +47,7 @@
   // ---------- le creative, per campagna ----------
   // [file, etichetta, winner?] oppure { v: video, img: copertina, l: etichetta } per un video verticale
   const C = {
-    incentivi: { t: 'Incentivi statali', n: 'Centro acustico', p: [['011', 'La notizia sul giornale', 1], ['012', 'Giornale, nuova variante'], ['015', 'Come notifica'], ['013', 'La domanda diretta'], ['014', 'Il bonus in cifre'], ['016', 'La scena familiare']] },
+    incentivi: { t: 'Incentivi statali', n: 'Centro acustico', p: [['011', 'La notizia sul giornale'], ['012', 'Giornale, nuova variante'], ['015', 'Come notifica'], ['013', 'La domanda diretta'], ['014', 'Il bonus in cifre'], ['016', 'La scena familiare']] },
     occhiali: { t: 'Occhiali acustici', n: 'Centro ottico', p: [['017', 'La tecnologia sull\u2019oggetto', 1], ['018', 'Senza smartphone, giornale'], ['019', 'Novità 2026, giornale'], ['020', 'Sul comodino'], ['021', 'Il colore come novità'], ['022', 'La voce di un figlio']] },
     invisibile: { t: 'Apparecchio invisibile', n: 'Centro acustico', p: [['023', 'La misura, sul giornale', 1], ['001', 'Sulla punta del dito'], ['007', 'Accanto a una moneta'], ['009', 'La frase di una cliente'], ['010', 'Dove va a finire'], ['024', 'L\u2019orecchio e basta']] },
     nutra: { t: 'Integratori', n: 'Integratori', p: [{ v: 'l-autorita', img: '050', l: 'Autorità · 74 s' }, ['005', 'Sveglio. Lucido. Senza caffè.'], { v: 'i-sensi', img: '051', l: 'Leva sensoriale · 68 s' }] },
@@ -96,6 +96,38 @@
     }).join('');
     const name = many ? 'Creative' : C[keys[0]].t;
     el.innerHTML = (k > 1 ? `<p class="hint"><i class="led" aria-hidden="true"></i>Scrolla per vedere tutte le ${k} creatività <span class="arr" aria-hidden="true">↓</span></p>` : '') + `<div class="phone"><div class="scr" tabindex="0" role="region" aria-label="${esc(name)}: ${k} creative, scorri per vederle">${bar()}${body}</div></div>`;
+  });
+
+  // ---------- il riquadro accanto al telefono: una nota per creatività, cambia con lo scroll ----------
+  // file immagine: { h: tipo di hook, q: frase letta nella creatività, d: la scelta strategica, r: risultato (solo se c'è) }
+  const NOTE = {
+    '011': { h: 'La notizia', q: 'Udito, finalmente gli aiuti: nuovi incentivi disponibili per chi soffre di ipoacusia', d: 'L’incentivo arriva come un fatto, prima che come un’offerta. Chi legge scopre che esiste e subito dopo trova l’invito a verificare se lo riguarda.', r: '636 lead · 11,40 € a lead' },
+    '012': { h: 'La notizia', q: 'Udito, incentivi statali fino a 1.500 € per gli apparecchi acustici', d: 'La stessa notizia per chi scorre in fretta: la cifra in giallo dice quanto vale prima ancora di leggere il titolo intero.' },
+    '015': { h: 'La notifica', q: 'Apparecchi acustici GRATIS', d: 'Per chi dà un’occhiata e passa oltre. Tre parole dicono cosa c’è e quanto costa, il pulsante dice cosa fare.' },
+    '013': { h: 'La domanda diretta', q: 'Hai diritto al Bonus Udito?', d: 'È la domanda che chi guarda si sta già facendo, scritta in grande. Per avere la risposta deve verificare.', r: '31 lead · 5,41 € a lead' },
+    '014': { h: 'Lo specchio', q: 'Bonus Udito: scopri se ne hai diritto', d: 'Una signora in cucina con il telefono in mano: chi guarda l’inserzione è nella stessa situazione, e può fare lo stesso gesto.' },
+    '016': { h: 'La scena familiare', q: 'Incentivi statali fino a 1.500 €', d: 'Parla anche a figli e nipoti. Mostra una tavola in cui il nonno segue la conversazione e ride con gli altri.' },
+  };
+  document.querySelectorAll('[data-note]').forEach((box) => {
+    const key = box.dataset.note, items = C[key].p;
+    const scr = box.closest('.camp, .pg')?.querySelector(`[data-feed="${key}"] .scr`);
+    if (!scr) return;
+    box.innerHTML = items.map(([f], i) => {
+      const n = NOTE[f];
+      return `<div class="nt${i ? '' : ' on'}"><p class="nt-h"><b>${esc(n.h)}</b><span>${i + 1} di ${items.length}</span></p><p class="nt-q">«${esc(n.q)}»</p><p class="nt-d">${esc(n.d)}</p>${n.r ? `<p class="nt-r">${esc(n.r)}</p>` : ''}</div>`;
+    }).join('');
+    const notes = [...box.children], posts = [...scr.querySelectorAll('.post')];
+    let now = 0;
+    const upd = () => {
+      const y = scr.scrollTop, y0 = posts[0].offsetTop;
+      const end = y + scr.clientHeight >= scr.scrollHeight - 4;
+      const i = end ? posts.length - 1 : posts.reduce((b, p, k) => (Math.abs(p.offsetTop - y0 - y) < Math.abs(posts[b].offsetTop - y0 - y) ? k : b), 0);
+      if (i === now) return;
+      notes[now].classList.remove('on'); notes[i].classList.add('on'); now = i;
+    };
+    scr.addEventListener('scroll', upd, { passive: true });
+    // le immagini arrivano dopo e spostano le creatività: si ricontrolla a ogni caricamento
+    posts.forEach((p) => p.querySelector('img')?.addEventListener('load', upd));
   });
 
   // ---------- apertura: una creatività per progetto, nel mezzo iPhone che si scorre a mano ----------

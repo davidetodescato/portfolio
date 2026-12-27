@@ -89,7 +89,15 @@ page('about', 'Chi sono e il metodo', f'''<div class="ab-l"><p class="big">{mani
 
 # 3-5 · udito
 u = case('udito')
+# il caso raccontato a passi: testata, angle con la nota della winner, risultati
+us = sp(read('casi/udito/index.html'))
+rc_testa = re.search(r'<div class="rc-testa">(.*?)</div></div></div>', us).group(1) + '</div></div>'
+rc_vs = re.search(r'<div class="rc-fine">(<div class="vs".*?</div>)', us).group(1)
+rc_poi = re.search(r'(<div class="poi">.*?</div>)', us).group(1)
 for i, (txt, feed) in enumerate(u['secs']):
+    if feed == 'incentivi':
+        page('case racc', f'Salute dell’udito · {i + 1} di 3', f'<div class="tx"><p class="kick">Salute dell’udito</p>{rc_testa}{rc_vs}{rc_poi}</div>{ph(feed)}<div class="side">{txt}{thumbs(feed)}</div>', 'casi/udito/')
+        continue
     page('case', f'Salute dell’udito · {i + 1} di 3', f'<div class="tx"><p class="kick">Salute dell’udito</p>{txt}</div>{ph(feed)}{thumbs(feed)}', 'casi/udito/')
 
 # 6 · audioguide
@@ -108,8 +116,8 @@ page('duo', 'Formazione', f'<div class="intro"><h2>{f["h1"]}</h2><p>{f["lede"]}<
 am = case('auto-moto'); t, _ = am['secs'][0]
 steps = re.search(r'<ol class="steps">(.*?)</ol>', t).group(1)
 heads = re.findall(r'<li><div><b>(.*?)</b><span>(.*?)</span></div></li>', steps)
-page('trio', 'Auto e moto usate', f'<div class="intro"><p class="kick">B2C · Meta Ads · cliente riservato</p><h2>{am["h1"]}</h2><p>{am["lede"]}</p></div>' +
-     ''.join(f'<div class="col"><p class="q">{q}</p><p class="qa">{s}</p>{ph(k, 228)}</div>' for (q, s), k in zip(heads, ['autoTempo', 'autoFiducia', 'autoPerdita'])), 'casi/auto-moto/')
+page('trio', 'Auto e moto usate', f'<div class="intro"><p class="kick">B2C · Meta Ads · cliente riservato</p><h2>{am["h1"]}</h2>{re.search(r'<p class="chiave">.*?</p>', t).group(0)}<p>{am["lede"]}</p></div>' +
+     ''.join(f'<div class="col"><p class="q">{q}</p><p class="qa">{s}</p>{ph(k, 212)}</div>' for (q, s), k in zip(heads, ['autoTempo', 'autoFiducia', 'autoPerdita'])), 'casi/auto-moto/')
 
 # 10 · video
 n = case('nutraceutica'); tn, _ = n['secs'][0]
